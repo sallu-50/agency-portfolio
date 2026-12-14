@@ -90,7 +90,8 @@
 
                     @if ($heroVideo && $heroVideo->video_url)
                         <!-- Native HTML5 Video Element -->
-                        <video id="hero-native-video" class="w-full h-full object-cover select-none"
+                        <video id="hero-native-video" class="w-full h-full select-none"
+                            style="width: 100%; height: 100%; object-fit: contain; background-color: #030712;"
                             poster="{{ $heroVideo->poster_url ?? '' }}" preload="metadata" playsinline>
                             <source src="{{ $heroVideo->video_url }}">
                             Your browser does not support the video tag.
@@ -102,9 +103,12 @@
                         class="absolute inset-0 z-10 flex flex-col justify-between transition-opacity duration-500">
                         <!-- Background Gradient & Poster Layer -->
                         @if ($heroVideo && $heroVideo->poster_url)
-                            <div class="absolute inset-0 bg-cover bg-center -z-10"
-                                style="background-image: url('{{ $heroVideo->poster_url }}');"></div>
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/30 -z-10"></div>
+                            <div class="absolute inset-0 -z-10 flex items-center justify-center bg-gray-950">
+                                <img src="{{ $heroVideo->poster_url }}" alt="{{ $heroVideo->title ?? 'Hero Video Thumbnail' }}"
+                                    style="width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;">
+                            </div>
+                            <div class="absolute inset-0 -z-10"
+                                style="background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.22) 35%, transparent 65%);"></div>
                         @else
                             <div
                                 class="absolute inset-0 bg-gradient-to-br from-gray-900 via-blue-950 to-gray-900 opacity-95 -z-10">
