@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\HeroVideos\Schemas;
 
+use App\Models\HeroVideo;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -16,20 +17,39 @@ class HeroVideoForm
         return $schema
             ->components([
                 Section::make('ভিডিও ফাইল ও কভার ছবি (Video & Poster)')
-                    ->description('হোমপেজের হিরো সেকশনে যে ভিডিওটি চলবে তার লিঙ্ক ও কভার ইমেজ।')
+                    ->description('হোমপেজের হিরো সেকশনে সরাসরি ভিডিও ফাইল আপলোড করুন।')
                     ->components([
-                        TextInput::make('video_path')
-                            ->label('ভিডিও ফাইল লিঙ্ক বা পাথ (Video URL / MP4 Path)')
-                            ->helperText('👉 সরাসরি কোনো ভিডিও URL (যেমন https://...mp4) অথবা লোকাল ভিডিও পাথ লিখুন।')
-                            ->required()
+                        FileUpload::make('video_path')
+                            ->label('ভিডিও ফাইল আপলোড (.mp4 / .webm / .mov)')
+                            ->helperText('👉 সরাসরি কম্পিউটার থেকে MP4, WebM বা MOV ভিডিও আপলোড করুন (সর্বোচ্চ 100 MB)।')
+                            ->acceptedFileTypes(['video/mp4', 'video/webm', 'video/quicktime'])
+                            ->disk('public')
+                            ->directory('hero-videos')
+                            ->maxSize(102400)
+                            ->downloadable()
+                            ->openable()
+                            ->afterStateHydrated(function (FileUpload $component, $state) {
+                                if (is_string($state) && (str_starts_with($state, 'http://') || str_starts_with($state, 'https://'))) {
+                                    $component->state([]);
+                                }
+                            })
+                            ->dehydrated(fn ($state) => filled($state))
+                            ->required(fn (?HeroVideo $record) => blank($record?->video_path))
                             ->columnSpanFull(),
 
                         FileUpload::make('poster_image')
                             ->label('কভার ছবি / থাম্বনেইল (Poster Thumbnail)')
-                            ->helperText('👉 ভিডিও প্লে হওয়ার আগে যে ছবিটি দেখা যাবে।')
+                            ->helperText('👉 ভিডিও প্লে হওয়ার আগে যে ছবিটি দেখা যাবে (ঐচ্ছিক)।')
                             ->image()
                             ->disk('public')
                             ->directory('hero-videos/posters')
+                            ->maxSize(4096)
+                            ->afterStateHydrated(function (FileUpload $component, $state) {
+                                if (is_string($state) && (str_starts_with($state, 'http://') || str_starts_with($state, 'https://') || str_starts_with($state, 'image/'))) {
+                                    $component->state([]);
+                                }
+                            })
+                            ->dehydrated(fn ($state) => filled($state))
                             ->columnSpanFull(),
                     ]),
 

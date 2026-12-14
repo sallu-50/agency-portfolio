@@ -6,7 +6,6 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
@@ -20,24 +19,24 @@ class PortfolioItemsTable
         return $table
             ->columns([
                 ImageColumn::make('image')
-                    ->label('Thumbnail')
-                    ->disk('public')
-                    ->square()
-                    ->defaultImageUrl(url('/image/computer-vision.png')),
+                    ->label('ছবি')
+                    ->getStateUsing(fn ($record) => $record->image_url)
+                    ->square(),
 
                 TextColumn::make('title')
-                    ->label('Project Title')
+                    ->label('প্রজেক্টের শিরোনাম (Title)')
                     ->searchable()
                     ->sortable()
                     ->weight('bold')
-                    ->description(fn ($record) => $record->client_name),
+                    ->limit(50),
 
                 TextColumn::make('category')
+                    ->label('ক্যাটেগরি (Category)')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
                         'Computer Vision' => 'success',
-                        'NLP & Text' => 'info',
-                        'Audio Transcription' => 'warning',
+                        'NLP & LLM', 'NLP & Text' => 'info',
+                        'Audio & Speech', 'Audio Transcription' => 'warning',
                         'Data Collection' => 'primary',
                         'Healthcare AI' => 'danger',
                         default => 'gray',
@@ -45,43 +44,17 @@ class PortfolioItemsTable
                     ->searchable()
                     ->sortable(),
 
-                TextColumn::make('metrics')
-                    ->label('Key Metrics')
-                    ->limit(35)
-                    ->toggleable(),
-
-                IconColumn::make('has_before_after')
-                    ->label('Comparison Slider')
-                    ->state(fn ($record) => $record->has_before_after)
-                    ->boolean()
-                    ->toggleable(),
-
-                IconColumn::make('is_featured')
-                    ->label('Featured')
-                    ->boolean()
-                    ->sortable(),
-
                 ToggleColumn::make('is_active')
-                    ->label('Live')
+                    ->label('লাইভ (Live)')
                     ->sortable(),
-
-                TextColumn::make('sort_order')
-                    ->label('Order')
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-
-                TextColumn::make('created_at')
-                    ->dateTime('M d, Y')
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->defaultSort('sort_order', 'asc')
             ->filters([
                 SelectFilter::make('category')
                     ->options([
                         'Computer Vision' => 'Computer Vision',
-                        'NLP & Text' => 'NLP & Text',
-                        'Audio Transcription' => 'Audio Transcription',
+                        'NLP & LLM' => 'NLP & LLM',
+                        'Audio & Speech' => 'Audio & Speech',
                         'Data Collection' => 'Data Collection',
                         'LiDAR & 3D' => 'LiDAR & 3D',
                         'Healthcare AI' => 'Healthcare AI',

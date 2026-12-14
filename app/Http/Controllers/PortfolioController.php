@@ -25,11 +25,11 @@ class PortfolioController extends Controller
 
         $categories = [
             'all' => $allProjects->count(),
-            'Computer Vision' => $allProjects->where('category', 'Computer Vision')->count(),
-            'NLP & LLM' => $allProjects->where('category', 'NLP & LLM')->count(),
-            'Audio & Speech' => $allProjects->where('category', 'Audio & Speech')->count(),
-            'Data Collection' => $allProjects->where('category', 'Data Collection')->count(),
         ];
+
+        foreach ($allProjects->pluck('category')->filter()->unique() as $cat) {
+            $categories[$cat] = $allProjects->where('category', $cat)->count();
+        }
 
         $featuredProjects = $allProjects->where('is_featured', true)->take(3);
 

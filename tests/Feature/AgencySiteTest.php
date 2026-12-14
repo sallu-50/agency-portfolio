@@ -822,4 +822,54 @@ class AgencySiteTest extends TestCase
             $response->assertStatus(200);
         }
     }
+
+    public function test_portfolio_page_renders_projects_grid_and_cta(): void
+    {
+        $response = $this->get(route('portfolio'));
+
+        $response->assertStatus(200);
+        $response->assertSee('Verified Production Datasets', false);
+        $response->assertSee('Autonomous Vehicle 3D LiDAR', false);
+        $response->assertSee('Ready to Scale Your Dataset Annotation?', false);
+    }
+
+    public function test_portfolio_item_auto_generates_unique_slug_when_omitted(): void
+    {
+        $first = PortfolioItem::create([
+            'title' => 'Custom Lidar Test Project',
+            'category' => 'LiDAR & 3D',
+            'description' => 'Sample project description.',
+            'is_active' => true,
+        ]);
+
+        $second = PortfolioItem::create([
+            'title' => 'Custom Lidar Test Project',
+            'category' => 'LiDAR & 3D',
+            'description' => 'Second sample description.',
+            'is_active' => true,
+        ]);
+
+        $this->assertEquals('custom-lidar-test-project', $first->slug);
+        $this->assertEquals('custom-lidar-test-project-1', $second->slug);
+
+        $first->delete();
+        $second->delete();
+    }
+
+    public function test_admin_portfolio_form_only_includes_essential_fields_and_hero_video_loads(): void
+    {
+        $admin = User::where('email', 'admin@marveit.com')->first();
+        $project = PortfolioItem::first();
+
+        $createRes = $this->actingAs($admin)->get('/admin/portfolio-items/create');
+        $createRes->assertStatus(200);
+        $createRes->assertDontSee('Before Label', false);
+        $createRes->assertDontSee('Highlights / Key Metrics', false);
+
+        $editRes = $this->actingAs($admin)->get('/admin/portfolio-items/'.$project->slug.'/edit');
+        $editRes->assertStatus(200);
+
+        $heroRes = $this->actingAs($admin)->get('/admin/hero-videos');
+        $heroRes->assertStatus(200);
+    }
 }

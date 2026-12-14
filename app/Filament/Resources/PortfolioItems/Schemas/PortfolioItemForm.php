@@ -7,11 +7,9 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Forms\Set;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use Illuminate\Support\Str;
 
 class PortfolioItemForm
 {
@@ -19,132 +17,59 @@ class PortfolioItemForm
     {
         return $schema
             ->components([
-                Section::make('Project Overview')
-                    ->description('Primary details about this portfolio case study')
-                    ->schema([
+                Section::make('প্রজেক্টের তথ্য (Portfolio Project)')
+                    ->description('এই তথ্যগুলো ওয়েবসাইটের Case Studies / Portfolio পেজে প্রদর্শিত হবে।')
+                    ->components([
                         Grid::make(2)->schema([
                             TextInput::make('title')
-                                ->label('Project Title')
+                                ->label('প্রজেক্টের শিরোনাম (Title)')
+                                ->placeholder('e.g. Autonomous Vehicle 3D LiDAR Annotation')
                                 ->required()
-                                ->maxLength(255)
-                                ->live(onBlur: true)
-                                ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state))),
-
-                            TextInput::make('slug')
-                                ->required()
-                                ->unique(ignoreRecord: true)
                                 ->maxLength(255),
-                        ]),
 
-                        Grid::make(2)->schema([
                             Select::make('category')
+                                ->label('ক্যাটেগরি (Category)')
                                 ->options([
                                     'Computer Vision' => 'Computer Vision',
-                                    'NLP & Text' => 'NLP & Text',
-                                    'Audio Transcription' => 'Audio Transcription',
+                                    'NLP & LLM' => 'NLP & LLM',
+                                    'Audio & Speech' => 'Audio & Speech',
                                     'Data Collection' => 'Data Collection',
                                     'LiDAR & 3D' => 'LiDAR & 3D',
                                     'Healthcare AI' => 'Healthcare AI',
                                 ])
                                 ->required()
                                 ->default('Computer Vision'),
-
-                            TextInput::make('client_name')
-                                ->label('Client / Industry')
-                                ->placeholder('e.g. Autonomous Mobility Labs'),
                         ]),
 
-                        TextInput::make('short_description')
-                            ->label('Card Brief (1-2 sentences)')
-                            ->placeholder('Quick summary shown on project card')
-                            ->maxLength(255),
-
-                        Textarea::make('description')
-                            ->label('Full Case Study / Details')
-                            ->rows(5)
-                            ->columnSpanFull(),
-                    ]),
-
-                Section::make('Visuals & Links')
-                    ->schema([
                         FileUpload::make('image')
-                            ->label('Featured Thumbnail / Preview')
+                            ->label('প্রজেক্টের ছবি (Image Upload)')
+                            ->helperText('👉 প্রজেক্ট কার্ডে দেখানোর জন্য একটি ছবি আপলোড করুন।')
                             ->image()
                             ->disk('public')
                             ->directory('portfolio')
-                            ->imageEditor()
+                            ->afterStateHydrated(function (FileUpload $component, $state) {
+                                if (is_string($state) && (str_starts_with($state, 'http://') || str_starts_with($state, 'https://') || str_starts_with($state, 'image/'))) {
+                                    $component->state([]);
+                                }
+                            })
+                            ->dehydrated(fn ($state) => filled($state))
                             ->columnSpanFull(),
 
-                        Grid::make(2)->schema([
-                            TextInput::make('metrics')
-                                ->label('Highlights / Key Metrics')
-                                ->placeholder('e.g. 99.8% Precision • 500K Frames'),
-
-                            TextInput::make('case_study_url')
-                                ->label('Live Demo / External URL')
-                                ->url()
-                                ->placeholder('https://example.com'),
-                        ]),
-
-                        Textarea::make('tags')
-                            ->label('Tags (Comma-separated)')
-                            ->placeholder('YOLOv8, 3D Bounding, LiDAR, Sensor Fusion')
+                        TextInput::make('case_study_url')
+                            ->label('প্রজেক্ট লিঙ্ক (External Link - ঐচ্ছিক)')
+                            ->url()
+                            ->placeholder('https://...')
                             ->columnSpanFull(),
-                    ]),
 
-                Section::make('Before & After Image Comparison (Optional)')
-                    ->description('Upload original and edited/annotated versions of the same image. Clients can drag an interactive comparison slider.')
-                    ->collapsible()
-                    ->schema([
-                        Grid::make(2)->schema([
-                            FileUpload::make('before_image')
-                                ->label('Before / Original Image')
-                                ->helperText('Raw, untouched, or pre-annotation image')
-                                ->image()
-                                ->disk('public')
-                                ->directory('portfolio/before-after')
-                                ->imageEditor(),
+                        Textarea::make('description')
+                            ->label('বিস্তারিত বিবরণ (Description)')
+                            ->placeholder('প্রজেক্টের কাজ ও ফলাফল সম্পর্কে সংক্ষিপ্ত বিবরণ লিখুন...')
+                            ->rows(4)
+                            ->columnSpanFull(),
 
-                            FileUpload::make('after_image')
-                                ->label('After / Edited Image')
-                                ->helperText('Annotated, retouched, or final image')
-                                ->image()
-                                ->disk('public')
-                                ->directory('portfolio/before-after')
-                                ->imageEditor(),
-                        ]),
-
-                        Grid::make(2)->schema([
-                            TextInput::make('before_label')
-                                ->label('Before Label')
-                                ->default('Before')
-                                ->placeholder('e.g. Raw Image / Before')
-                                ->maxLength(50),
-
-                            TextInput::make('after_label')
-                                ->label('After Label')
-                                ->default('After')
-                                ->placeholder('e.g. Annotated / After')
-                                ->maxLength(50),
-                        ]),
-                    ]),
-
-                Section::make('Publishing Settings')
-                    ->schema([
-                        Grid::make(3)->schema([
-                            TextInput::make('sort_order')
-                                ->numeric()
-                                ->default(0)
-                                ->helperText('Lower numbers appear first'),
-
-                            Toggle::make('is_featured')
-                                ->label('Featured Project')
-                                ->default(false),
-
-                            Toggle::make('is_active')
-                                ->label('Published & Live')
-                                ->default(true),
-                        ]),
+                        Toggle::make('is_active')
+                            ->label('ওয়েবসাইটে লাইভ থাকবে (Live on Website)')
+                            ->default(true),
                     ]),
             ]);
     }

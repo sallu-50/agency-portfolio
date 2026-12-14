@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class PortfolioItem extends Model
 {
@@ -13,6 +14,23 @@ class PortfolioItem extends Model
         'is_featured' => 'boolean',
         'is_active' => 'boolean',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (PortfolioItem $item) {
+            if (blank($item->slug) && filled($item->title)) {
+                $baseSlug = Str::slug($item->title) ?: 'project';
+                $slug = $baseSlug;
+                $counter = 1;
+
+                while (static::where('slug', $slug)->where('id', '!=', $item->id ?? 0)->exists()) {
+                    $slug = $baseSlug.'-'.$counter++;
+                }
+
+                $item->slug = $slug;
+            }
+        });
+    }
 
     public function getRouteKeyName(): string
     {

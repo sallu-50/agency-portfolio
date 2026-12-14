@@ -92,7 +92,7 @@
                         <!-- Native HTML5 Video Element -->
                         <video id="hero-native-video" class="w-full h-full object-cover select-none"
                             poster="{{ $heroVideo->poster_url ?? '' }}" preload="metadata" playsinline>
-                            <source src="{{ $heroVideo->video_url }}" type="video/mp4">
+                            <source src="{{ $heroVideo->video_url }}">
                             Your browser does not support the video tag.
                         </video>
                     @endif

@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 class HeroVideo extends Model
 {
@@ -23,7 +22,7 @@ class HeroVideo extends Model
             return $this->video_path;
         }
 
-        return Storage::disk('public')->url($this->video_path);
+        return asset('storage/'.ltrim($this->video_path, '/'));
     }
 
     public function getPosterUrlAttribute(): ?string
@@ -40,6 +39,6 @@ class HeroVideo extends Model
             return asset($this->poster_image);
         }
 
-        return Storage::disk('public')->url($this->poster_image);
+        return asset('storage/'.ltrim($this->poster_image, '/'));
     }
 }
