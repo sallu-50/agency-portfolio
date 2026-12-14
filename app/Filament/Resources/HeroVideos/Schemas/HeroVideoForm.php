@@ -21,7 +21,7 @@ class HeroVideoForm
                     ->components([
                         FileUpload::make('video_path')
                             ->label('ভিডিও ফাইল আপলোড (.mp4 / .webm / .mov)')
-                            ->helperText('👉 সরাসরি কম্পিউটার থেকে MP4, WebM বা MOV ভিডিও আপলোড করুন (সর্বোচ্চ 100 MB)।')
+                            ->helperText('👉 আদর্শ সাইজ: 16:9 অনুপাত (1920x1080 বা 1280x720 px), MP4 ফরম্যাট। দ্রুত লোডের জন্য 5–20 MB আদর্শ (সর্বোচ্চ 100 MB)।')
                             ->acceptedFileTypes(['video/mp4', 'video/webm', 'video/quicktime'])
                             ->disk('public')
                             ->directory('hero-videos')
@@ -39,7 +39,7 @@ class HeroVideoForm
 
                         FileUpload::make('poster_image')
                             ->label('কভার ছবি / থাম্বনেইল (Poster Thumbnail)')
-                            ->helperText('👉 ভিডিও প্লে হওয়ার আগে যে ছবিটি দেখা যাবে (ঐচ্ছিক)।')
+                            ->helperText('👉 আদর্শ সাইজ: 16:9 অনুপাত (1280x720 বা 1920x1080 px), সর্বোচ্চ 4 MB (ঐচ্ছিক)।')
                             ->image()
                             ->disk('public')
                             ->directory('hero-videos/posters')
@@ -49,7 +49,7 @@ class HeroVideoForm
                                     $component->state([]);
                                 }
                             })
-                            ->dehydrated(fn ($state) => filled($state))
+                            ->dehydrated(fn (?HeroVideo $record, $state) => filled($state) || (filled($record?->poster_image) && ! str_starts_with($record->poster_image, 'image/') && ! str_starts_with($record->poster_image, 'http')))
                             ->columnSpanFull(),
                     ]),
 

@@ -49,11 +49,6 @@ class HomeController extends Controller
             (new \Database\Seeders\AnnotationToolSeeder())->run();
         }
 
-        // 5. Auto-seed Hero Video if empty
-        if (HeroVideo::count() === 0) {
-            (new \Database\Seeders\HeroVideoSeeder())->run();
-        }
-
         $services = Service::where('is_active', true)->orderBy('sort_order')->get();
         if ($services->isEmpty()) {
             $services = Service::orderBy('sort_order')->get();

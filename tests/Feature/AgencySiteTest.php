@@ -871,5 +871,29 @@ class AgencySiteTest extends TestCase
 
         $heroRes = $this->actingAs($admin)->get('/admin/hero-videos');
         $heroRes->assertStatus(200);
+        $heroRes->assertSee('মুছে ফেলুন', false);
+    }
+
+    public function test_hero_video_deletion_removes_uploaded_files_from_public_disk(): void
+    {
+        Storage::fake('public');
+
+        Storage::disk('public')->put('hero-videos/demo.mp4', 'video-bytes');
+        Storage::disk('public')->put('hero-videos/posters/demo.jpg', 'image-bytes');
+
+        $video = HeroVideo::create([
+            'title' => 'Delete Cleanup Test',
+            'video_path' => 'hero-videos/demo.mp4',
+            'poster_image' => 'hero-videos/posters/demo.jpg',
+            'is_active' => true,
+        ]);
+
+        Storage::disk('public')->assertExists('hero-videos/demo.mp4');
+        Storage::disk('public')->assertExists('hero-videos/posters/demo.jpg');
+
+        $video->delete();
+
+        Storage::disk('public')->assertMissing('hero-videos/demo.mp4');
+        Storage::disk('public')->assertMissing('hero-videos/posters/demo.jpg');
     }
 }
