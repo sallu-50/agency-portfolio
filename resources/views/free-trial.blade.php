@@ -232,7 +232,7 @@
 
                     <!-- What you get -->
                     <div class="pt-1 text-left w-full">
-                        <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">What you get:</h3>
+                        <h2 class="text-xs font-bold text-gray-600 uppercase tracking-wider mb-4">What you get:</h2>
                         <ul class="flex flex-col items-start w-full" style="gap: 0.875rem;">
                             <li class="flex items-start gap-3 text-sm text-gray-700 font-medium text-left">
                                 <div class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -263,7 +263,7 @@
 
                     <!-- What happens next -->
                     <div class="pt-1 text-left w-full">
-                        <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">What happens next:</h3>
+                        <h2 class="text-xs font-bold text-gray-600 uppercase tracking-wider mb-4">What happens next:</h2>
                         <ol class="flex flex-col items-start w-full" style="gap: 1rem;">
                             <li class="flex items-start gap-3 text-sm text-gray-700 text-left">
                                 <span class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
@@ -297,7 +297,7 @@
                             <div class="mb-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3">
                                 <i data-feather="check-circle" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
                                 <div>
-                                    <h4 class="font-bold text-xs">Request Submitted Successfully!</h4>
+                                    <p class="font-bold text-xs">Request Submitted Successfully!</p>
                                     <p class="text-[11px] mt-0.5 text-emerald-800">{{ session('success') }}</p>
                                 </div>
                             </div>
@@ -306,7 +306,7 @@
                         <!-- Error Alert -->
                         @if (isset($errors) && $errors->any())
                             <div class="mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-900">
-                                <h4 class="font-bold text-xs mb-1">Please fix the following issues:</h4>
+                                <p class="font-bold text-xs mb-1">Please fix the following issues:</p>
                                 <ul class="list-disc list-inside text-[11px] space-y-0.5 text-red-700">
                                     @foreach ($errors->all() as $error)
                                         <li>{{ $error }}</li>

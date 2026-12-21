@@ -1,7 +1,32 @@
 @extends('layouts.app')
 
-@section('title', $project->title . ' - Marveit AI Case Study')
-@section('meta_description', $project->short_description ?: Str::limit($project->description, 150))
+@section('title', Str::limit($project->title, 48) . ' | Marveit AI')
+@section('meta_description', Str::limit($project->short_description ?: $project->description, 155))
+@section('og_image', $project->image_url)
+
+@push('schema')
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'CreativeWork',
+        'name' => $project->title,
+        'description' => $project->short_description ?: Str::limit($project->description, 160),
+        'image' => $project->image_url,
+        'url' => route('portfolio.show', $project->slug),
+        'creator' => [
+            '@type' => 'Organization',
+            'name' => 'Marveit AI',
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Portfolio', 'item' => route('portfolio')],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $project->title, 'item' => route('portfolio.show', $project->slug)],
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     <div class="pt-24 md:pt-28" style="background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%); min-height: 100vh;">
@@ -218,5 +243,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/before-after-slider.js') }}"></script>
+    <script src="{{ asset('js/before-after-slider.js') }}" defer></script>
 @endpush

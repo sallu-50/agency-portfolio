@@ -56,6 +56,8 @@ class ContactController extends Controller
             'is_read' => false,
         ]);
 
-        return redirect()->route('contact')->with('success', 'Thank you! Your request has been sent successfully. Our team will contact you within 24 hours.');
+        return redirect()->route('contact')
+            ->with('conversion_event', 'contact_form_submit')
+            ->with('success', 'Thank you! Your request has been sent successfully. Our team will contact you within 24 hours.');
     }
 }

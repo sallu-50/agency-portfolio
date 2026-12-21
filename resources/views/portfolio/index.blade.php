@@ -3,6 +3,17 @@
 @section('title', 'Portfolio & Case Studies - Marveit AI')
 @section('meta_description', 'Explore Marveit AI portfolio of enterprise dataset annotation case studies: Computer Vision, LiDAR 3D, LLM alignment, and speech transcription.')
 
+@push('schema')
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Portfolio', 'item' => route('portfolio')],
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
+
 @section('content')
     <div class="portfolio-showcase-wrapper pt-20 md:pt-24 pb-16 md:pb-24">
         <style>
@@ -58,6 +69,18 @@
                 }
             }
         </style>
+
+        <!-- Page H1 Header (On-Page SEO & Accessibility) -->
+        <section class="pt-4 pb-8 px-4 sm:px-6 md:px-8 text-center">
+            <div class="container mx-auto max-w-4xl">
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 tracking-tight mb-3">
+                    AI Annotation <span class="text-blue-600">Case Studies &amp; Portfolio</span>
+                </h1>
+                <p class="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto">
+                    Explore interactive before-and-after annotation comparisons and verified production datasets across Computer Vision, LiDAR 3D, NLP, and Audio AI.
+                </p>
+            </div>
+        </section>
 
         @if (isset($comparisons) && $comparisons->isNotEmpty())
             <!-- Dedicated Before & After Image Comparison Sections -->
@@ -229,5 +252,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/before-after-slider.js') }}"></script>
+    <script src="{{ asset('js/before-after-slider.js') }}" defer></script>
 @endpush

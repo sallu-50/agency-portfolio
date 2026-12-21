@@ -33,7 +33,7 @@
     <div class="container mx-auto flex justify-between items-center px-6 py-4">
         <a href="{{ route('home') }}" class="flex items-center transition-transform hover:opacity-90"
             aria-label="Marveit AI Home">
-            <img src="{{ asset('image/Marveit ABCD.svg') }}" alt="Marveit AI Logo" class="h-10 w-auto">
+            <img src="{{ asset('image/Marveit ABCD.svg') }}" alt="Marveit AI Logo" width="160" height="40" class="h-10 w-auto">
         </a>
 
         <!-- Desktop Menu -->
@@ -55,8 +55,8 @@
                         <div class="grid grid-cols-2">
                             <!-- Column 1 (Core Services) -->
                             <div class="p-6 bg-gray-50/80 space-y-4">
-                                <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Core Services
-                                </h4>
+                                <p class="text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">Core Services
+                                </p>
 
                                 <a href="{{ route('services.show', 'data-collection') }}"
                                     class="flex items-start gap-4 p-2 -mx-2 rounded-xl hover:bg-white hover:shadow-sm transition-all duration-200 group/item">
@@ -103,8 +103,8 @@
 
                             <!-- Column 2 (Specialized) -->
                             <div class="p-6 bg-white space-y-4">
-                                <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Specialized
-                                </h4>
+                                <p class="text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">Specialized
+                                </p>
 
                                 <a href="{{ route('services.show', 'audio-annotation') }}"
                                     class="flex items-start gap-4 p-2 -mx-2 rounded-xl hover:bg-gray-50 transition-all duration-200 group/item">

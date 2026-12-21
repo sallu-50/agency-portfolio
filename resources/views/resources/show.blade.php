@@ -1,7 +1,42 @@
 @extends('layouts.app')
 
-@section('title', $article->title . ' - Marveit AI Resources')
-@section('meta_description', $article->excerpt ?? Str::limit(strip_tags($article->content), 150))
+@section('title', Str::limit($article->title, 50) . ' | Marveit AI')
+@section('meta_description', Str::limit($article->excerpt ?? strip_tags($article->content), 155))
+@section('og_type', 'article')
+@if ($article->image)
+    @section('og_image', $article->image_url)
+@endif
+
+@push('schema')
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'Article',
+        'headline' => $article->title,
+        'description' => $article->excerpt ?? Str::limit(strip_tags($article->content), 155),
+        'image' => $article->image ? $article->image_url : asset('image/team-1.jpg'),
+        'datePublished' => optional($article->published_at ?? $article->created_at)->toAtomString(),
+        'dateModified' => optional($article->updated_at ?? $article->published_at ?? $article->created_at)->toAtomString(),
+        'author' => [
+            '@type' => 'Person',
+            'name' => $article->author_name ?? 'Marveit AI Team',
+        ],
+        'publisher' => [
+            '@type' => 'Organization',
+            'name' => 'Marveit AI',
+            'logo' => ['@type' => 'ImageObject', 'url' => asset('image/Marveit ABCD.svg')],
+        ],
+        'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => route('resources.show', $article->slug)],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Resources', 'item' => route('resources.index')],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $article->title, 'item' => route('resources.show', $article->slug)],
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     <div class="pt-24 md:pt-28 pb-24"
@@ -186,7 +221,7 @@
                     {{ substr($article->author_name ?? 'M', 0, 1) }}
                 </div>
                 <div>
-                    <h3 class="text-base font-bold text-gray-900 mb-1">Written by {{ $article->author_name }}</h3>
+                    <h2 class="text-base font-bold text-gray-900 mb-1">Written by {{ $article->author_name }}</h2>
                     <p class="text-xs text-blue-600 font-semibold mb-2">
                         {{ $article->author_role ?? 'Marveit AI Annotation & Engineering Team' }}</p>
                     <p class="text-xs text-gray-500 leading-relaxed">
@@ -200,7 +235,7 @@
             @if ($relatedArticles->isNotEmpty())
                 <div class="mb-16">
                     <div class="flex items-center justify-between mb-8">
-                        <h3 class="text-xl sm:text-2xl font-bold text-gray-900">Related Articles</h3>
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900">Related Articles</h2>
                         <a href="{{ route('resources.index') }}" class="text-xs font-bold text-blue-600 hover:underline">View
                             All Resources →</a>
                     </div>
@@ -213,16 +248,16 @@
                                     <span class="text-[10px] font-bold text-blue-600 uppercase tracking-wider mb-2 block">
                                         {{ $related->category ?? 'AI' }}
                                     </span>
-                                    <h4
+                                    <h3
                                         class="text-sm font-bold text-gray-900 group-hover:text-blue-600 transition line-clamp-2 mb-2 leading-snug">
                                         {{ $related->title }}
-                                    </h4>
-                                    <p class="text-xs text-gray-500 line-clamp-2 leading-relaxed mb-4">
+                                    </h3>
+                                    <p class="text-xs text-gray-600 line-clamp-2 leading-relaxed mb-4">
                                         {{ $related->excerpt }}
                                     </p>
                                 </div>
                                 <div
-                                    class="text-[11px] text-gray-400 font-medium pt-3 border-t border-gray-50 flex items-center justify-between">
+                                    class="text-[11px] text-gray-600 font-medium pt-3 border-t border-gray-50 flex items-center justify-between">
                                     <span>{{ $related->read_time }}</span>
                                     <span class="text-blue-600 font-bold group-hover:translate-x-0.5 transition-transform">Read
                                         →</span>
@@ -236,8 +271,8 @@
             <!-- Bottom CTA Box -->
             <div class="bg-white rounded-3xl p-8 sm:p-10 border border-gray-100 text-center shadow-xl"
                 style="background-color: #ffffff; border: 1px solid #e2e8f0; margin-bottom: 2rem;">
-                <h3 class="text-2xl font-extrabold text-gray-900 mb-2" style="color: #0f172a;">Ready to Power Your Models
-                    with Precision Data?</h3>
+                <h2 class="text-2xl font-extrabold text-gray-900 mb-2" style="color: #0f172a;">Ready to Power Your Models
+                    with Precision Data?</h2>
                 <p class="text-gray-600 text-sm max-w-lg mx-auto mb-6" style="color: #475569;">
                     Run a complimentary pilot with Marveit AI. Benchmark our accuracy, speed, and strict NDA compliance on
                     your dataset.

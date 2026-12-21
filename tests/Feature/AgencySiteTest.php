@@ -7,6 +7,7 @@ use App\Models\BeforeAfterSlider;
 use App\Models\ContactMessage;
 use App\Models\HeroVideo;
 use App\Models\PortfolioItem;
+use App\Models\Service;
 use App\Models\TeamMember;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -583,7 +584,7 @@ class AgencySiteTest extends TestCase
         $response->assertSee('https://www.facebook.com/marveit', false);
 
         // Column 2: Services
-        $response->assertSee('Services</h4>', false);
+        $response->assertSee('Services</p>', false);
         $response->assertSee('Data Collection</a>', false);
         $response->assertSee('Image Annotation</a>', false);
         $response->assertSee('Video Annotation</a>', false);
@@ -592,7 +593,7 @@ class AgencySiteTest extends TestCase
         $response->assertSee('Audio Annotation & Transcription</a>', false);
 
         // Column 3: Industries
-        $response->assertSee('Industries</h4>', false);
+        $response->assertSee('Industries</p>', false);
         $response->assertSee('/industries#automotive', false);
         $response->assertSee('/industries#healthcare', false);
         $response->assertSee('/industries#retail', false);
@@ -601,7 +602,7 @@ class AgencySiteTest extends TestCase
         $response->assertSee('/industries#llm', false);
 
         // Column 4: Company
-        $response->assertSee('Company</h4>', false);
+        $response->assertSee('Company</p>', false);
         $response->assertSee('About Us</a>', false);
         $response->assertSee('Team</a>', false);
         $response->assertSee('Case Studies</a>', false);
@@ -609,7 +610,7 @@ class AgencySiteTest extends TestCase
         $response->assertSee('Contact Us</a>', false);
 
         // Column 5: Get in Touch
-        $response->assertSee('Get in Touch</h4>', false);
+        $response->assertSee('Get in Touch</p>', false);
         $response->assertSee('Tell us about your dataset and model goals. A technical lead will reply within 24 hours.', false);
         $response->assertSee('ebrahim@marveit.com', false);
         $response->assertSee('Mymensingh, Bangladesh | Serving clients worldwide', false);
@@ -895,5 +896,152 @@ class AgencySiteTest extends TestCase
 
         Storage::disk('public')->assertMissing('hero-videos/demo.mp4');
         Storage::disk('public')->assertMissing('hero-videos/posters/demo.jpg');
+    }
+
+    public function test_sitemap_xml_contains_core_routes_and_dynamic_records(): void
+    {
+        $response = $this->get('/sitemap.xml');
+
+        $response->assertStatus(200);
+        $this->assertStringContainsString('application/xml', (string) $response->headers->get('Content-Type'));
+        $response->assertSee('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', false);
+        $response->assertSee(route('services.index'), false);
+        $response->assertSee(route('industries'), false);
+        $response->assertSee(route('portfolio'), false);
+
+        $service = Service::where('is_active', true)->first();
+        if ($service) {
+            $response->assertSee(route('services.show', $service->slug), false);
+        }
+
+        $article = Article::published()->first();
+        if ($article) {
+            $response->assertSee(route('resources.show', $article->slug), false);
+        }
+    }
+
+    public function test_robots_txt_disallows_admin_and_declares_sitemap(): void
+    {
+        $robots = file_get_contents(public_path('robots.txt'));
+
+        $this->assertIsString($robots);
+        $this->assertStringContainsString('Disallow: /admin', $robots);
+        $this->assertStringContainsString('Disallow: /login', $robots);
+        $this->assertStringContainsString('Sitemap:', $robots);
+    }
+
+    public function test_pages_render_canonical_open_graph_and_json_ld_schemas(): void
+    {
+        $home = $this->get(route('home'));
+        $home->assertStatus(200);
+        $home->assertSee('<link rel="canonical" href="'.route('home').'">', false);
+        $home->assertSee('<meta property="og:title"', false);
+        $home->assertSee('"@type":"Organization"', false);
+        $home->assertSee('"@type":"WebSite"', false);
+
+        $service = Service::where('is_active', true)->firstOrFail();
+        $servicePage = $this->get(route('services.show', $service->slug));
+        $servicePage->assertStatus(200);
+        $servicePage->assertSee('<link rel="canonical" href="'.route('services.show', $service->slug).'">', false);
+        $servicePage->assertSee('"@type":"Service"', false);
+        $servicePage->assertSee('"@type":"BreadcrumbList"', false);
+        $servicePage->assertSee(route('industries'), false);
+        $servicePage->assertSee(route('portfolio'), false);
+
+        $article = Article::published()->firstOrFail();
+        $articlePage = $this->get(route('resources.show', $article->slug));
+        $articlePage->assertStatus(200);
+        $articlePage->assertSee('"@type":"Article"', false);
+
+        $searchPage = $this->get(route('resources.index', ['q' => 'annotation']));
+        $searchPage->assertStatus(200);
+        $searchPage->assertSee('<meta name="robots" content="noindex, follow">', false);
+        $searchPage->assertSee('<link rel="canonical" href="'.route('resources.index').'">', false);
+    }
+
+    public function test_legacy_redirects_return_301_permanent_status(): void
+    {
+        $this->get('/index.html')->assertStatus(301)->assertRedirect('/');
+        $this->get('/about-us')->assertStatus(301)->assertRedirect('/about');
+        $this->get('/computer-vision.html')->assertStatus(301)->assertRedirect('/services/computer-vision');
+    }
+
+    public function test_performance_caching_and_accessibility_heading_fixes(): void
+    {
+        $htaccess = file_get_contents(public_path('.htaccess'));
+        $this->assertIsString($htaccess);
+        $this->assertStringContainsString('ExpiresActive On', $htaccess);
+        $this->assertStringContainsString('Cache-Control', $htaccess);
+
+        $home = $this->get(route('home'));
+        $home->assertStatus(200);
+        $home->assertSee('feather.min.js" defer></script>', false);
+        $home->assertSee('rel="preload" as="style"', false);
+        $home->assertSee('width="160" height="40"', false);
+        $home->assertDontSee('<h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Core Services', false);
+        $home->assertDontSee('<h4 class="text-white font-bold text-sm tracking-wide mb-3 md:mb-4">Services</h4>', false);
+
+        $service = Service::where('is_active', true)->firstOrFail();
+        $servicePage = $this->get(route('services.show', $service->slug));
+        $servicePage->assertStatus(200);
+        $servicePage->assertSee('"@type":"FAQPage"', false);
+        $servicePage->assertSee('Frequently Asked Questions', false);
+    }
+
+    public function test_ga4_tracking_renders_when_configured_and_flashes_conversion_events(): void
+    {
+        \App\Models\SiteSetting::set('ga4_measurement_id', 'G-TEST12345');
+
+        $home = $this->get(route('home'));
+        $home->assertStatus(200);
+        $home->assertSee('https://www.googletagmanager.com/gtag/js?id=G-TEST12345', false);
+
+        $postResponse = $this->post(route('contact.store'), [
+            'name' => 'Test Tracker',
+            'email' => 'tracker@example.com',
+            'service' => 'Image Annotation',
+            'message' => 'Testing conversion event flash.',
+        ]);
+
+        $postResponse->assertRedirect(route('contact'));
+        $postResponse->assertSessionHas('conversion_event', 'contact_form_submit');
+    }
+
+    public function test_all_core_pages_have_single_h1_sequential_headings_and_gsc_verification_support(): void
+    {
+        \App\Models\SiteSetting::set('google_site_verification', 'test-gsc-token-xyz');
+
+        $routes = [
+            route('home'),
+            route('services.index'),
+            route('industries'),
+            route('portfolio'),
+            route('about'),
+            route('team'),
+            route('resources.index'),
+            route('careers'),
+            route('contact'),
+            route('free-trial'),
+            route('privacy-policy'),
+            route('terms-of-service'),
+        ];
+
+        foreach ($routes as $url) {
+            $res = $this->get($url);
+            $res->assertStatus(200);
+            $res->assertSee('<meta name="google-site-verification" content="test-gsc-token-xyz">', false);
+
+            $html = $res->getContent();
+            preg_match_all('/<h([1-6])\b[^>]*>/i', $html, $matches);
+            $levels = array_map('intval', $matches[1] ?? []);
+
+            $this->assertEquals(1, count(array_filter($levels, fn ($h) => $h === 1)), "Page $url should have exactly 1 <h1>");
+
+            $prev = 0;
+            foreach ($levels as $level) {
+                $this->assertFalse($prev > 0 && $level > $prev + 1, "Heading skip h{$prev}->h{$level} on $url");
+                $prev = $level;
+            }
+        }
     }
 }

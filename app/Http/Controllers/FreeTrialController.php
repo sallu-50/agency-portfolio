@@ -59,6 +59,7 @@ class FreeTrialController extends Controller
         ]);
 
         return redirect()->route('free-trial')
+            ->with('conversion_event', 'free_trial_submit')
             ->with('success', 'Your Free Trial Pilot request has been submitted successfully! Our engineering team will review your project guidelines and sample data and contact you within 24 hours.');
     }
 }

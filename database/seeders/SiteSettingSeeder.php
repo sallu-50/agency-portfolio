@@ -28,6 +28,11 @@ class SiteSettingSeeder extends Seeder
             ['key' => 'site_name', 'value' => 'Marveit AI', 'group' => 'branding', 'label' => 'Agency Name', 'type' => 'text', 'sort_order' => 11],
             ['key' => 'tagline', 'value' => 'High-Precision Data Annotation & AI Training Pipelines', 'group' => 'branding', 'label' => 'Tagline', 'type' => 'text', 'sort_order' => 12],
             ['key' => 'copyright_text', 'value' => '&copy; 2026 Marveit AI. All rights reserved.', 'group' => 'branding', 'label' => 'Footer Copyright Notice', 'type' => 'text', 'sort_order' => 13],
+
+            // Analytics & Conversion Tracking (CONV-01)
+            ['key' => 'ga4_measurement_id', 'value' => '', 'group' => 'analytics', 'label' => 'Google Analytics 4 Measurement ID', 'type' => 'text', 'sort_order' => 14],
+            ['key' => 'gtm_container_id', 'value' => '', 'group' => 'analytics', 'label' => 'Google Tag Manager Container ID', 'type' => 'text', 'sort_order' => 15],
+            ['key' => 'google_site_verification', 'value' => '', 'group' => 'analytics', 'label' => 'Google Search Console Verification Code', 'type' => 'text', 'sort_order' => 16],
         ];
 
         foreach ($settings as $setting) {

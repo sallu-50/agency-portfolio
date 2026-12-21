@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Careers at Marveit AI - Join Our Data Annotation & ML Engineering Team')
-@section('meta_description', 'Apply to join Marveit AI as a Data Annotator, Senior Data Annotator, QA Lead, Team Lead, or ML Data Engineer in Mymensingh, Bangladesh or remotely.')
+@section('title', 'Careers at Marveit AI - Data Annotation & QA Roles')
+@section('meta_description', 'Join Marveit AI as a Data Annotator, Senior Annotator, QA Lead, or Team Lead in ' . \App\Models\SiteSetting::get('office_address', 'Mymensingh, Bangladesh') . ' or remotely.')
 
 @push('styles')
     <style>
@@ -250,7 +250,7 @@
 
                     <!-- Open Roles -->
                     <div class="w-full space-y-3">
-                        <h2 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Open Roles (Click to Select)</h2>
+                        <h2 class="text-xs font-bold text-gray-600 uppercase tracking-wider mb-1">Open Roles (Click to Select)</h2>
 
                         @forelse ($openings as $opening)
                             <button type="button" onclick="selectCareerRole('{{ $opening->role_key ?? $opening->title }}')" class="cr-role-card">
@@ -299,7 +299,7 @@
                             <div class="mb-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-3">
                                 <i data-feather="check-circle" class="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5"></i>
                                 <div>
-                                    <h4 class="font-bold text-xs">Application Submitted!</h4>
+                                    <p class="font-bold text-xs">Application Submitted!</p>
                                     <p class="text-[11px] mt-0.5 text-emerald-800">{{ session('success') }}</p>
                                 </div>
                             </div>
@@ -307,7 +307,7 @@
 
                         @if (isset($errors) && $errors->any())
                             <div class="mb-5 p-4 rounded-xl bg-red-50 border border-red-200 text-red-900">
-                                <h4 class="font-bold text-xs mb-1">Please fix the following issues:</h4>
+                                <p class="font-bold text-xs mb-1">Please fix the following issues:</p>
                                 <ul class="list-disc list-inside text-[11px] space-y-0.5 text-red-700">
                                     @foreach ($errors->all() as $error)
                                         <li>{{ $error }}</li>

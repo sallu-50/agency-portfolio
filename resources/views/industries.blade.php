@@ -1,7 +1,18 @@
 @extends('layouts.app')
 
-@section('title', 'Industries We Serve - Marveit AI | Domain-Specific Data Annotation')
-@section('meta_description', 'Domain-specific data annotation services for Automotive & Autonomous Driving, Healthcare & Medical AI, Retail & E-Commerce, Agriculture & Drone Imagery, Voice AI, and LLM & Generative AI.')
+@section('title', 'Industries We Serve - Marveit AI Data Annotation')
+@section('meta_description', 'Domain-specific data annotation for Automotive, Healthcare, Retail, Agriculture, Voice AI, and LLMs. NDA-protected pipelines with 99.8% QA accuracy.')
+
+@push('schema')
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Industries', 'item' => route('industries')],
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @push('styles')
     <style>
@@ -150,7 +161,7 @@
 
                                 @if (!empty($industry->what_we_label))
                                     <div class="pt-4 border-t border-gray-100">
-                                        <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">What We Label</h3>
+                                        <h3 class="text-xs font-bold uppercase tracking-wider text-gray-600 mb-3">What We Label</h3>
                                         <ul class="space-y-2.5 text-xs text-gray-600">
                                             @foreach ((array) $industry->what_we_label as $bullet)
                                                 <li class="flex items-start gap-2">
@@ -182,10 +193,16 @@
                     <p class="text-sm md:text-base text-gray-600 leading-relaxed max-w-2xl mx-auto mb-8">
                         We draft custom annotation guidelines for any domain—backed by bilateral NDAs, 99.8% QA accuracy, and pilot turnaround Within 24 Hours.
                     </p>
-                    <div>
+                    <div class="flex flex-wrap items-center justify-center gap-4">
                         <a href="{{ route('free-trial') }}" class="ind-cta-btn">
                             <span>Start Free Trial</span>
                             <i data-feather="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="{{ route('services.index') }}" class="text-sm font-semibold text-blue-600 hover:underline px-3 py-2">
+                            Explore Services &rarr;
+                        </a>
+                        <a href="{{ route('portfolio') }}" class="text-sm font-semibold text-blue-600 hover:underline px-3 py-2">
+                            View Case Studies &rarr;
                         </a>
                     </div>
                 </div>

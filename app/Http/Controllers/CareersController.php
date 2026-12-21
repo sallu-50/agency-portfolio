@@ -50,6 +50,7 @@ class CareersController extends Controller
         ]);
 
         return redirect()->route('careers')
+            ->with('conversion_event', 'career_application_submit')
             ->with('success', 'Your application has been submitted successfully! Our leadership and hiring team will review your resume and reply within 24 hours.');
     }
 }

@@ -1,7 +1,63 @@
 @extends('layouts.app')
 
 @section('title', $service->title . ' - Marveit AI Data Annotation')
-@section('meta_description', $service->short_description ?: Str::limit($service->description, 150))
+@section('meta_description', Str::limit(($service->description ?: $service->short_description) . ' Delivered under mutual NDA with 99.8% QA accuracy and 24-hour pilot turnaround.', 158))
+
+@push('schema')
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'Service',
+        'name' => $service->title,
+        'description' => $service->short_description ?: Str::limit($service->description, 160),
+        'serviceType' => $service->title,
+        'url' => route('services.show', $service->slug),
+        'provider' => [
+            '@type' => 'Organization',
+            'name' => 'Marveit AI',
+            'url' => url('/'),
+        ],
+        'areaServed' => 'Worldwide',
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Services', 'item' => route('services.index')],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $service->title, 'item' => route('services.show', $service->slug)],
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => [
+            [
+                '@type' => 'Question',
+                'name' => 'How quickly can Marveit AI deliver a ' . $service->title . ' pilot?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'We deliver calibrated sample batches and full accuracy reports within 24 hours after receiving your guidelines and sample files.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'What quality assurance checks are applied to ' . $service->title . '?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Every batch passes multi-stage annotation, independent peer review, and senior QA sign-off against a 99.8% precision SLA.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'How is sensitive training data protected?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'All projects begin under a mutual NDA with role-based access control, encrypted transfers, and optional in-VPN labeling inside your own environment.',
+                ],
+            ],
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     <div class="pt-24 md:pt-28" style="background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%); min-height: 100vh;">
@@ -83,10 +139,10 @@
                         <!-- Key Features & Annotation Deliverables -->
                         @if (!empty($service->features))
                             <div>
-                                <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                                <h2 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
                                     <i data-feather="check-square" class="w-5 h-5 text-blue-600"></i>
                                     Key Capabilities & Deliverables
-                                </h3>
+                                </h2>
 
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     @foreach ($service->features as $feature)
@@ -98,8 +154,8 @@
                                                 <i data-feather="check" class="w-4 h-4"></i>
                                             </div>
                                             <div>
-                                                <h4 class="font-bold text-sm text-gray-800">{{ $feature }}</h4>
-                                                <p class="text-xs text-gray-500 mt-0.5">Handled with custom guidelines, automated
+                                                <h3 class="font-bold text-sm text-gray-800">{{ $feature }}</h3>
+                                                <p class="text-xs text-gray-600 mt-0.5">Handled with custom guidelines, automated
                                                     pre-labeling, and multi-tier verification.</p>
                                             </div>
                                         </div>
@@ -110,38 +166,83 @@
 
                         <!-- Quality Assurance & Security Protocols -->
                         <div class="p-8 rounded-3xl bg-blue-900 text-white">
-                            <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                            <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
                                 <i data-feather="shield" class="w-5 h-5 text-blue-300"></i>
                                 Quality & Security Assurance
-                            </h3>
-                            <p class="text-xs md:text-sm text-blue-100/90 leading-relaxed mb-6">
+                            </h2>
+                            <p class="text-xs md:text-sm text-blue-100 leading-relaxed mb-6">
                                 All {{ $service->title }} projects are executed under stringent bilateral NDAs, with SOC 2
                                 compliance, encrypted transmission, and continuous consensus arbitration to eliminate
                                 labeler bias.
                             </p>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/10 text-center">
                                 <div class="p-3 bg-white/5 rounded-xl border border-white/10">
-                                    <div class="text-lg font-extrabold text-blue-300">99.8%</div>
-                                    <div class="text-[11px] text-blue-200/80 mt-0.5">Precision SLA</div>
+                                    <div class="text-lg font-extrabold text-blue-200">99.8%</div>
+                                    <div class="text-[11px] text-blue-100 mt-0.5">Precision SLA</div>
                                 </div>
                                 <div class="p-3 bg-white/5 rounded-xl border border-white/10">
-                                    <div class="text-lg font-extrabold text-blue-300">Within 24 hours</div>
-                                    <div class="text-[11px] text-blue-200/80 mt-0.5">Pilot Turnaround</div>
+                                    <div class="text-lg font-extrabold text-blue-200">Within 24 hours</div>
+                                    <div class="text-[11px] text-blue-100 mt-0.5">Pilot Turnaround</div>
                                 </div>
                                 <div class="p-3 bg-white/5 rounded-xl border border-white/10">
-                                    <div class="text-lg font-extrabold text-blue-300">SOC 2 / GDPR</div>
-                                    <div class="text-[11px] text-blue-200/80 mt-0.5">Data Privacy Shield</div>
+                                    <div class="text-lg font-extrabold text-blue-200">SOC 2 / GDPR</div>
+                                    <div class="text-[11px] text-blue-100 mt-0.5">Data Privacy Shield</div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Back Button -->
-                        <div class="pt-6">
+                        <!-- Delivery Workflow & Service FAQs (CONTENT-01) -->
+                        <div class="p-8 rounded-3xl bg-white border border-gray-100 shadow-xs space-y-6">
+                            <h2 class="text-xl font-bold text-gray-900">
+                                How Our {{ $service->title }} Workflow Works
+                            </h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+                                <div class="p-4 rounded-2xl bg-slate-50">
+                                    <div class="text-xs font-bold text-blue-600 mb-1">01 &middot; Pilot &amp; Calibration</div>
+                                    <p class="text-xs text-gray-600 leading-relaxed">We align on edge-case definitions using a complimentary sample batch within 24 hours.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-slate-50">
+                                    <div class="text-xs font-bold text-blue-600 mb-1">02 &middot; Production Labeling</div>
+                                    <p class="text-xs text-gray-600 leading-relaxed">Dedicated domain pods label inside CVAT, Label Studio, V7, or your private platform.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-slate-50">
+                                    <div class="text-xs font-bold text-blue-600 mb-1">03 &middot; Multi-Stage QA Audit</div>
+                                    <p class="text-xs text-gray-600 leading-relaxed">Senior QA sign-off guarantees 99.8% accuracy with JSON/COCO/YOLO export reports.</p>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-gray-100 space-y-4">
+                                <h3 class="text-base font-bold text-gray-900">Frequently Asked Questions</h3>
+                                <div class="space-y-3 text-xs text-gray-600">
+                                    <div>
+                                        <p class="font-semibold text-gray-900">How quickly can Marveit AI deliver a {{ $service->title }} pilot?</p>
+                                        <p class="mt-0.5 leading-relaxed">We deliver calibrated sample batches and full accuracy reports within 24 hours after receiving your guidelines and sample files.</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">What quality assurance checks are applied?</p>
+                                        <p class="mt-0.5 leading-relaxed">Every batch passes multi-stage annotation, independent peer review, and senior QA sign-off against a 99.8% precision SLA.</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-gray-900">How is sensitive training data protected?</p>
+                                        <p class="mt-0.5 leading-relaxed">All projects begin under a mutual NDA with role-based access control, encrypted transfers, and optional in-VPN labeling inside your own environment.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contextual Internal Links & Back Button -->
+                        <div class="pt-6 flex flex-wrap items-center justify-between gap-4 border-t border-gray-200/70">
                             <a href="{{ route('services.index') }}"
                                 class="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-blue-600 transition">
                                 <i data-feather="arrow-left" class="w-4 h-4"></i>
                                 <span>Back to All Services</span>
                             </a>
+
+                            <div class="flex flex-wrap items-center gap-4 text-xs font-semibold">
+                                <a href="{{ route('industries') }}" class="text-blue-600 hover:underline">Explore Industries &rarr;</a>
+                                <a href="{{ route('portfolio') }}" class="text-blue-600 hover:underline">View Case Studies &rarr;</a>
+                                <a href="{{ route('free-trial') }}" class="text-blue-600 hover:underline">Start Free Pilot &rarr;</a>
+                            </div>
                         </div>
                     </div>
 
@@ -158,9 +259,9 @@
                                 class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-blue-500/30 text-blue-200 border border-blue-400/30 mb-4">
                                 Pilot Project
                             </span>
-                            <h3 class="text-xl font-bold mb-3">
+                            <h2 class="text-xl font-bold mb-3">
                                 Need {{ $service->title }} for your ML Model?
-                            </h3>
+                            </h2>
                             <p class="text-xs text-blue-100/80 leading-relaxed mb-6">
                                 Send us your sample dataset and guidelines. We will execute a free benchmark validation
                                 batch.
@@ -184,7 +285,7 @@
 
                         <!-- Explore Other Services List -->
                         <div class="p-6 rounded-3xl bg-gray-50 border border-gray-100">
-                            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Other Services</h4>
+                            <h2 class="text-xs font-bold text-gray-600 uppercase tracking-wider mb-4">Other Services</h2>
                             <div class="space-y-3">
                                 @foreach ($otherServices as $other)
                                     <a href="{{ route('services.show', $other->slug) }}"
@@ -196,13 +297,13 @@
                                                 <i data-feather="{{ $other->icon ?: 'database' }}" class="w-4 h-4"></i>
                                             </div>
                                             <div>
-                                                <h5
-                                                    class="text-xs font-bold text-gray-800 group-hover:text-blue-600 transition">
-                                                    {{ $other->title }}</h5>
+                                                <span
+                                                    class="text-xs font-bold text-gray-800 group-hover:text-blue-600 transition block">
+                                                    {{ $other->title }}</span>
                                             </div>
                                         </div>
                                         <i data-feather="chevron-right"
-                                            class="w-4 h-4 text-gray-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition"></i>
+                                            class="w-4 h-4 text-gray-500 group-hover:text-blue-600 group-hover:translate-x-0.5 transition"></i>
                                     </a>
                                 @endforeach
                             </div>

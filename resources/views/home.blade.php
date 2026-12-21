@@ -5,6 +5,12 @@
 
 @section('main_class', 'pt-20 md:pt-24 pb-16')
 
+@if (isset($heroVideo) && $heroVideo && $heroVideo->poster_url)
+    @push('head')
+        <link rel="preload" as="image" href="{{ $heroVideo->poster_url }}" fetchpriority="high">
+    @endpush
+@endif
+
 @push('styles')
     <style>
         .home-section {
@@ -105,6 +111,7 @@
                         @if ($heroVideo && $heroVideo->poster_url)
                             <div class="absolute inset-0 -z-10 flex items-center justify-center bg-gray-950">
                                 <img src="{{ $heroVideo->poster_url }}" alt="{{ $heroVideo->title ?? 'Hero Video Thumbnail' }}"
+                                    fetchpriority="high" decoding="async"
                                     style="width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;">
                             </div>
                             <div class="absolute inset-0 -z-10"
@@ -135,7 +142,7 @@
                                     <p class="text-white font-bold text-base">
                                         {{ $heroVideo->title ?? 'Watch our workflow' }}
                                     </p>
-                                    <p class="text-gray-300 text-xs">
+                                    <p class="text-gray-100 text-xs">
                                         {{ $heroVideo->sub_caption ?? 'See how we label data with precision & strict SLAs' }}
                                     </p>
                                 </div>
@@ -158,19 +165,19 @@
         <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-gray-100">
             <div class="pt-2 md:pt-0">
                 <div class="text-3xl md:text-4xl font-extrabold text-blue-600 mb-1">99%</div>
-                <p class="text-xs md:text-sm text-gray-500 font-medium">Target Accuracy</p>
+                <p class="text-xs md:text-sm text-gray-600 font-medium">Target Accuracy</p>
             </div>
             <div class="pt-4 md:pt-0">
                 <div class="text-3xl md:text-4xl font-extrabold text-blue-600 mb-1">100K+</div>
-                <p class="text-xs md:text-sm text-gray-500 font-medium">Annotations Delivered</p>
+                <p class="text-xs md:text-sm text-gray-600 font-medium">Annotations Delivered</p>
             </div>
             <div class="pt-4 md:pt-0">
                 <div class="text-3xl md:text-4xl font-extrabold text-blue-600 mb-1">24h</div>
-                <p class="text-xs md:text-sm text-gray-500 font-medium">Within 24 Hours Turnaround</p>
+                <p class="text-xs md:text-sm text-gray-600 font-medium">Within 24 Hours Turnaround</p>
             </div>
             <div class="pt-4 md:pt-0">
                 <div class="text-3xl md:text-4xl font-extrabold text-blue-600 mb-1">100%</div>
-                <p class="text-xs md:text-sm text-gray-500 font-medium">NDA-Protected</p>
+                <p class="text-xs md:text-sm text-gray-600 font-medium">NDA-Protected</p>
             </div>
         </div>
     </section>
@@ -353,7 +360,7 @@
                             </p>
                             @if (!empty($industry->what_we_label))
                                 <div class="pt-4 border-t border-gray-100 mb-6 flex-grow flex flex-col">
-                                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400 block mb-2">What we label:</span>
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-600 block mb-2">What we label:</span>
                                     <p class="text-xs md:text-sm text-gray-600 leading-relaxed" style="min-height: 72px;">
                                         {{ implode(', ', (array) $industry->what_we_label) }}
                                     </p>
@@ -396,7 +403,7 @@
                                     {{ $defaultInd['desc'] }}
                                 </p>
                                 <div class="pt-4 border-t border-gray-100 mb-6 flex-grow flex flex-col">
-                                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-400 block mb-2">What we label:</span>
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-600 block mb-2">What we label:</span>
                                     <p class="text-xs md:text-sm text-gray-600 leading-relaxed" style="min-height: 72px;">
                                         {{ $defaultInd['what'] }}
                                     </p>

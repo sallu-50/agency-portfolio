@@ -66,10 +66,10 @@
             <!-- 1. Brand Section -->
             <div class="space-y-4">
                 <a href="{{ route('home') }}" class="inline-block" aria-label="Marveit AI Home">
-                    <img src="{{ asset('image/Marveit ABCD.svg') }}" alt="Marveit AI Logo"
+                    <img src="{{ asset('image/Marveit ABCD.svg') }}" alt="Marveit AI Logo" width="160" height="40"
                         class="h-10 w-auto brightness-0 invert" style="height: 40px; width: auto; display: block;">
                 </a>
-                <p class="text-xs sm:text-sm leading-relaxed text-gray-400 max-w-sm">
+                <p class="text-xs sm:text-sm leading-relaxed text-gray-300 max-w-sm">
                     Human-in-the-loop data annotation for computer vision, NLP, audio and video AI. Accurate labels, secure data handling and clear delivery, built around your guidelines.
                 </p>
                 <!-- Social Links: LinkedIn · Facebook -->
@@ -91,7 +91,7 @@
 
             <!-- 2. Services -->
             <div>
-                <h4 class="text-white font-bold text-sm tracking-wide mb-3 md:mb-4">Services</h4>
+                <p class="text-white font-bold text-sm tracking-wide mb-3 md:mb-4">Services</p>
                 <ul class="space-y-2 text-xs sm:text-sm flex flex-col">
                     <li><a href="{{ route('services.show', 'data-collection') }}"
                             class="text-gray-300 hover:text-blue-400 py-0.5 inline-block transition-colors">Data Collection</a></li>
@@ -110,7 +110,7 @@
 
             <!-- 3. Industries -->
             <div>
-                <h4 class="text-white font-bold text-sm tracking-wide mb-3 md:mb-4">Industries</h4>
+                <p class="text-white font-bold text-sm tracking-wide mb-3 md:mb-4">Industries</p>
                 <ul class="space-y-2 text-xs sm:text-sm flex flex-col">
                     <li><a href="{{ route('industries') }}#automotive"
                             class="text-gray-300 hover:text-blue-400 py-0.5 inline-block transition-colors">Automotive</a></li>
@@ -129,7 +129,7 @@
 
             <!-- 4. Company -->
             <div>
-                <h4 class="text-white font-bold text-sm tracking-wide mb-3 md:mb-4">Company</h4>
+                <p class="text-white font-bold text-sm tracking-wide mb-3 md:mb-4">Company</p>
                 <ul class="space-y-2 text-xs sm:text-sm flex flex-col">
                     <li><a href="{{ route('about') }}"
                             class="text-gray-300 hover:text-blue-400 py-0.5 inline-block transition-colors">About Us</a></li>
@@ -148,8 +148,8 @@
 
             <!-- 5. Get in Touch -->
             <div class="space-y-4">
-                <h4 class="text-white font-bold text-sm tracking-wide mb-3 md:mb-4">Get in Touch</h4>
-                <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                <p class="text-white font-bold text-sm tracking-wide mb-3 md:mb-4">Get in Touch</p>
+                <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
                     Tell us about your dataset and model goals. A technical lead will reply within 24 hours.
                 </p>
                 <div class="flex flex-col gap-2.5 pt-1">
@@ -158,7 +158,7 @@
                         <i data-feather="mail" class="w-4 h-4 text-blue-400 flex-shrink-0"></i>
                         <span class="break-all">{{ \App\Models\SiteSetting::get('contact_email', 'ebrahim@marveit.com') }}</span>
                     </a>
-                    <div class="flex items-start gap-2.5 text-gray-400 text-xs sm:text-sm leading-snug">
+                    <div class="flex items-start gap-2.5 text-gray-300 text-xs sm:text-sm leading-snug">
                         <i data-feather="globe" class="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5"></i>
                         <span>{{ \App\Models\SiteSetting::get('office_address', 'Mymensingh, Bangladesh') }} | Serving clients worldwide</span>
                     </div>
@@ -167,7 +167,7 @@
                     <a href="https://wa.me/{{ \App\Models\SiteSetting::get('whatsapp_number', '8801753499696') }}?text=Hello%20Marveit%20AI%20Team!%20I%20would%20like%20to%20discuss%20a%20data%20annotation%20project."
                         target="_blank" rel="noopener noreferrer"
                         class="inline-flex items-center gap-2 text-white text-xs font-semibold px-4 py-2.5 rounded-lg shadow-sm hover:shadow hover:-translate-y-0.5 transition hover:opacity-90"
-                        style="background-color: #25D366; color: #ffffff;">
+                        style="background-color: #15803d; color: #ffffff;">
                         <i data-feather="message-circle" class="w-4 h-4"></i>
                         <span>WhatsApp Chat</span>
                     </a>
@@ -176,11 +176,11 @@
         </div>
 
         <!-- Bottom Copyright Bar -->
-        <div class="footer-bottom-bar text-xs text-gray-400">
+        <div class="footer-bottom-bar text-xs text-gray-300">
             <p>{!! \App\Models\SiteSetting::get('copyright_text', '&copy; 2026 Marveit AI. All rights reserved.') !!}</p>
-            <div class="flex items-center gap-3 text-gray-400">
+            <div class="flex items-center gap-3 text-gray-300">
                 <a href="{{ route('privacy-policy') }}" class="hover:text-white transition-colors">Privacy Policy</a>
-                <span class="text-gray-600">|</span>
+                <span class="text-gray-400">|</span>
                 <a href="{{ route('terms-of-service') }}" class="hover:text-white transition-colors">Terms of Service</a>
             </div>
         </div>

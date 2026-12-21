@@ -3,6 +3,17 @@
 @section('title', 'AI Data Annotation & Collection Services - Marveit AI')
 @section('meta_description', 'Explore Marveit AI full-spectrum data annotation services: Computer Vision, NLP text labeling, audio transcription, video object tracking, and custom dataset collection.')
 
+@push('schema')
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Services', 'item' => route('services.index')],
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
+
 @section('content')
     <div class="pt-24 md:pt-28" style="background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%); min-height: 100vh;">
         <!-- Hero Section -->
@@ -68,7 +79,7 @@
 
                                     @if (!empty($service->features))
                                         <div class="pt-4 border-t border-gray-100 mb-6">
-                                            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Key
+                                            <h4 class="text-xs font-bold text-gray-600 uppercase tracking-wider mb-3">Key
                                                 Deliverables</h4>
                                             <ul class="space-y-2 text-xs text-gray-600">
                                                 @foreach ($service->features as $feature)
@@ -139,7 +150,7 @@
 
                                     @if (!empty($service->features))
                                         <div class="pt-4 border-t border-gray-100 mb-6">
-                                            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Key
+                                            <h4 class="text-xs font-bold text-gray-600 uppercase tracking-wider mb-3">Key
                                                 Deliverables</h4>
                                             <ul class="space-y-2 text-xs text-gray-600">
                                                 @foreach ($service->features as $feature)
@@ -175,7 +186,7 @@
         <!-- Tooling & Integration Strip -->
         <section class="py-16 bg-transparent">
             <div class="container mx-auto px-6 max-w-4xl text-center">
-                <h3 class="text-xl font-bold text-gray-900 mb-4">Supported Platforms & Export Formats</h3>
+                <h2 class="text-xl font-bold text-gray-900 mb-4">Supported Platforms & Export Formats</h2>
                 <p class="text-sm text-gray-600 mb-8">
                     We adapt directly to your preferred annotation environment or provide turnkey data delivery in standard
                     AI schemas.

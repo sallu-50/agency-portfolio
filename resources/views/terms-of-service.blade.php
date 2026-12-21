@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Terms of Service - Marveit AI | Enterprise Annotation Standards')
-@section('meta_description', 'Review Marveit AI Terms of Service and Master Services Agreement. Transparent deliverables, guaranteed quality SLAs, 100% client IP ownership, mutual NDAs, and secure data handling.')
+@section('meta_description', 'Marveit AI Terms of Service: transparent deliverables, 99.8% QA accuracy SLAs, 100% client IP ownership, mutual NDAs, and secure data handling.')
 
 @section('content')
     <style>
@@ -329,7 +329,7 @@
                                 <i data-feather="check" class="w-3 h-3 text-blue-600"></i>
                                 <span>Pre-Project Protocol</span>
                             </div>
-                            <h3 class="text-base font-bold text-gray-900 tracking-tight">Need an NDA Signed First?</h3>
+                            <h2 class="text-base font-bold text-gray-900 tracking-tight">Need an NDA Signed First?</h2>
                             <p class="text-xs text-gray-600 leading-relaxed">
                                 We regularly sign bilateral NDAs with machine learning teams, autonomous driving labs, and healthcare startups prior to viewing guidelines.
                             </p>
@@ -339,9 +339,9 @@
                                     <span>Request a Pilot with NDA</span>
                                     <i data-feather="arrow-right" class="w-3 h-3"></i>
                                 </a>
-                                <a href="mailto:ebrahim@marveit.com?subject=NDA%20Request%20-%20Data%20Annotation%20Project"
-                                    class="inline-flex items-center gap-1.5 text-[11px] font-medium text-gray-500 hover:text-blue-600 transition pt-0.5">
-                                    <i data-feather="mail" class="w-3 h-3 text-gray-400"></i>
+                                <a href="mailto:{{ \App\Models\SiteSetting::get('contact_email', 'ebrahim@marveit.com') }}?subject=NDA%20Request%20-%20Data%20Annotation%20Project"
+                                    class="inline-flex items-center gap-1.5 text-[11px] font-medium text-gray-600 hover:text-blue-600 transition pt-0.5">
+                                    <i data-feather="mail" class="w-3 h-3 text-gray-500"></i>
                                     <span>Send Your Standard NDA Draft</span>
                                 </a>
                             </div>
@@ -623,7 +623,7 @@
                             </div>
                             <div class="mt-8 pt-6 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
                                 <div>
-                                    <h4 class="font-bold text-gray-900 text-sm">Ready to execute an SOW or mutual NDA?</h4>
+                                    <h3 class="font-bold text-gray-900 text-sm">Ready to execute an SOW or mutual NDA?</h3>
                                     <p class="text-xs text-gray-500">Contact our solutions team to define guidelines and launch your custom pilot.</p>
                                 </div>
                                 <div class="flex items-center gap-3">

@@ -2,6 +2,20 @@
 
 @section('title', 'Resources, Articles & AI Insights - Marveit AI')
 @section('meta_description', 'Discover technical articles, data annotation benchmarks, computer vision methodologies, and RLHF alignment guides curated by Marveit AI engineers.')
+@if (request()->filled('q'))
+    @section('meta_robots', 'noindex, follow')
+@endif
+
+@push('schema')
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Resources', 'item' => route('resources.index')],
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     <div class="pt-24 md:pt-28 pb-20"
@@ -105,13 +119,13 @@
         <!-- Articles Grid Section -->
         <section class="container mx-auto px-6 max-w-6xl">
             <div class="flex items-center justify-between mb-8">
-                <h3 class="text-xl sm:text-2xl font-bold text-gray-900">
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-900">
                     @if ($activeCategory !== 'all')
                         {{ $activeCategory }} Articles
                     @else
                         Latest Publications
                     @endif
-                </h3>
+                </h2>
                 <span class="text-xs text-gray-500 font-medium">{{ $articles->total() }} total articles</span>
             </div>
 
@@ -152,15 +166,15 @@
                         <!-- Card Body -->
                         <div class="p-6 sm:p-7 flex flex-col flex-grow justify-between">
                             <div>
-                                <div class="text-[11px] text-gray-400 font-medium mb-2">
+                                <div class="text-[11px] text-gray-600 font-medium mb-2">
                                     {{ $article->formatted_date }}
                                 </div>
-                                <h4
+                                <h3
                                     class="text-base sm:text-lg font-bold text-gray-900 mb-2.5 leading-snug group-hover:text-blue-600 transition-colors">
                                     <a href="{{ route('resources.show', $article->slug) }}">
                                         {{ $article->title }}
                                     </a>
-                                </h4>
+                                </h3>
                                 <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4 line-clamp-3">
                                     {{ $article->excerpt }}
                                 </p>
@@ -190,7 +204,7 @@
                             class="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
                             <i data-feather="book-open" class="w-8 h-8"></i>
                         </div>
-                        <h4 class="text-lg font-bold text-gray-900 mb-1">No articles found</h4>
+                        <h3 class="text-lg font-bold text-gray-900 mb-1">No articles found</h3>
                         <p class="text-sm text-gray-500 mb-6">No published articles match your current category or search
                             criteria.</p>
                         <a href="{{ route('resources.index') }}"
@@ -219,10 +233,10 @@
                         class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-600 border border-blue-100 mb-4">
                         Tailored Machine Learning Pipelines
                     </span>
-                    <h3 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3 leading-tight"
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-3 leading-tight"
                         style="color: #0f172a;">
                         Need Custom Datasets Engineered to Your Precise Spec?
-                    </h3>
+                    </h2>
                     <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-6" style="color: #475569;">
                         Accelerate model convergence with pixel-accurate 2D/3D annotation, rigorous QA SLAs, and guaranteed
                         security compliance.

@@ -65,6 +65,9 @@ class ManageSiteSettings extends Page
             'site_name' => SiteSetting::get('site_name', 'Marveit AI'),
             'tagline' => SiteSetting::get('tagline', 'High-Precision Data Annotation & AI Training Pipelines'),
             'copyright_text' => SiteSetting::get('copyright_text', '&copy; 2026 Marveit AI. All rights reserved.'),
+            'ga4_measurement_id' => SiteSetting::get('ga4_measurement_id', ''),
+            'gtm_container_id' => SiteSetting::get('gtm_container_id', ''),
+            'google_site_verification' => SiteSetting::get('google_site_verification', ''),
         ]);
     }
 
@@ -149,6 +152,27 @@ class ManageSiteSettings extends Page
                                     ->columnSpanFull()
                                     ->rows(2)
                                     ->required(),
+                            ]),
+                    ]),
+
+                Section::make('অ্যানালিটিক্স ও কনভার্সন ট্র্যাকিং (GA4 / GTM Tracking)')
+                    ->description('গুগল অ্যানালিটিক্স ৪ (GA4) অথবা গুগল ট্যাগ ম্যানেজার (GTM) আইডি বসালে ফর্ম সাবমিশন ও বাটন ক্লিক স্বয়ংক্রিয়ভাবে ট্র্যাক হবে।')
+                    ->components([
+                        Grid::make(2)
+                            ->schema([
+                                TextInput::make('ga4_measurement_id')
+                                    ->label('GA4 Measurement ID')
+                                    ->placeholder('G-XXXXXXXXXX')
+                                    ->helperText('যেমন: G-XXXXXXXXXX (ঐচ্ছিক)'),
+                                TextInput::make('gtm_container_id')
+                                    ->label('Google Tag Manager ID')
+                                    ->placeholder('GTM-XXXXXXX')
+                                    ->helperText('যেমন: GTM-XXXXXXX (ঐচ্ছিক)'),
+                                TextInput::make('google_site_verification')
+                                    ->label('Google Search Console Verification Code')
+                                    ->placeholder('google-site-verification content token')
+                                    ->helperText('GSC ডোমেইন ভেরিফিকেশন টোকেন (ঐচ্ছিক)')
+                                    ->columnSpanFull(),
                             ]),
                     ]),
             ]);
