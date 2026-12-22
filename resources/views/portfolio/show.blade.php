@@ -216,7 +216,7 @@
                         <!-- Related Projects -->
                         @if ($relatedProjects->isNotEmpty())
                             <div class="p-6 rounded-3xl bg-gray-50 border border-gray-100">
-                                <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Related Case Studies</h4>
+                                <h2 class="text-xs font-bold text-gray-600 uppercase tracking-wider mb-4">Related Case Studies</h2>
                                 <div class="space-y-4">
                                     @foreach ($relatedProjects as $related)
                                         <a href="{{ route('portfolio.show', $related->slug) }}"
@@ -227,8 +227,8 @@
                                             </div>
                                             <div class="flex-grow min-w-0">
                                                 <span class="text-[10px] font-bold text-blue-600">{{ $related->category }}</span>
-                                                <h5 class="text-xs font-bold text-gray-800 group-hover:text-blue-600 transition truncate">{{ $related->title }}</h5>
-                                                <p class="text-[11px] text-gray-400 truncate">{{ $related->metrics ?: $related->client_name }}</p>
+                                                <h3 class="text-xs font-bold text-gray-800 group-hover:text-blue-600 transition truncate">{{ $related->title }}</h3>
+                                                <p class="text-[11px] text-gray-600 truncate">{{ $related->metrics ?: $related->client_name }}</p>
                                             </div>
                                         </a>
                                     @endforeach
@@ -243,5 +243,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/before-after-slider.js') }}" defer></script>
+    <script src="{{ asset('js/before-after-slider.js') }}?v={{ filemtime(public_path('js/before-after-slider.js')) }}" defer></script>
 @endpush

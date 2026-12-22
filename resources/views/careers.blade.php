@@ -427,7 +427,7 @@
                                     <span>Submit Application</span>
                                     <i data-feather="arrow-right" class="w-4 h-4"></i>
                                 </button>
-                                <p class="text-xs text-gray-400 text-center" style="font-size: 11px;">
+                                <p class="text-xs text-gray-600 text-center" style="font-size: 11px;">
                                     We reply to qualified applicants within 24 hours.
                                 </p>
                             </div>

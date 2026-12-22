@@ -201,7 +201,7 @@
                         $tagsArray = is_array($article->tags) ? $article->tags : explode(',', (string) $article->tags);
                     @endphp
                     <div class="pt-8 mt-10 border-t border-gray-100 flex flex-wrap items-center gap-2">
-                        <span class="text-xs font-bold text-gray-400 mr-2 uppercase tracking-wider">Related Topics:</span>
+                        <span class="text-xs font-bold text-gray-600 mr-2 uppercase tracking-wider">Related Topics:</span>
                         @foreach ($tagsArray as $tag)
                             @if (trim($tag) !== '')
                                 <span class="px-3 py-1 rounded-lg bg-gray-50 border border-gray-200 text-xs text-gray-600 font-medium">

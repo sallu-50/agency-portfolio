@@ -225,7 +225,7 @@
                                         <i data-feather="map-pin" class="w-4 h-4"></i>
                                     </div>
                                     <div>
-                                        <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Office Address</div>
+                                        <div class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Office Address</div>
                                         <div class="font-semibold text-gray-900 mt-0.5">{{ \App\Models\SiteSetting::get('office_address', 'Mymensingh, Bangladesh') }}</div>
                                     </div>
                                 </div>
@@ -234,7 +234,7 @@
                                         <i data-feather="clock" class="w-4 h-4"></i>
                                     </div>
                                     <div>
-                                        <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Response &amp; Pilot SLA</div>
+                                        <div class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Response &amp; Pilot SLA</div>
                                         <div class="font-semibold text-gray-900 mt-0.5">{{ \App\Models\SiteSetting::get('sla_response_time', 'Within 24 hours') }}</div>
                                     </div>
                                 </div>
@@ -243,7 +243,7 @@
                                         <i data-feather="shield" class="w-4 h-4"></i>
                                     </div>
                                     <div>
-                                        <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Security &amp; Confidentiality</div>
+                                        <div class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Security &amp; Confidentiality</div>
                                         <div class="font-semibold text-gray-900 mt-0.5">Mutual NDA, RBAC &amp; Zero Public Model Training</div>
                                     </div>
                                 </div>
@@ -252,7 +252,7 @@
                                         <i data-feather="mail" class="w-4 h-4"></i>
                                     </div>
                                     <div>
-                                        <div class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Direct Contact</div>
+                                        <div class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Direct Contact</div>
                                         <a href="mailto:{{ \App\Models\SiteSetting::get('contact_email', 'ebrahim@marveit.com') }}" class="font-semibold text-blue-600 hover:underline mt-0.5 inline-block">{{ \App\Models\SiteSetting::get('contact_email', 'ebrahim@marveit.com') }}</a>
                                     </div>
                                 </div>

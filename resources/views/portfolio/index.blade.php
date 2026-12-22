@@ -252,5 +252,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('js/before-after-slider.js') }}" defer></script>
+    <script src="{{ asset('js/before-after-slider.js') }}?v={{ filemtime(public_path('js/before-after-slider.js')) }}" defer></script>
 @endpush

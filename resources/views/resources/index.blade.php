@@ -101,7 +101,7 @@
                                     </div>
                                     <div>
                                         <div class="text-xs font-bold text-gray-900">{{ $featuredArticle->author_name }}</div>
-                                        <div class="text-[11px] text-gray-400">{{ $featuredArticle->formatted_date }}</div>
+                                        <div class="text-[11px] text-gray-600">{{ $featuredArticle->formatted_date }}</div>
                                     </div>
                                 </div>
                                 <a href="{{ route('resources.show', $featuredArticle->slug) }}"

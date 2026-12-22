@@ -936,7 +936,7 @@ class AgencySiteTest extends TestCase
         $home->assertStatus(200);
         $home->assertSee('<link rel="canonical" href="'.route('home').'">', false);
         $home->assertSee('<meta property="og:title"', false);
-        $home->assertSee('"@type":"Organization"', false);
+        $home->assertSee('"@type":["Organization","ProfessionalService"]', false);
         $home->assertSee('"@type":"WebSite"', false);
 
         $service = Service::where('is_active', true)->firstOrFail();

@@ -607,7 +607,7 @@
                                         </svg>
                                         <span>Protected by mutual NDA &middot; 100% confidential</span>
                                     </div>
-                                    <p class="text-xs text-gray-400 text-center" style="font-size: 11px;">
+                                    <p class="text-xs text-gray-600 text-center" style="font-size: 11px;">
                                         We reply within 24 hours. Your details are never shared.
                                     </p>
                                 </div>

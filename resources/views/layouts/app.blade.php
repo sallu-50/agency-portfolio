@@ -278,6 +278,26 @@
                 window.marveitTrackEvent({{ json_encode(session('conversion_event')) }}, { page_path: window.location.pathname });
             @endif
 
+            @if (isset($errors) && $errors->any())
+                window.marveitTrackEvent('form_validation_error', {
+                    page_path: window.location.pathname,
+                    error_fields: {{ json_encode($errors->keys()) }}
+                });
+            @endif
+
+            document.querySelectorAll('form').forEach(function (formEl) {
+                var started = false;
+                formEl.addEventListener('focusin', function () {
+                    if (!started) {
+                        started = true;
+                        window.marveitTrackEvent('form_start', {
+                            page_path: window.location.pathname,
+                            form_action: formEl.getAttribute('action') || ''
+                        });
+                    }
+                });
+            });
+
             document.querySelectorAll('a[href*="wa.me"]').forEach(function (el) {
                 el.addEventListener('click', function () {
                     window.marveitTrackEvent('whatsapp_click', { link_url: el.href });
