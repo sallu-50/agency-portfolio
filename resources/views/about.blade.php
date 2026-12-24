@@ -29,15 +29,23 @@
             }
         }
 
+        /* Mission Section Spacing */
         .about-mission-section {
-            padding-top: 3.5rem;
-            padding-bottom: 3.5rem;
+            padding-top: 3rem;
+            padding-bottom: 3rem;
         }
 
         @media (min-width: 768px) {
             .about-mission-section {
-                padding-top: 4.5rem;
-                padding-bottom: 4.5rem;
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .about-mission-section {
+                padding-top: 5rem;
+                padding-bottom: 5rem;
             }
         }
 
@@ -66,17 +74,18 @@
             box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.03);
         }
 
+        /* Company Profile Card */
         .about-profile-card {
             background-color: #ffffff;
             border: 1px solid rgba(226, 232, 240, 0.85);
-            border-radius: 1.5rem;
-            padding: 2rem;
+            border-radius: 1.25rem;
+            padding: 1.5rem;
             box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
         }
 
         @media (min-width: 768px) {
             .about-profile-card {
-                padding: 2.25rem;
+                padding: 2rem;
             }
         }
 
@@ -110,17 +119,25 @@
             margin-bottom: 1.5rem;
         }
 
+        /* Profile Icons */
         .about-profile-icon {
-            width: 2.5rem;
-            height: 2.5rem;
-            padding: 0.55rem;
-            border-radius: 0.75rem;
-            background-color: #dbeafe;
+            width: 2.75rem;
+            height: 2.75rem;
+            min-width: 2.75rem;
+            padding: 0;
+            border-radius: 0.875rem;
+            background-color: #eff6ff;
             color: #2563eb;
+            border: 1px solid #dbeafe;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+        }
+
+        .about-profile-icon svg {
+            width: 1.125rem;
+            height: 1.125rem;
         }
 
         .about-cta-card {
@@ -162,156 +179,249 @@
 
 @section('content')
     <div class="about-page-bg">
+
         <!-- Hero Section -->
         <section class="about-hero-section">
             <div class="container mx-auto px-6">
                 <div class="max-w-3xl mx-auto text-center">
-                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 tracking-tight mb-5 leading-tight">
+
+                    <h1
+                        class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 tracking-tight mb-5 leading-tight">
                         About Marveit AI: <span class="text-blue-600">Human-in-the-Loop Precision for Production AI</span>
                     </h1>
 
                     <p class="text-base md:text-lg text-gray-600 leading-relaxed mb-10">
-                        Operating from {{ \App\Models\SiteSetting::get('office_address', 'Mymensingh, Bangladesh') }} and partnering with machine learning teams worldwide, Marveit AI builds auditable, high-accuracy training datasets across computer vision, NLP, audio, video, and LiDAR.
+                        Operating from {{ \App\Models\SiteSetting::get('office_address', 'Mymensingh, Bangladesh') }} and
+                        partnering with machine learning teams worldwide, Marveit AI builds auditable, high-accuracy
+                        training datasets across computer vision, NLP, audio, video, and LiDAR.
                     </p>
 
                     <!-- Key Metrics Strip -->
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 max-w-3xl mx-auto">
+
                         <div class="about-metric-card">
                             <div class="text-2xl md:text-3xl font-extrabold text-blue-600">99.8%</div>
                             <div class="text-xs text-gray-500 font-medium mt-1">Precision Quality SLA</div>
                         </div>
+
                         <div class="about-metric-card">
                             <div class="text-2xl md:text-3xl font-extrabold text-gray-900">24h</div>
                             <div class="text-xs text-gray-500 font-medium mt-1">Within 24 Hours Turnaround</div>
                         </div>
+
                         <div class="about-metric-card">
                             <div class="text-2xl md:text-3xl font-extrabold text-blue-600">{{ $teamCount }}</div>
                             <div class="text-xs text-gray-500 font-medium mt-1">Core Specialists &amp; Leads</div>
                         </div>
+
                         <div class="about-metric-card">
                             <div class="text-2xl md:text-3xl font-extrabold text-gray-900">100%</div>
                             <div class="text-xs text-gray-500 font-medium mt-1">NDA &amp; Client IP Ownership</div>
                         </div>
+
                     </div>
                 </div>
             </div>
         </section>
 
+
         <!-- Mission & Operational Overview -->
         <section class="about-mission-section">
-            <div class="container mx-auto px-6">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="container mx-auto px-5 sm:px-6 lg:px-8">
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+                    <!-- Left Content -->
                     <div class="lg:col-span-7 space-y-5">
+
                         <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 leading-snug">
                             Why AI Teams Choose Marveit for Mission-Critical Ground Truth
                         </h2>
-                        <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                            Machine learning models are only as reliable as the labels they train on. Instead of crowdsourcing to unverified workers, Marveit AI organizes dedicated, calibrated annotation pods led by experienced team leads and senior QA engineers.
+
+                        <p class="text-sm md:text-base text-gray-600 leading-7">
+                            Machine learning models are only as reliable as the labels they train on. Instead of
+                            crowdsourcing to unverified workers, Marveit AI organizes dedicated, calibrated annotation pods
+                            led by experienced team leads and senior QA engineers.
                         </p>
-                        <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                            Across {{ $serviceCount }} specialized annotation workflows or custom multi-modal labeling schemas, every batch moves through annotator execution, peer review, and senior QA verification—delivered with an accuracy report and backed by a signed mutual NDA.
+
+                        <p class="text-sm md:text-base text-gray-600 leading-7">
+                            Across {{ $serviceCount }} specialized annotation workflows or custom multi-modal labeling
+                            schemas, every batch moves through annotator execution, peer review, and senior QA
+                            verification—delivered with an accuracy report and backed by a signed mutual NDA.
                         </p>
+
                     </div>
 
                     <!-- Company Snapshot Card -->
                     <div class="lg:col-span-5">
-                        <div class="about-profile-card space-y-5">
-                            <h3 class="text-lg font-bold text-gray-900 border-b border-gray-100 pb-4">
+
+                        <div class="about-profile-card">
+
+                            <h3 class="text-lg font-bold text-gray-900 border-b border-gray-100 pb-4 mb-6">
                                 Company &amp; Operations Profile
                             </h3>
-                            <div class="space-y-4 text-sm">
-                                <div class="flex items-start gap-3.5">
+
+                            <div class="space-y-6">
+
+                                <!-- Office Address -->
+                                <div class="flex items-start gap-4">
+
                                     <div class="about-profile-icon">
-                                        <i data-feather="map-pin" class="w-4 h-4"></i>
+                                        <i data-feather="map-pin"></i>
                                     </div>
-                                    <div>
-                                        <div class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Office Address</div>
-                                        <div class="font-semibold text-gray-900 mt-0.5">{{ \App\Models\SiteSetting::get('office_address', 'Mymensingh, Bangladesh') }}</div>
+
+                                    <div class="min-w-0 flex-1 pt-0.5">
+                                        <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
+                                            Office Address
+                                        </div>
+
+                                        <div class="text-sm font-semibold text-gray-900 leading-relaxed break-words">
+                                            {{ \App\Models\SiteSetting::get('office_address', 'Mymensingh, Bangladesh') }}
+                                        </div>
                                     </div>
+
                                 </div>
-                                <div class="flex items-start gap-3.5">
+
+                                <!-- Response & Pilot SLA -->
+                                <div class="flex items-start gap-4">
+
                                     <div class="about-profile-icon">
-                                        <i data-feather="clock" class="w-4 h-4"></i>
+                                        <i data-feather="clock"></i>
                                     </div>
-                                    <div>
-                                        <div class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Response &amp; Pilot SLA</div>
-                                        <div class="font-semibold text-gray-900 mt-0.5">{{ \App\Models\SiteSetting::get('sla_response_time', 'Within 24 hours') }}</div>
+
+                                    <div class="min-w-0 flex-1 pt-0.5">
+                                        <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
+                                            Response &amp; Pilot SLA
+                                        </div>
+
+                                        <div class="text-sm font-semibold text-gray-900 leading-relaxed">
+                                            {{ \App\Models\SiteSetting::get('sla_response_time', 'Within 24 hours') }}
+                                        </div>
                                     </div>
+
                                 </div>
-                                <div class="flex items-start gap-3.5">
+
+                                <!-- Security & Confidentiality -->
+                                <div class="flex items-start gap-4">
+
                                     <div class="about-profile-icon">
-                                        <i data-feather="shield" class="w-4 h-4"></i>
+                                        <i data-feather="shield"></i>
                                     </div>
-                                    <div>
-                                        <div class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Security &amp; Confidentiality</div>
-                                        <div class="font-semibold text-gray-900 mt-0.5">Mutual NDA, RBAC &amp; Zero Public Model Training</div>
+
+                                    <div class="min-w-0 flex-1 pt-0.5">
+                                        <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
+                                            Security &amp; Confidentiality
+                                        </div>
+
+                                        <div class="text-sm font-semibold text-gray-900 leading-relaxed">
+                                            Mutual NDA, RBAC &amp; Zero Public Model Training
+                                        </div>
                                     </div>
+
                                 </div>
-                                <div class="flex items-start gap-3.5">
+
+                                <!-- Direct Contact -->
+                                <div class="flex items-start gap-4">
+
                                     <div class="about-profile-icon">
-                                        <i data-feather="mail" class="w-4 h-4"></i>
+                                        <i data-feather="mail"></i>
                                     </div>
-                                    <div>
-                                        <div class="text-xs font-semibold text-gray-600 uppercase tracking-wider">Direct Contact</div>
-                                        <a href="mailto:{{ \App\Models\SiteSetting::get('contact_email', 'ebrahim@marveit.com') }}" class="font-semibold text-blue-600 hover:underline mt-0.5 inline-block">{{ \App\Models\SiteSetting::get('contact_email', 'ebrahim@marveit.com') }}</a>
+
+                                    <div class="min-w-0 flex-1 pt-0.5">
+                                        <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
+                                            Direct Contact
+                                        </div>
+
+                                        <a href="mailto:{{ \App\Models\SiteSetting::get('contact_email', 'ebrahim@marveit.com') }}"
+                                            class="text-sm font-semibold text-blue-600 hover:text-blue-700 hover:underline break-all inline-block">
+                                            {{ \App\Models\SiteSetting::get('contact_email', 'ebrahim@marveit.com') }}
+                                        </a>
                                     </div>
+
                                 </div>
+
                             </div>
                         </div>
                     </div>
+
                 </div>
             </div>
         </section>
+
 
         <!-- 6 Operational Pillars -->
         <section class="about-pillars-section">
             <div class="container mx-auto px-6">
+
                 <div class="max-w-2xl mx-auto text-center mb-12">
+
                     <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-3">
                         How We Guarantee Reliable Labels
                     </h2>
+
                     <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                        Accurate labels, predictable delivery, and careful data handling—backed by an auditable process from pilot to full scale.
+                        Accurate labels, predictable delivery, and careful data handling—backed by an auditable process from
+                        pilot to full scale.
                     </p>
+
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
                     @php
                         $pillars = $qualityPillars ?? \App\Models\QualityPillar::where('is_active', true)->whereIn('target_page', ['about', 'both'])->orderBy('sort_order')->get();
                     @endphp
+
                     @foreach ($pillars as $pillar)
+
                         <div class="about-card flex flex-col">
+
                             <div class="about-icon-box">
                                 <i data-feather="{{ $pillar->icon ?? 'check-circle' }}" class="w-6 h-6"></i>
                             </div>
-                            <h3 class="text-lg font-bold text-gray-900 mb-2">{{ $pillar->title }}</h3>
+
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">
+                                {{ $pillar->title }}
+                            </h3>
+
                             <p class="text-sm text-gray-600 leading-relaxed">
                                 {{ $pillar->description }}
                             </p>
+
                         </div>
+
                     @endforeach
+
                 </div>
             </div>
         </section>
 
+
         <!-- Bottom CTA -->
         <section class="about-cta-section">
             <div class="container mx-auto px-6">
+
                 <div class="about-cta-card text-center max-w-4xl mx-auto">
+
                     <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-4">
                         Ready to Evaluate Our Quality on Your Own Data?
                     </h2>
+
                     <p class="text-sm md:text-base text-gray-600 leading-relaxed max-w-2xl mx-auto mb-8">
-                        Send a small sample and your guidelines. We sign an NDA first and deliver your pilot along with a QA accuracy report within 24 hours.
+                        Send a small sample and your guidelines. We sign an NDA first and deliver your pilot along with a QA
+                        accuracy report within 24 hours.
                     </p>
+
                     <div>
                         <a href="{{ route('free-trial') }}" class="about-cta-btn">
                             <span>Start Free Trial</span>
                             <i data-feather="arrow-right" class="w-4 h-4"></i>
                         </a>
                     </div>
+
                 </div>
             </div>
         </section>
+
     </div>
 @endsection
