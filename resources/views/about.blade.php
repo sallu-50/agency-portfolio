@@ -119,7 +119,19 @@
             margin-bottom: 1.5rem;
         }
 
-        /* Profile Icons */
+        /* Profile Icons & Row Spacing */
+        .about-profile-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.35rem;
+        }
+
+        .about-profile-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.125rem;
+        }
+
         .about-profile-icon {
             width: 2.75rem;
             height: 2.75rem;
@@ -261,17 +273,17 @@
                                 Company &amp; Operations Profile
                             </h3>
 
-                            <div class="space-y-6">
+                            <div class="about-profile-list">
 
                                 <!-- Office Address -->
-                                <div class="flex items-start gap-4">
+                                <div class="about-profile-row">
 
                                     <div class="about-profile-icon">
                                         <i data-feather="map-pin"></i>
                                     </div>
 
                                     <div class="min-w-0 flex-1 pt-0.5">
-                                        <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
+                                        <div class="text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1">
                                             Office Address
                                         </div>
 
@@ -283,14 +295,14 @@
                                 </div>
 
                                 <!-- Response & Pilot SLA -->
-                                <div class="flex items-start gap-4">
+                                <div class="about-profile-row">
 
                                     <div class="about-profile-icon">
                                         <i data-feather="clock"></i>
                                     </div>
 
                                     <div class="min-w-0 flex-1 pt-0.5">
-                                        <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
+                                        <div class="text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1">
                                             Response &amp; Pilot SLA
                                         </div>
 
@@ -302,14 +314,14 @@
                                 </div>
 
                                 <!-- Security & Confidentiality -->
-                                <div class="flex items-start gap-4">
+                                <div class="about-profile-row">
 
                                     <div class="about-profile-icon">
                                         <i data-feather="shield"></i>
                                     </div>
 
                                     <div class="min-w-0 flex-1 pt-0.5">
-                                        <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
+                                        <div class="text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1">
                                             Security &amp; Confidentiality
                                         </div>
 
@@ -321,14 +333,14 @@
                                 </div>
 
                                 <!-- Direct Contact -->
-                                <div class="flex items-start gap-4">
+                                <div class="about-profile-row">
 
                                     <div class="about-profile-icon">
                                         <i data-feather="mail"></i>
                                     </div>
 
                                     <div class="min-w-0 flex-1 pt-0.5">
-                                        <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1">
+                                        <div class="text-xs font-semibold text-gray-600 uppercase tracking-wider mb-1">
                                             Direct Contact
                                         </div>
 
