@@ -56,28 +56,28 @@ class AgencySiteTest extends TestCase
         $response->assertStatus(200);
 
         // Verify titles
-        $response->assertSee('Image Annotation', false);
-        $response->assertSee('Video Annotation', false);
-        $response->assertSee('LiDAR &amp; 3D Annotation', false);
-        $response->assertSee('Text &amp; NLP Annotation', false);
-        $response->assertSee('Audio Annotation &amp; Transcription', false);
-        $response->assertSee('Data Collection', false);
+        $response->assertSee('Image Annotation Services', false);
+        $response->assertSee('Video Annotation Services', false);
+        $response->assertSee('LiDAR &amp; 3D Annotation Services', false);
+        $response->assertSee('Text &amp; NLP Annotation Services', false);
+        $response->assertSee('Audio Annotation Services', false);
+        $response->assertSee('AI Data Collection Services', false);
 
         // Verify button labels
-        $response->assertSee('Explore image annotation', false);
-        $response->assertSee('Explore video annotation', false);
-        $response->assertSee('Explore LiDAR annotation', false);
-        $response->assertSee('Explore NLP annotation', false);
-        $response->assertSee('Explore audio annotation', false);
-        $response->assertSee('Explore data collection', false);
+        $response->assertSee('Explore Image Annotation Services', false);
+        $response->assertSee('Explore Video Annotation Services', false);
+        $response->assertSee('Explore LiDAR &amp; 3D Annotation Services', false);
+        $response->assertSee('Explore NLP Annotation Services', false);
+        $response->assertSee('Explore Audio Annotation Services', false);
+        $response->assertSee('Explore AI Data Collection Services', false);
 
         // Verify key features
-        $response->assertSee('2D bounding boxes, polygons and keypoints', false);
-        $response->assertSee('Multi-object tracking across frames', false);
-        $response->assertSee('3D cuboid labeling', false);
-        $response->assertSee('Named entity recognition and entity linking', false);
-        $response->assertSee('Timestamped multi-language transcription', false);
-        $response->assertSee('Image, audio, video and text collection', false);
+        $response->assertSee('Bounding Box &amp; Polygon Annotation', false);
+        $response->assertSee('Frame-by-Frame &amp; Multi-Object Tracking', false);
+        $response->assertSee('3D Bounding Box &amp; 3D Cuboid Annotation', false);
+        $response->assertSee('Named Entity Recognition (NER) &amp; Entity Linking', false);
+        $response->assertSee('Audio &amp; Multilingual Transcription', false);
+        $response->assertSee('Image, Video, Audio &amp; Text Data Collection', false);
     }
 
     public function test_home_page_displays_annotation_tools_and_platforms_section(): void
@@ -85,8 +85,11 @@ class AgencySiteTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertStatus(200);
-        $response->assertSee('Annotation Tools and Platforms We Work With', false);
-        $response->assertSee('We work inside industry-standard annotation platforms, or on your own, so your data stays in your existing workflow.', false);
+        $response->assertSee('Annotation Tools &amp; Platforms We Support', false);
+        $response->assertSee('Your annotation workflow should work with your existing technology stack.', false);
+        $response->assertSee('COCO JSON', false);
+        $response->assertSee('YOLO', false);
+        $response->assertSee('Pascal VOC XML', false);
 
         // Verify platforms
         $response->assertSee('CVAT', false);
@@ -107,32 +110,20 @@ class AgencySiteTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertStatus(200);
-        $response->assertSee('Why AI Teams Choose Marveit for Data Annotation', false);
-        $response->assertSee('Accurate labels, predictable delivery and careful data handling, backed by a process you can audit, not just promises.', false);
+        $response->assertSee('Why Choose Marveit for Data Annotation Services?', false);
+        $response->assertSee('Choosing the right data annotation company can directly influence your AI development workflow', false);
 
-        // Verify 6 pillars
-        $response->assertSee('Multi-Stage Quality Control', false);
-        $response->assertSee('Every batch goes through annotator work, peer review and senior QA sign-off', false);
-
-        $response->assertSee('Pilot First, Then Scale', false);
-        $response->assertSee('We start with a small pilot on your own data', false);
-
-        $response->assertSee('Teams That Scale With Your Roadmap', false);
-        $response->assertSee('Go from a few hundred files to millions without losing consistency', false);
-
-        $response->assertSee('Secure Data Handling', false);
-        $response->assertSee('NDA signed before any data is shared', false);
-
-        $response->assertSee('Works in Your Tools', false);
-        $response->assertSee('We label in CVAT, Label Studio, Labelbox, V7, SuperAnnotate', false);
-
-        $response->assertSee('Clear Communication', false);
-        $response->assertSee('A dedicated project manager, regular progress reports and a fast feedback loop', false);
+        // Verify 7 pillars
+        $response->assertSee('Human-Verified Data Annotation', false);
+        $response->assertSee('99.8% Precision Quality SLA', false);
+        $response->assertSee('24-Hour Pilot Turnaround', false);
+        $response->assertSee('Multi-Stage Quality Assurance', false);
+        $response->assertSee('Dedicated &amp; Scalable Annotation Teams', false);
+        $response->assertSee('Enterprise Data Security &amp; Confidentiality', false);
+        $response->assertSee('Free QA Rework', false);
 
         // Verify bottom CTA sub-block
-        $response->assertSee('See our quality process on your own data.', false);
-        $response->assertSee('Start Free Trial', false);
-        $response->assertSee('Talk to an Expert', false);
+        $response->assertSee('Discuss Your Project With Marveit', false);
     }
 
     public function test_home_page_displays_industries_served_section(): void
@@ -140,32 +131,30 @@ class AgencySiteTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertStatus(200);
-        $response->assertSee('Data Annotation Services for Every AI Industry', false);
-        $response->assertSee('From self-driving perception to medical imaging and voice AI, we label your data to your guidelines and your industry’s formats.', false);
+        $response->assertSee('Data Annotation Solutions Across Industries', false);
+        $response->assertSee('Different industries require different types of training data', false);
 
         // Verify 6 cards
         $response->assertSee('Automotive &amp; Autonomous Driving', false);
-        $response->assertSee('Training data for perception and driver-assistance models.', false);
-        $response->assertSee('LiDAR 3D cuboids, lane and road markings', false);
+        $response->assertSee('Support intelligent transportation systems with accurately annotated visual and spatial datasets.', false);
 
         $response->assertSee('Healthcare &amp; Medical AI', false);
-        $response->assertSee('Careful labeling for diagnostic and clinical models.', false);
-        $response->assertSee('CT and MRI segmentation, medical image classification', false);
+        $response->assertSee('Support healthcare AI development with structured medical image annotation', false);
 
-        $response->assertSee('Retail &amp; E-Commerce', false);
-        $response->assertSee('Cleaner catalogs and smarter product search.', false);
+        $response->assertSee('Retail &amp; E-commerce', false);
+        $response->assertSee('Help AI systems understand products, shelves and customer-facing retail environments.', false);
 
-        $response->assertSee('Agriculture &amp; Drone Imagery', false);
-        $response->assertSee('Aerial and field data for crop-monitoring models.', false);
+        $response->assertSee('Agriculture &amp; Farming', false);
+        $response->assertSee('Build training datasets for agricultural computer vision and smart farming applications.', false);
 
-        $response->assertSee('Voice AI &amp; Conversational Systems', false);
-        $response->assertSee('Speech and language data for assistants and chatbots.', false);
+        $response->assertSee('Voice AI &amp; Conversational AI', false);
+        $response->assertSee('Support speech recognition and conversational AI systems with structured audio and text datasets.', false);
 
         $response->assertSee('LLM &amp; Generative AI', false);
-        $response->assertSee('Human feedback data for model training and evaluation.', false);
+        $response->assertSee('Improve language model training and evaluation with human-reviewed text datasets.', false);
 
-        // Verify bottom CTA sub-block
-        $response->assertSee('Don’t see your industry? We write custom annotation guidelines for any domain.', false);
+        // Verify bottom CTA
+        $response->assertSee('Find the Right Annotation Solution for Your Industry', false);
     }
 
     public function test_home_page_displays_sample_data_cta_section(): void
@@ -173,10 +162,15 @@ class AgencySiteTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertStatus(200);
-        $response->assertSee('Let’s Label a Sample of Your Data', false);
-        $response->assertSee('Send us a small sample and see our annotation quality before you commit.', false);
-        $response->assertSee('We follow your guidelines, sign an NDA first, and share an accuracy report with every delivery.', false);
-        $response->assertSee('Start Free Trial', false);
+        $response->assertSee('AI Data Annotation Services That Power', false);
+        $response->assertSee('Reliable Data Annotation Services for AI &amp; Machine Learning', false);
+        $response->assertSee('Our Data Annotation Process', false);
+        $response->assertSee('Built for Your AI Training Data Requirements', false);
+        $response->assertSee('Frequently Asked Questions About Data Annotation Services', false);
+        $response->assertSee('Let\'s Build Better AI With High-Quality Training Data', false);
+        $response->assertSee('Request a Free Pilot', false);
+        $response->assertSee('Get a Custom Quote', false);
+        $response->assertSee('"@type":"FAQPage"', false);
     }
 
     public function test_service_detail_pages_load_successfully(): void
@@ -650,9 +644,9 @@ class AgencySiteTest extends TestCase
         $response->assertSee('Every AI Industry', false);
         $response->assertSee('Automotive &amp; Autonomous Driving', false);
         $response->assertSee('Healthcare &amp; Medical AI', false);
-        $response->assertSee('Retail &amp; E-Commerce', false);
-        $response->assertSee('Agriculture &amp; Drone Imagery', false);
-        $response->assertSee('Voice AI &amp; Conversational Systems', false);
+        $response->assertSee('Retail &amp; E-commerce', false);
+        $response->assertSee('Agriculture &amp; Farming', false);
+        $response->assertSee('Voice AI &amp; Conversational AI', false);
         $response->assertSee('LLM &amp; Generative AI', false);
         $response->assertSee('Within 24 Hours', false);
     }

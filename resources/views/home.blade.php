@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Data Annotation & AI Solutions - Marveit AI')
-@section('meta_description', 'Power your machine learning models with pixel-perfect, human-in-the-loop datasets for Computer Vision, NLP, Audio, and Video.')
+@section('title', 'Data Annotation Services for AI & Machine Learning | Marveit')
+@section('meta_description', 'Human-verified data annotation services for AI & ML. 99.8% precision SLA, 24-hour pilot turnaround and scalable teams. Get your free pilot!')
 
 @section('main_class', 'pt-20 md:pt-24 pb-16')
 
@@ -10,6 +10,72 @@
         <link rel="preload" as="image" href="{{ $heroVideo->poster_url }}" fetchpriority="high">
     @endpush
 @endif
+
+@php
+    $homeFaqs = [
+        [
+            'q' => 'What are data annotation services?',
+            'a' => 'Data annotation services involve labeling and organizing raw data such as images, videos, audio recordings and text so that machine learning models can learn from structured examples. These services are commonly used in computer vision, natural language processing, speech recognition and generative AI development.',
+        ],
+        [
+            'q' => 'What types of data annotation does Marveit provide?',
+            'a' => 'Marveit provides image annotation, video annotation, text and NLP annotation, audio annotation, LiDAR and 3D annotation, and AI data collection services. Our solutions are designed around different machine learning and artificial intelligence applications.',
+        ],
+        [
+            'q' => 'Why should I choose a professional data annotation company?',
+            'a' => 'A professional data annotation company can provide trained annotators, structured guidelines, quality assurance, scalable resources and consistent dataset delivery. This helps AI development teams manage annotation workloads without building every part of the annotation operation internally.',
+        ],
+        [
+            'q' => 'How does Marveit maintain data annotation quality?',
+            'a' => 'We follow a multi-stage quality assurance process involving annotator checks, peer review and senior QA verification. Project-specific guidelines and quality benchmarks help maintain consistency throughout the annotation workflow.',
+        ],
+        [
+            'q' => 'Can Marveit handle large-scale data annotation projects?',
+            'a' => 'Yes. Marveit offers scalable annotation teams to support projects ranging from smaller datasets to large-scale annotation requirements. The appropriate team capacity and delivery schedule are established based on project scope.',
+        ],
+        [
+            'q' => 'Can I start with a small pilot project?',
+            'a' => 'Yes. We encourage a pilot-first approach so that clients can review sample annotations, evaluate quality and confirm project requirements before moving into full production. Our stated pilot turnaround is 24 hours, subject to project requirements and feasibility.',
+        ],
+        [
+            'q' => 'What annotation tools and platforms does Marveit support?',
+            'a' => 'We support platforms such as CVAT, Label Studio, Labelbox, V7, SuperAnnotate, Supervisely, Audacity, Praat, Prodigy and Doccano, depending on project requirements.',
+        ],
+        [
+            'q' => 'How does Marveit protect confidential project data?',
+            'a' => 'Our security practices include NDAs, encrypted data transfers, role-based access control and controlled project access. We also follow client-specific data handling requirements agreed upon during project onboarding.',
+        ],
+        [
+            'q' => 'Does Marveit provide custom data annotation guidelines?',
+            'a' => 'Yes. We can work with client-provided guidelines or develop project-specific annotation instructions, labeling rules and quality benchmarks.',
+        ],
+        [
+            'q' => 'What happens if the annotation quality does not meet the agreed target?',
+            'a' => 'We provide corrective QA rework at no additional cost when agreed accuracy targets are missed, subject to the applicable project agreement.',
+        ],
+        [
+            'q' => 'How can I get a quote for data annotation services?',
+            'a' => 'You can contact our team through the Marveit website and share your project requirements, data type, estimated volume, annotation guidelines and expected delivery timeline. Our team can review the scope and discuss an appropriate project approach.',
+        ],
+    ];
+
+    $faqSchemaJson = json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => array_map(fn ($faq) => [
+            '@type' => 'Question',
+            'name' => $faq['q'],
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => $faq['a'],
+            ],
+        ], $homeFaqs),
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+@endphp
+
+@push('schema')
+    <script type="application/ld+json">{!! $faqSchemaJson !!}</script>
+@endpush
 
 @push('styles')
     <style>
@@ -48,7 +114,7 @@
             }
         }
         .home-section .rounded-2xl.bg-white {
-            background-color: rgba(255, 255, 255, 0.8) !important;
+            background-color: rgba(255, 255, 255, 0.85) !important;
             box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.03), 0 0 1px 0 rgba(15, 23, 42, 0.02) !important;
             transition: all 0.25s ease;
         }
@@ -64,27 +130,47 @@
     <section class="home-section home-hero-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6">
         <div class="flex flex-col md:flex-row items-center gap-12">
             <div class="w-full md:w-1/2 text-left">
-                <!-- <div
-                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 text-blue-600 border border-blue-100 text-xs font-semibold mb-6">
-                    <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
-                    <span>High-Quality Data Annotation</span>
-                </div> -->
-                <h1 class="font-bold text-gray-900 leading-tight mb-6 tracking-tight"
+                <h1 class="font-bold text-gray-900 leading-tight mb-5 tracking-tight"
                     style="font-size: 32px; line-height: 1.25;">
-                    Data Annotation Services for<span class="text-blue-600"> Computer Vision and Machine Learning</span>
+                    AI Data Annotation Services That Power <span class="text-blue-600">Better Machine Learning</span>
                 </h1>
 
-
-
-                <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-lg leading-relaxed">
-                    Marveit AI delivers human-verified image, text, audio, video and LiDAR annotation for computer vision
-                    and NLP teams. Every dataset passes multi-step quality checks and is handled under NDA.
+                <p class="text-base md:text-lg text-gray-600 mb-4 max-w-xl leading-relaxed">
+                    Building reliable AI starts with high-quality training data. At Marveit, we help businesses transform raw data into accurate, structured and AI-ready datasets through professional data annotation and data collection services.
                 </p>
-                <div class="flex flex-wrap items-center gap-4">
+
+                <p class="text-sm md:text-base text-gray-600 mb-6 max-w-xl leading-relaxed">
+                    From image and video annotation to audio, NLP and LiDAR labeling, our human-verified annotation teams deliver quality-focused data solutions designed around your machine learning requirements—whether you're building computer vision systems, autonomous driving technology, healthcare AI or large language models.
+                </p>
+
+                <div class="flex flex-wrap gap-2 mb-7 text-xs font-semibold text-gray-700">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-xs">
+                        <i data-feather="check-circle" class="w-3.5 h-3.5 text-blue-600"></i>
+                        99.8% Precision Quality SLA
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-xs">
+                        <i data-feather="clock" class="w-3.5 h-3.5 text-blue-600"></i>
+                        24-Hour Pilot Turnaround
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-xs">
+                        <i data-feather="shield" class="w-3.5 h-3.5 text-blue-600"></i>
+                        Human-Verified Annotation
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-xs">
+                        <i data-feather="users" class="w-3.5 h-3.5 text-blue-600"></i>
+                        Scalable Annotation Teams
+                    </span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3.5">
                     <a href="{{ route('free-trial') }}"
-                        class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200">
-                        <span>Start Free Trial</span>
+                        class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200">
+                        <span>Request a Free Pilot</span>
                         <i data-feather="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="{{ route('contact') }}"
+                        class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-white text-gray-800 hover:text-blue-600 border border-gray-200 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+                        <span>Talk to Our Team</span>
                     </a>
                 </div>
             </div>
@@ -107,7 +193,6 @@
                     <!-- Cover Overlay: Fades out smoothly when video plays -->
                     <div id="hero-video-overlay"
                         class="absolute inset-0 z-10 flex flex-col justify-between transition-opacity duration-500">
-                        <!-- Background Gradient & Poster Layer -->
                         @if ($heroVideo && $heroVideo->poster_url)
                             <div class="absolute inset-0 -z-10 flex items-center justify-center bg-gray-950">
                                 <img src="{{ $heroVideo->poster_url }}" alt="{{ $heroVideo->title ?? 'Hero Video Thumbnail' }}"
@@ -160,24 +245,58 @@
         </div>
     </section>
 
-    <!-- Metrics Strip -->
-    <section class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-10 md:py-14 relative z-10">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-gray-100">
-            <div class="pt-2 md:pt-0">
-                <div class="text-3xl md:text-4xl font-extrabold text-blue-600 mb-1">99%</div>
-                <p class="text-xs md:text-sm text-gray-600 font-medium">Target Accuracy</p>
+    <!-- Reliable Data Annotation Services Intro Section -->
+    <section class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-16 md:py-20 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-4 text-left">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight leading-snug">
+                    Reliable Data Annotation Services for AI &amp; Machine Learning
+                </h2>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
+                    Your AI model is only as reliable as the data used to train it. Poorly labeled datasets, inconsistent annotations and inadequate quality control can affect model performance and increase development costs.
+                </p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
+                    Marveit provides professional data annotation services that help AI and machine learning teams build high-quality training datasets with consistency, precision and scalability—from early-stage pilot projects to large-scale enterprise operations.
+                </p>
+                <div class="pt-2">
+                    <a href="{{ route('services.index') }}"
+                        class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-100 hover:border-blue-600 transition-all duration-200 hover:-translate-y-0.5">
+                        <span>Explore Our Data Annotation Services</span>
+                        <i data-feather="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
             </div>
-            <div class="pt-4 md:pt-0">
-                <div class="text-3xl md:text-4xl font-extrabold text-blue-600 mb-1">100K+</div>
-                <p class="text-xs md:text-sm text-gray-600 font-medium">Annotations Delivered</p>
-            </div>
-            <div class="pt-4 md:pt-0">
-                <div class="text-3xl md:text-4xl font-extrabold text-blue-600 mb-1">24h</div>
-                <p class="text-xs md:text-sm text-gray-600 font-medium">Within 24 Hours Turnaround</p>
-            </div>
-            <div class="pt-4 md:pt-0">
-                <div class="text-3xl md:text-4xl font-extrabold text-blue-600 mb-1">100%</div>
-                <p class="text-xs md:text-sm text-gray-600 font-medium">NDA-Protected</p>
+
+            <div class="lg:col-span-6">
+                <div class="p-8 rounded-2xl bg-white shadow-sm">
+                    <h3 class="text-lg font-bold text-gray-900 mb-5">What makes our approach different?</h3>
+                    <ul class="space-y-3 text-sm text-gray-600">
+                        <li class="flex items-start gap-3">
+                            <i data-feather="check-circle" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
+                            <span>Human-verified annotations for quality-focused datasets.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-feather="check-circle" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
+                            <span>Custom annotation guidelines based on project requirements.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-feather="check-circle" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
+                            <span>Multi-stage quality assurance and validation.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-feather="check-circle" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
+                            <span>Dedicated teams for consistent project execution.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-feather="check-circle" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
+                            <span>Flexible capacity for growing annotation workloads.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-feather="check-circle" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
+                            <span>Secure handling of confidential project data.</span>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
@@ -185,13 +304,11 @@
     <!-- Services Section -->
     <section id="services" class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-20 md:py-28 relative z-10">
         <div class="max-w-2xl mx-auto text-center mb-14">
-
-            <h2 class="text-2xl font-bold text-gray-900 tracking-tight mb-4"
-                style="font-size: 24px; line-height: 1.33;">Data Annotation Services
-                for AI Teams</h2>
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">
+                Our AI Data Annotation Services
+            </h2>
             <p class="text-base md:text-lg text-gray-600">
-                Human-verified annotation across image, video, text, audio and LiDAR data, built to train and evaluate
-                production AI models.
+                Every AI project has different data requirements. That's why Marveit provides specialized annotation solutions across multiple data types and machine learning applications.
             </p>
         </div>
 
@@ -216,7 +333,7 @@
                             </p>
 
                             @if (!empty($service->features))
-                                <ul class="space-y-1.5 mb-6 text-xs text-gray-500" style="min-height: 76px;">
+                                <ul class="space-y-1.5 mb-6 text-xs text-gray-600" style="min-height: 76px;">
                                     @foreach (array_slice($service->features, 0, 3) as $feature)
                                         <li class="flex items-start gap-2">
                                             <i data-feather="check" class="w-3.5 h-3.5 text-blue-500 flex-shrink-0 mt-0.5"></i>
@@ -252,10 +369,12 @@
     <!-- Why Choose Us / Quality Pillars -->
     <section id="about" class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-20 md:py-28 relative z-10">
         <div class="max-w-3xl mx-auto text-center mb-14">
-            <h2 class="text-2xl font-bold text-gray-900 tracking-tight mb-4"
-                style="font-size: 24px; line-height: 1.33;">Why AI Teams Choose Marveit for Data Annotation
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">
+                Why Choose Marveit for Data Annotation Services?
             </h2>
-            <p class="text-base md:text-lg text-gray-600 leading-relaxed">Accurate labels, predictable delivery and careful data handling, backed by a process you can audit, not just promises.</p>
+            <p class="text-base md:text-lg text-gray-600 leading-relaxed">
+                Choosing the right data annotation company can directly influence your AI development workflow, dataset quality and project efficiency. At Marveit, we combine human expertise, structured workflows and quality-focused operations to deliver annotation solutions that align with your business objectives.
+            </p>
         </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -268,7 +387,7 @@
                         }
                     }
                 @endphp
-                @forelse ($pillars as $pillar)
+                @foreach ($pillars as $pillar)
                     <div class="p-8 rounded-2xl bg-white shadow-sm hover:shadow-md transition-all duration-300 flex flex-col text-left h-full">
                         <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-6">
                             <i data-feather="{{ $pillar->icon ?? 'check-circle' }}" class="w-6 h-6"></i>
@@ -281,56 +400,75 @@
                             {{ $pillar->description }}
                         </p>
                     </div>
-                @empty
-                    @foreach ([
-                        ['icon' => 'check-circle', 'title' => 'Multi-Stage Quality Control', 'desc' => 'Every batch goes through annotator work, peer review and senior QA sign-off. We audit random samples against your guidelines and send an accuracy report with each delivery.'],
-                        ['icon' => 'trending-up', 'title' => 'Pilot First, Then Scale', 'desc' => 'We start with a small pilot on your own data. We refine the guidelines with you and calibrate annotators on gold-standard samples before scaling to full production.'],
-                        ['icon' => 'users', 'title' => 'Teams That Scale With Your Roadmap', 'desc' => 'Go from a few hundred files to millions without losing consistency. Trained annotator teams ramp up in 3 days, with the same QA process at every volume.'],
-                        ['icon' => 'shield', 'title' => 'Secure Data Handling', 'desc' => 'NDA signed before any data is shared. Encrypted transfers, role-based access and PII anonymization where required. We can also work inside your VPN or environment.'],
-                        ['icon' => 'sliders', 'title' => 'Works in Your Tools', 'desc' => 'We label in CVAT, Label Studio, Labelbox, V7, SuperAnnotate, Supervisely, Audacity, Praat, Prodigy, Doccano or in your own platform, so your pipeline and formats stay unchanged.'],
-                        ['icon' => 'message-square', 'title' => 'Clear Communication', 'desc' => 'A dedicated project manager, regular progress reports and a fast feedback loop. If a batch misses your accuracy target, we correct it at no extra cost.'],
-                    ] as $defaultPillar)
-                        <div class="p-8 rounded-2xl bg-white shadow-sm hover:shadow-md transition-all duration-300 flex flex-col text-left h-full">
-                            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-6">
-                                <i data-feather="{{ $defaultPillar['icon'] }}" class="w-6 h-6"></i>
-                            </div>
-                            <h3 class="text-xl font-bold text-blue-600 mb-3 hover:text-blue-700 transition-colors leading-snug"
-                                style="min-height: 56px;">
-                                {{ $defaultPillar['title'] }}
-                            </h3>
-                            <p class="text-gray-600 text-sm leading-relaxed" style="min-height: 72px;">
-                                {{ $defaultPillar['desc'] }}
-                            </p>
-                        </div>
-                    @endforeach
-                @endforelse
+                @endforeach
             </div>
 
             <!-- Bottom CTA Sub-block -->
             <div class="mt-12 text-center max-w-xl mx-auto">
-                <p class="text-sm md:text-base font-semibold text-gray-800 mb-4">
-                    See our quality process on your own data.
-                </p>
                 <div class="inline-flex flex-wrap items-center justify-center gap-3">
-                    <a href="{{ route('free-trial') }}"
-                        class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs md:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
-                        <span>Start Free Trial</span>
-                        <i data-feather="arrow-right" class="w-3.5 h-3.5"></i>
-                    </a>
                     <a href="{{ route('contact') }}"
-                        class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs md:text-sm font-medium bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-100 hover:border-blue-600 transition-all duration-200 hover:-translate-y-0.5">
-                        <span>Talk to an Expert</span>
+                        class="inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-full text-xs md:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
+                        <span>Discuss Your Project With Marveit</span>
+                        <i data-feather="arrow-right" class="w-3.5 h-3.5"></i>
                     </a>
                 </div>
             </div>
     </section>
 
+    <!-- Our Data Annotation Process -->
+    <section id="process" class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-20 md:py-28 relative z-10">
+        <div class="max-w-3xl mx-auto text-center mb-14">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">
+                Our Data Annotation Process
+            </h2>
+            <p class="text-base md:text-lg text-gray-600 leading-relaxed">
+                A reliable annotation project needs more than skilled annotators. It requires a clear process, consistent communication and measurable quality standards from initial requirements to final dataset delivery.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            @foreach ([
+                ['step' => 'Step 1', 'title' => 'Understand Your Project Requirements', 'desc' => 'We begin by understanding your AI application, data types, annotation requirements, expected volumes and delivery specifications. Our team reviews your project objectives and identifies the appropriate annotation workflow.'],
+                ['step' => 'Step 2', 'title' => 'Annotation Guidelines & Pilot Project', 'desc' => 'We establish annotation guidelines, labeling rules, quality benchmarks and project-specific requirements. We then prepare a pilot annotation sample so you can evaluate the quality and consistency before moving into full production.'],
+                ['step' => 'Step 3', 'title' => 'Data Annotation & Quality Review', 'desc' => 'Our dedicated annotation team works according to the approved guidelines. Annotations go through structured quality checks and review processes to identify errors, inconsistencies and deviations from project requirements.'],
+                ['step' => 'Step 4', 'title' => 'Senior QA Verification', 'desc' => 'Senior QA professionals review the annotated datasets against established quality standards. Any identified issues are addressed through the appropriate correction and validation process.'],
+                ['step' => 'Step 5', 'title' => 'Final Delivery & Ongoing Support', 'desc' => 'Once the dataset passes the agreed quality checks, we prepare the final deliverables in your required formats. We also maintain communication and provide project progress updates throughout the engagement.'],
+            ] as $proc)
+                <div class="p-8 rounded-2xl bg-white shadow-sm hover:shadow-md transition-all duration-300 flex flex-col text-left h-full">
+                    <span class="inline-flex items-center self-start px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 mb-4">
+                        {{ $proc['step'] }}
+                    </span>
+                    <h3 class="text-lg font-bold text-gray-900 mb-3 leading-snug">
+                        {{ $proc['title'] }}
+                    </h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        {{ $proc['desc'] }}
+                    </p>
+                </div>
+            @endforeach
+        </div>
+
+        <div class="mt-12 text-center max-w-xl mx-auto">
+            <p class="text-sm text-gray-600 mb-5">
+                From pilot to production, Marveit keeps your data annotation workflow organized, measurable and scalable.
+            </p>
+            <a href="{{ route('free-trial') }}"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs md:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
+                <span>Start Your Pilot Project</span>
+                <i data-feather="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </section>
+
     <!-- Industries Section -->
     <section id="industries" class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-20 md:py-28 relative z-10">
         <div class="max-w-3xl mx-auto text-center mb-14">
-            <h2 class="text-2xl font-bold text-gray-900 tracking-tight mb-4"
-                style="font-size: 24px; line-height: 1.33;">Data Annotation Services for Every AI Industry</h2>
-            <p class="text-base md:text-lg text-gray-600 leading-relaxed">From self-driving perception to medical imaging and voice AI, we label your data to your guidelines and your industry’s formats.</p>
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">
+                Data Annotation Solutions Across Industries
+            </h2>
+            <p class="text-base md:text-lg text-gray-600 leading-relaxed">
+                Different industries require different types of training data, annotation standards and quality controls. Marveit supports businesses across multiple sectors with specialized data annotation and collection services.
+            </p>
         </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -343,7 +481,7 @@
                         }
                     }
                 @endphp
-                @forelse ($industriesList as $industry)
+                @foreach ($industriesList as $industry)
                     <div id="{{ $industry->slug }}"
                         class="scroll-mt-28 bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between text-left group h-full">
                         <div class="flex-grow flex flex-col">
@@ -377,89 +515,159 @@
                             </div>
                         @endif
                     </div>
-                @empty
-                    @foreach ([
-                        ['slug' => 'automotive', 'name' => 'Automotive & Autonomous Driving', 'icon' => 'truck', 'desc' => 'Point cloud, camera and radar annotation for perception models.', 'what' => '3D cuboids on LiDAR point clouds, 2D/3D lane lines, free space segmentation, drivable area polygons, cross-camera vehicle tracking.', 'tags' => ['LiDAR 3D', 'Camera', 'Radar']],
-                        ['slug' => 'healthcare', 'name' => 'Healthcare & Medical AI', 'icon' => 'activity', 'desc' => 'Medical imaging and clinical text annotated under strict quality processes.', 'what' => 'DICOM and NIfTI segmentation, tumor and lesion contouring, cell counting, clinical report NER, medical transcription.', 'tags' => ['DICOM', 'HIPAA Ready', 'Multi-Reader']],
-                        ['slug' => 'retail', 'name' => 'Retail & E-Commerce', 'icon' => 'shopping-bag', 'desc' => 'Catalog enrichment, shelf recognition and visual search training data.', 'what' => 'SKU identification, shelf-level object detection, out-of-stock tagging, product attribute labeling, receipt and invoice OCR parsing.', 'tags' => ['Product Tagging', 'Shelf Analytics', 'OCR']],
-                        ['slug' => 'robotics', 'name' => 'Robotics & Manufacturing', 'icon' => 'cpu', 'desc' => 'Spatial understanding and defect detection for industrial automation.', 'what' => '6-DoF pose estimation, defect segmentation, surface crack detection, robotic arm grasp point annotation, assembly step verification.', 'tags' => ['6-DoF Pose', 'Defect Inspection', 'RGB-D']],
-                        ['slug' => 'security', 'name' => 'Smart Cities & Security', 'icon' => 'shield', 'desc' => 'Perimeter monitoring, traffic flow and anomaly detection labeling.', 'what' => 'Pedestrian detection, crowd flow analysis, vehicle classification, incident tagging, license plate anonymization.', 'tags' => ['Surveillance', 'Traffic AI', 'Privacy Blur']],
-                        ['slug' => 'agriculture', 'name' => 'Agriculture & Drone Imagery', 'icon' => 'sun', 'desc' => 'Aerial and multispectral labeling for crop and land management.', 'what' => 'Field boundary segmentation, crop health index labeling, weed identification, fruit counting, drone orthomosaic tiling.', 'tags' => ['Aerial', 'Multispectral', 'GeoTIFF']],
-                        ['slug' => 'voice-ai', 'name' => 'Voice AI & Conversational Systems', 'icon' => 'mic', 'desc' => 'Speech-to-text, speaker diarization and audio classification.', 'what' => 'Multi-speaker diarization, phonetic transcription, intent and entity tagging, audio event classification, emotion labeling.', 'tags' => ['ASR', 'Diarization', 'Multi-Language']],
-                        ['slug' => 'llm', 'name' => 'LLM & Generative AI', 'icon' => 'cpu', 'desc' => 'Human feedback data for model training and evaluation.', 'what' => 'RLHF preference ranking, prompt and response evaluation, instruction data creation, safety and quality review.', 'tags' => ['RLHF', 'Text Annotation', 'Data Collection']],
-                    ] as $defaultInd)
-                        <div id="{{ $defaultInd['slug'] }}"
-                            class="scroll-mt-28 bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between text-left group h-full">
-                            <div class="flex-grow flex flex-col">
-                                <div
-                                    class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
-                                    <i data-feather="{{ $defaultInd['icon'] }}" class="w-6 h-6"></i>
-                                </div>
-                                <h3 class="text-xl font-bold text-gray-900 group-hover:text-blue-600 transition-colors mb-3 leading-snug"
-                                    style="min-height: 56px;">
-                                    {{ $defaultInd['name'] }}
-                                </h3>
-                                <p class="text-gray-600 text-sm leading-relaxed mb-6" style="min-height: 48px;">
-                                    {{ $defaultInd['desc'] }}
-                                </p>
-                                <div class="pt-4 border-t border-gray-100 mb-6 flex-grow flex flex-col">
-                                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-600 block mb-2">What we label:</span>
-                                    <p class="text-xs md:text-sm text-gray-600 leading-relaxed" style="min-height: 72px;">
-                                        {{ $defaultInd['what'] }}
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="flex flex-wrap gap-2 pt-4 mt-auto" style="min-height: 70px; align-content: flex-start;">
-                                @foreach ($defaultInd['tags'] as $tag)
-                                    <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700">
-                                        {{ $tag }}
-                                    </span>
-                                @endforeach
-                            </div>
-                        </div>
-                    @endforeach
-                @endforelse
+                @endforeach
             </div>
 
             <!-- Bottom CTA Sub-block -->
             <div class="mt-16 text-center max-w-xl mx-auto">
-                <p class="text-sm md:text-base font-semibold text-gray-800 mb-5">
-                    Don’t see your industry? We write custom annotation guidelines for any domain.
-                </p>
-                <div class="inline-flex flex-wrap items-center justify-center gap-3">
-                    <a href="{{ route('free-trial') }}"
-                        class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs md:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
-                        <span>Start Free Trial</span>
-                        <i data-feather="arrow-right" class="w-3.5 h-3.5"></i>
-                    </a>
-                    <a href="{{ route('contact') }}"
-                        class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs md:text-sm font-medium bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-100 hover:border-blue-600 transition-all duration-200 hover:-translate-y-0.5">
-                        <span>Talk to an Expert</span>
-                    </a>
-                </div>
+                <a href="{{ route('industries') }}"
+                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs md:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
+                    <span>Find the Right Annotation Solution for Your Industry</span>
+                    <i data-feather="arrow-right" class="w-4 h-4"></i>
+                </a>
             </div>
     </section>
-
 
     <!-- Annotation Tools and Platforms We Work With -->
     @include('partials.annotation-tools')
 
-    <!-- Sample Data CTA -->
+    <!-- Quality-Driven Capabilities Metrics Strip -->
+    <section class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-16 md:py-20 relative z-10">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">
+                Quality-Driven Data Annotation Backed by Real Capabilities
+            </h2>
+            <p class="text-sm md:text-base text-gray-600 leading-relaxed">
+                At Marveit, we focus on combining skilled human resources, structured workflows and quality assurance to support demanding AI data requirements.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+            <div class="p-6 rounded-2xl bg-white shadow-sm">
+                <div class="text-3xl font-extrabold text-blue-600 mb-1">100K+</div>
+                <h3 class="text-sm font-bold text-gray-900 mb-1">Annotations Delivered</h3>
+                <p class="text-xs text-gray-600">Experience with large-scale data annotation workflows and structured dataset production.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-white shadow-sm">
+                <div class="text-3xl font-extrabold text-blue-600 mb-1">33</div>
+                <h3 class="text-sm font-bold text-gray-900 mb-1">Specialists &amp; Leads</h3>
+                <p class="text-xs text-gray-600">A team profile built around annotation specialists, team leadership and quality assurance.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-white shadow-sm">
+                <div class="text-3xl font-extrabold text-blue-600 mb-1">99.8%</div>
+                <h3 class="text-sm font-bold text-gray-900 mb-1">Precision Quality SLA</h3>
+                <p class="text-xs text-gray-600">A stated quality commitment supported by structured validation processes.</p>
+            </div>
+            <div class="p-6 rounded-2xl bg-white shadow-sm">
+                <div class="text-3xl font-extrabold text-blue-600 mb-1">24h</div>
+                <h3 class="text-sm font-bold text-gray-900 mb-1">24-Hour Pilot Turnaround</h3>
+                <p class="text-xs text-gray-600">A pilot-first approach designed to help clients evaluate our capabilities quickly.</p>
+            </div>
+        </div>
+
+        <div class="mt-10 text-center">
+            <p class="text-sm text-gray-600 mb-5">
+                We believe meaningful results come from consistent processes, transparent communication and measurable quality standards.
+            </p>
+            <a href="{{ route('contact') }}"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs md:text-sm font-semibold bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-100 hover:border-blue-600 transition-all duration-200 hover:-translate-y-0.5">
+                <span>Discuss Your AI Data Requirements</span>
+                <i data-feather="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Built for Your AI Training Data Requirements -->
+    <section class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-16 md:py-20 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-4 text-left">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight leading-snug">
+                    Built for Your AI Training Data Requirements
+                </h2>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
+                    Not every AI project follows the same annotation workflow. Some require precise object detection across thousands of images. Others need multilingual speech transcription, complex 3D point cloud labeling or human feedback for large language models.
+                </p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
+                    That's why we adapt our annotation approach around your actual requirements. Your AI project has unique requirements—your data annotation partner should understand them.
+                </p>
+                <div class="pt-2">
+                    <a href="{{ route('free-trial') }}"
+                        class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
+                        <span>Request Your Free Pilot</span>
+                        <i data-feather="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6">
+                <div class="p-8 rounded-2xl bg-white shadow-sm">
+                    <h3 class="text-lg font-bold text-gray-900 mb-5">What Marveit delivers for your pipeline:</h3>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-600">
+                        @foreach ([
+                            'Custom annotation guidelines',
+                            'Project-specific quality benchmarks',
+                            'Dedicated project management',
+                            'Scalable annotation capacity',
+                            'Flexible delivery formats',
+                            'Consistent quality review',
+                            'Secure & confidential project handling',
+                        ] as $item)
+                            <li class="flex items-start gap-2.5">
+                                <i data-feather="check" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
+                                <span>{{ $item }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Frequently Asked Questions -->
+    <section id="faq" class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-16 md:py-24 relative z-10">
+        <div class="max-w-3xl mx-auto text-center mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">
+                Frequently Asked Questions About Data Annotation Services
+            </h2>
+        </div>
+
+        <div class="max-w-4xl mx-auto grid grid-cols-1 gap-4">
+            @foreach ($homeFaqs as $idx => $faq)
+                <details class="group rounded-2xl bg-white p-6 shadow-sm" {{ $idx === 0 ? 'open' : '' }}>
+                    <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-gray-900 text-sm md:text-base">
+                        <h3>{{ $faq['q'] }}</h3>
+                        <i data-feather="chevron-down" class="w-4 h-4 text-blue-600 flex-shrink-0 transition-transform group-open:rotate-180"></i>
+                    </summary>
+                    <p class="mt-3 text-xs md:text-sm text-gray-600 leading-relaxed">
+                        {{ $faq['a'] }}
+                    </p>
+                </details>
+            @endforeach
+        </div>
+    </section>
+
+    <!-- Bottom CTA Section -->
     <section id="sample-data-cta" class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 text-center relative z-10"
              style="padding: clamp(64px, 8vw, 110px) 24px;">
         <div class="max-w-3xl mx-auto">
-            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight"
-                style="font-size: 28px; line-height: 1.3; margin-bottom: 20px;">
-                Let’s Label a Sample of Your Data
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">
+                Let's Build Better AI With High-Quality Training Data
             </h2>
-            <p class="text-base md:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed"
-               style="margin-bottom: 36px; line-height: 1.7;">Send us a small sample and see our annotation quality before you commit. We follow your guidelines, sign an NDA first, and share an accuracy report with every delivery.</p>
-            <div class="inline-flex items-center justify-center pt-2">
+            <p class="text-base md:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed mb-4">
+                Your AI models deserve more than just labeled datasets. They need structured, reliable and quality-verified training data. At Marveit, we combine human expertise, dedicated annotation teams and multi-stage quality assurance to help businesses develop better AI training datasets.
+            </p>
+            <p class="text-sm md:text-base font-semibold text-gray-800 mb-8">
+                Start with a pilot. Evaluate our quality. Scale with confidence.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3.5 pt-1">
                 <a href="{{ route('free-trial') }}"
-                    class="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full text-base font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
-                    style="padding: 14px 38px;">
-                    <span>Start Free Trial</span>
+                    class="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
+                    <span>Request a Free Pilot</span>
                     <i data-feather="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="{{ route('contact') }}"
+                    class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-white text-gray-800 hover:text-blue-600 border border-gray-200 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+                    <span>Get a Custom Quote</span>
                 </a>
             </div>
         </div>
@@ -483,7 +691,7 @@
                     });
                 };
 
-                videoWrapper.addEventListener('click', function (e) {
+                videoWrapper.addEventListener('click', function () {
                     if (video.paused) {
                         playVideo();
                     }

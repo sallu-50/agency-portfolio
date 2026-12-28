@@ -9,54 +9,65 @@ class QualityPillarSeeder extends Seeder
 {
     public function run(): void
     {
+        // Keep home pillars cleanly aligned with the homepage specification
+        QualityPillar::where('target_page', 'home')->delete();
+
         $pillars = [
-            // Home Page Pillars
+            // Home Page Pillars (7 Pillars)
             [
-                'title' => 'Multi-Stage Quality Control',
-                'description' => 'Every batch goes through annotator work, peer review and senior QA sign-off. We audit random samples against your guidelines and send an accuracy report with each delivery.',
+                'title' => 'Human-Verified Data Annotation',
+                'description' => 'We believe quality data requires human expertise. Our annotation workflow combines trained annotators and human review to help identify inconsistencies, improve labeling quality and maintain annotation standards.',
                 'icon' => 'check-circle',
                 'target_page' => 'home',
                 'sort_order' => 1,
                 'is_active' => true,
             ],
             [
-                'title' => 'Pilot First, Then Scale',
-                'description' => 'We start with a small pilot on your own data. We refine the guidelines with you and calibrate annotators on gold-standard samples before scaling to full production.',
-                'icon' => 'trending-up',
+                'title' => '99.8% Precision Quality SLA',
+                'description' => 'Quality is central to every annotation project. Our stated 99.8% precision quality SLA reflects our commitment to maintaining high annotation standards through structured guidelines, validation and quality assurance.',
+                'icon' => 'award',
                 'target_page' => 'home',
                 'sort_order' => 2,
                 'is_active' => true,
             ],
             [
-                'title' => 'Teams That Scale With Your Roadmap',
-                'description' => 'Go from a few hundred files to millions without losing consistency. Trained annotator teams ramp up in 3 days, with the same QA process at every volume.',
-                'icon' => 'users',
+                'title' => '24-Hour Pilot Turnaround',
+                'description' => 'You shouldn\'t have to wait weeks to evaluate a data annotation partner. Our 24-hour pilot turnaround helps eligible projects move quickly from initial requirements to sample annotation and evaluation.',
+                'icon' => 'clock',
                 'target_page' => 'home',
                 'sort_order' => 3,
                 'is_active' => true,
             ],
             [
-                'title' => 'Secure Data Handling',
-                'description' => 'NDA signed before any data is shared. Encrypted transfers, role-based access and PII anonymization where required. We can also work inside your VPN or environment.',
-                'icon' => 'shield',
+                'title' => 'Multi-Stage Quality Assurance',
+                'description' => 'Our quality assurance workflow includes annotator-level quality checks, peer review and annotation validation, senior QA verification, and final quality review before delivery.',
+                'icon' => 'sliders',
                 'target_page' => 'home',
                 'sort_order' => 4,
                 'is_active' => true,
             ],
             [
-                'title' => 'Works in Your Tools',
-                'description' => 'We label in CVAT, Label Studio, Labelbox, V7, SuperAnnotate, Supervisely, Audacity, Praat, Prodigy, Doccano or in your own platform, so your pipeline and formats stay unchanged.',
-                'icon' => 'sliders',
+                'title' => 'Dedicated & Scalable Annotation Teams',
+                'description' => 'We provide dedicated annotation teams supported by experienced team leads and senior QA professionals—scaling from hundreds of files to millions of annotations around your requirements.',
+                'icon' => 'users',
                 'target_page' => 'home',
                 'sort_order' => 5,
                 'is_active' => true,
             ],
             [
-                'title' => 'Clear Communication',
-                'description' => 'A dedicated project manager, regular progress reports and a fast feedback loop. If a batch misses your accuracy target, we correct it at no extra cost.',
-                'icon' => 'message-square',
+                'title' => 'Enterprise Data Security & Confidentiality',
+                'description' => 'Non-disclosure agreements (NDAs), encrypted data transfers, role-based access control, client IP ownership, zero public model training, and private VPN workflows where required.',
+                'icon' => 'shield',
                 'target_page' => 'home',
                 'sort_order' => 6,
+                'is_active' => true,
+            ],
+            [
+                'title' => 'Free QA Rework',
+                'description' => 'Our commitment doesn\'t end when the annotated data is delivered. If agreed accuracy targets are missed, we provide corrective QA rework at no additional cost under the applicable project agreement.',
+                'icon' => 'refresh-cw',
+                'target_page' => 'home',
+                'sort_order' => 7,
                 'is_active' => true,
             ],
 

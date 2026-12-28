@@ -57,10 +57,10 @@
             <!-- Header (Inside the Shadow Card) -->
             <div class="max-w-3xl mx-auto text-center py-6 md:py-8 mb-4 md:mb-6 px-4">
                 <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-3">
-                    Annotation Tools and Platforms We Work With
+                    Annotation Tools &amp; Platforms We Support
                 </h2>
                 <p class="text-sm md:text-base text-gray-600 max-w-2xl mx-auto leading-relaxed">
-                    We work inside industry-standard annotation platforms, or on your own, so your data stays in your existing workflow.
+                    Your annotation workflow should work with your existing technology stack. Marveit supports multiple annotation tools and platforms to help clients maintain their existing workflows and reduce unnecessary operational changes.
                 </p>
             </div>
 
@@ -99,6 +99,21 @@
                         @endfor
                     </div>
                 </div>
+            </div>
+
+            <!-- Export Formats -->
+            <div class="mt-8 pt-6 border-t border-gray-200/70 text-center max-w-2xl mx-auto px-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-gray-600 mb-3">
+                    Supported Annotation Export Formats
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-2.5 mb-3">
+                    <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-800 shadow-xs">COCO JSON</span>
+                    <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-800 shadow-xs">YOLO</span>
+                    <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-800 shadow-xs">Pascal VOC XML</span>
+                </div>
+                <p class="text-xs text-gray-600">
+                    Our team can align project workflows with your preferred platform and data delivery requirements, subject to technical compatibility.
+                </p>
             </div>
         </div>
     </div>

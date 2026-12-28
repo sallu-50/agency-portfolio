@@ -15,9 +15,9 @@ class IndustrySeeder extends Seeder
                 'slug' => 'automotive',
                 'icon' => 'truck',
                 'badge_color' => 'blue',
-                'short_description' => 'Training data for perception and driver-assistance models.',
+                'short_description' => 'Support intelligent transportation systems with accurately annotated visual and spatial datasets.',
                 'what_we_label' => [
-                    'LiDAR 3D cuboids, lane and road markings, pedestrian and vehicle tracking, camera-LiDAR sensor fusion.',
+                    'Vehicle detection, pedestrian labeling, traffic object classification, LiDAR annotation and 3D point cloud segmentation.',
                 ],
                 'tags' => [
                     'LiDAR Annotation',
@@ -32,9 +32,9 @@ class IndustrySeeder extends Seeder
                 'slug' => 'healthcare',
                 'icon' => 'activity',
                 'badge_color' => 'blue',
-                'short_description' => 'Careful labeling for diagnostic and clinical models.',
+                'short_description' => 'Support healthcare AI development with structured medical image annotation and labeling workflows.',
                 'what_we_label' => [
-                    'CT and MRI segmentation, medical image classification, clinical note tagging, on de-identified data with strict access control.',
+                    'Medical image segmentation, image classification and specialized labeling according to client-defined clinical annotation guidelines.',
                 ],
                 'tags' => [
                     'Image Segmentation',
@@ -45,13 +45,13 @@ class IndustrySeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'name' => 'Retail & E-Commerce',
+                'name' => 'Retail & E-commerce',
                 'slug' => 'retail',
                 'icon' => 'shopping-bag',
                 'badge_color' => 'blue',
-                'short_description' => 'Cleaner catalogs and smarter product search.',
+                'short_description' => 'Help AI systems understand products, shelves and customer-facing retail environments.',
                 'what_we_label' => [
-                    'Product attributes, category mapping, shelf and SKU detection, review sentiment.',
+                    'Product identification, object detection, image classification and visual data labeling.',
                 ],
                 'tags' => [
                     'Image Annotation',
@@ -62,13 +62,13 @@ class IndustrySeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'name' => 'Agriculture & Drone Imagery',
+                'name' => 'Agriculture & Farming',
                 'slug' => 'agriculture',
                 'icon' => 'sun',
                 'badge_color' => 'blue',
-                'short_description' => 'Aerial and field data for crop-monitoring models.',
+                'short_description' => 'Build training datasets for agricultural computer vision and smart farming applications.',
                 'what_we_label' => [
-                    'Crop and weed segmentation, plant health classification from multispectral images, field boundary mapping.',
+                    'Crop identification, weed detection, plant segmentation and agricultural image classification.',
                 ],
                 'tags' => [
                     'Image Segmentation',
@@ -79,13 +79,13 @@ class IndustrySeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'name' => 'Voice AI & Conversational Systems',
+                'name' => 'Voice AI & Conversational AI',
                 'slug' => 'voice-ai',
                 'icon' => 'mic',
                 'badge_color' => 'blue',
-                'short_description' => 'Speech and language data for assistants and chatbots.',
+                'short_description' => 'Support speech recognition and conversational AI systems with structured audio and text datasets.',
                 'what_we_label' => [
-                    'Multi-language transcription, speaker diarization, sound event tagging, intent and entity labeling.',
+                    'Transcription, speaker diarization, intent classification and NLP annotation.',
                 ],
                 'tags' => [
                     'Audio Transcription',
@@ -99,9 +99,9 @@ class IndustrySeeder extends Seeder
                 'slug' => 'llm',
                 'icon' => 'cpu',
                 'badge_color' => 'blue',
-                'short_description' => 'Human feedback data for model training and evaluation.',
+                'short_description' => 'Improve language model training and evaluation with human-reviewed text datasets.',
                 'what_we_label' => [
-                    'RLHF preference ranking, prompt and response evaluation, instruction data creation, safety and quality review.',
+                    'RLHF, preference ranking, response evaluation and text classification according to project-specific guidelines.',
                 ],
                 'tags' => [
                     'RLHF',
