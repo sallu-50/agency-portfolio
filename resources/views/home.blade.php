@@ -360,113 +360,168 @@
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-20 md:py-28 relative z-10">
-        <div class="max-w-2xl mx-auto text-center mb-14">
-            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">
-                Our AI Data Annotation Services
-            </h2>
-            <p class="text-base md:text-lg text-gray-600">
-                Every AI project has different data requirements. That's why Marveit provides specialized annotation solutions across multiple data types and machine learning applications.
-            </p>
-        </div>
+ 
+<section id="services"
+    class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-20 md:py-28 relative z-10">
 
-        @php
-            $serviceMeta = [
-                'computer-vision' => [
-                    'capabilities_heading' => 'Our image annotation capabilities include:',
-                    'ideal_for' => 'Ideal for: Computer vision, medical imaging, retail analytics, agriculture and autonomous systems.',
-                ],
-                'video-annotation' => [
-                    'capabilities_heading' => 'Our video annotation capabilities include:',
-                    'ideal_for' => 'Ideal for: Autonomous driving, surveillance analytics, sports analytics, smart retail and video intelligence.',
-                ],
-                'nlp' => [
-                    'capabilities_heading' => 'Our text annotation capabilities include:',
-                    'ideal_for' => 'Ideal for: Chatbots, virtual assistants, conversational AI, search engines and generative AI applications.',
-                ],
-                'audio-annotation' => [
-                    'capabilities_heading' => 'Our audio annotation capabilities include:',
-                    'ideal_for' => 'Ideal for: Speech recognition, voice AI, conversational assistants and audio processing systems.',
-                ],
-                'lidar-3d' => [
-                    'capabilities_heading' => 'Our LiDAR and 3D annotation capabilities include:',
-                    'ideal_for' => 'Ideal for: Autonomous vehicles, robotics, smart transportation and advanced computer vision.',
-                ],
-                'data-collection' => [
-                    'capabilities_heading' => 'Our data collection capabilities include:',
-                    'ideal_for' => 'We align collection requirements with your project objectives, dataset specifications and applicable privacy requirements.',
-                ],
-            ];
-        @endphp
+    <div class="max-w-2xl mx-auto text-center mb-14">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">
+            Our AI Data Annotation Services
+        </h2>
+        <p class="text-base md:text-lg text-gray-600">
+            Every AI project has different data requirements. That's why Marveit provides specialized annotation solutions across multiple data types and machine learning applications.
+        </p>
+    </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            @forelse ($services as $service)
-                @php
-                    $meta = $serviceMeta[$service->slug] ?? [];
-                @endphp
-                <div
-                    class="p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between bg-white group text-left h-full">
-                        <div class="flex-grow flex flex-col">
-                            <div class="flex items-center justify-between mb-6">
-                                <div
-                                    class="flex items-center justify-center h-14 w-14 p-3.5 rounded-xl bg-blue-100 text-blue-600 transition-transform group-hover:scale-105">
-                                    <i data-feather="{{ $service->icon ?: 'database' }}" class="w-6 h-6"></i>
-                                </div>
-                            </div>
+    @php
+        $serviceMeta = [
+            'computer-vision' => [
+                'capabilities_heading' => 'Our image annotation capabilities include:',
+                'intro' => 'Transform raw images into structured training data for computer vision and image recognition models.',
+                'description' => 'Our image annotation services help AI developers identify, classify and understand objects, people and visual elements within images.',
+                'ideal_for' => 'Ideal for: Computer vision, medical imaging, retail analytics, agriculture and autonomous systems.',
+                'button_text' => 'Explore Image Annotation Services',
+            ],
 
-                            <h3 class="text-xl font-bold text-blue-600 mb-3 hover:text-blue-700 transition-colors leading-snug">
-                                {{ $service->title }}
-                            </h3>
-                            <div class="space-y-2.5 mb-4 text-gray-600 text-sm leading-relaxed">
-                                @foreach (array_filter(array_map('trim', explode("\n", $service->short_description ?: Str::limit($service->description, 100)))) as $descLine)
-                                    <p>{{ $descLine }}</p>
-                                @endforeach
-                            </div>
+            'video-annotation' => [
+                'capabilities_heading' => 'Our video annotation capabilities include:',
+                'intro' => 'Turn video footage into structured, frame-level datasets for intelligent video analysis and computer vision applications.',
+                'description' => 'Marveit helps AI teams label objects, track movements and identify activities across video sequences.',
+                'ideal_for' => 'Ideal for: Autonomous driving, surveillance analytics, sports analytics, smart retail and video intelligence.',
+                'button_text' => 'Explore Video Annotation Services',
+            ],
 
-                            @if (!empty($service->features))
-                                @if (!empty($meta['capabilities_heading']))
-                                    <p class="text-xs font-semibold text-gray-800 mb-2">
-                                        {{ $meta['capabilities_heading'] }}
-                                    </p>
-                                @endif
-                                <ul class="space-y-1.5 mb-4 text-xs text-gray-600">
-                                    @foreach ($service->features as $feature)
-                                        <li class="flex items-start gap-2">
-                                            <i data-feather="check" class="w-3.5 h-3.5 text-blue-500 flex-shrink-0 mt-0.5"></i>
-                                            <span>{{ $feature }}</span>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            @endif
+            'nlp' => [
+                'capabilities_heading' => 'Our text annotation capabilities include:',
+                'intro' => 'Build smarter language models with accurately labeled text datasets.',
+                'description' => 'Our NLP annotation services support natural language processing, conversational AI and large language model development through structured human-reviewed text annotation.',
+                'ideal_for' => 'Ideal for: Chatbots, virtual assistants, conversational AI, search engines and generative AI applications.',
+                'button_text' => 'Explore NLP Annotation Services',
+            ],
 
-                            @if (!empty($meta['ideal_for']))
-                                <p class="text-xs text-gray-600 leading-relaxed pt-3 border-t border-gray-100 mb-6">
-                                    {{ $meta['ideal_for'] }}
-                                </p>
-                            @endif
+            'audio-annotation' => [
+                'capabilities_heading' => 'Our audio annotation capabilities include:',
+                'intro' => 'Convert raw audio recordings into structured datasets for speech recognition, voice assistants and audio intelligence systems.',
+                'description' => 'Our audio annotation teams help organize and label speech and sound data according to your project guidelines.',
+                'ideal_for' => 'Ideal for: Speech recognition, voice AI, conversational assistants and audio processing systems.',
+                'button_text' => 'Explore Audio Annotation Services',
+            ],
+
+            'lidar-3d' => [
+                'capabilities_heading' => 'Our LiDAR and 3D annotation capabilities include:',
+                'intro' => 'Develop more reliable spatial AI datasets with specialized LiDAR and 3D point cloud annotation.',
+                'description' => 'We help AI developers transform complex spatial data into structured labels for object detection, scene understanding and autonomous systems.',
+                'ideal_for' => 'Ideal for: Autonomous vehicles, robotics, smart transportation and advanced computer vision.',
+                'button_text' => 'Explore LiDAR & 3D Annotation Services',
+            ],
+
+            'data-collection' => [
+                'capabilities_heading' => 'Our data collection capabilities include:',
+                'intro' => 'Quality AI training begins with the right dataset.',
+                'description' => 'Marveit provides custom data collection solutions to help businesses acquire relevant, diverse and structured datasets for machine learning and artificial intelligence applications.',
+                'ideal_for' => 'We align collection requirements with your project objectives, dataset specifications and applicable privacy requirements.',
+                'button_text' => 'Explore AI Data Collection Services',
+            ],
+        ];
+    @endphp
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        @forelse ($services as $service)
+
+            @php
+                $meta = $serviceMeta[$service->slug] ?? [];
+            @endphp
+
+            <div class="p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between bg-white group text-left h-full">
+
+                <div class="flex-grow flex flex-col">
+
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center justify-center h-14 w-14 p-3.5 rounded-xl bg-blue-100 text-blue-600 transition-transform group-hover:scale-105">
+                            <i data-feather="{{ $service->icon ?: 'database' }}" class="w-6 h-6"></i>
                         </div>
-
-                        <a href="{{ route('services.show', $service->slug) }}"
-                            class="mt-auto self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-100 hover:border-blue-600 transition-all duration-200 hover:-translate-y-0.5">
-                            <span>{{ $service->button_text }}</span>
-                            <i data-feather="arrow-right" class="w-3.5 h-3.5"></i>
-                        </a>
                     </div>
-                @empty
-                    <div class="col-span-3 text-center py-12 text-gray-500">
-                        No services configured yet.
-                    </div>
-                @endforelse
-            </div>
 
-            <div class="text-center mt-12">
-                <a href="{{ route('services.index') }}"
-                    class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-100 hover:border-blue-600 transition-all duration-200 hover:-translate-y-0.5">
-                    <span>View All Data Annotation Services</span>
-                    <i data-feather="arrow-right" class="w-4 h-4"></i>
+                    <h3 class="text-xl font-bold text-blue-600 mb-3 hover:text-blue-700 transition-colors leading-snug">
+                        {{ $service->title }}
+                    </h3>
+
+                    @if (!empty($meta['intro']))
+                        <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                            {{ $meta['intro'] }}
+                        </p>
+                    @endif
+
+                    @if (!empty($meta['description']))
+                        <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                            {{ $meta['description'] }}
+                        </p>
+                    @else
+                        <div class="space-y-2.5 mb-4 text-gray-600 text-sm leading-relaxed">
+                            @foreach (array_filter(array_map('trim', explode("\n", $service->short_description ?: Str::limit($service->description, 100)))) as $descLine)
+                                <p>{{ $descLine }}</p>
+                            @endforeach
+                        </div>
+                    @endif
+
+                    @if (!empty($service->features))
+                        @if (!empty($meta['capabilities_heading']))
+                            <p class="text-xs font-semibold text-gray-800 mb-2">
+                                {{ $meta['capabilities_heading'] }}
+                            </p>
+                        @endif
+
+                        <ul class="space-y-1.5 mb-4 text-xs text-gray-600">
+                            @foreach ($service->features as $feature)
+                                <li class="flex items-start gap-2">
+                                    <i data-feather="check" class="w-3.5 h-3.5 text-blue-500 flex-shrink-0 mt-0.5"></i>
+                                    <span>{{ $feature }}</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
+
+                    @if (!empty($meta['ideal_for']))
+                        <p class="text-xs text-gray-600 leading-relaxed pt-3 border-t border-gray-100 mb-6">
+                            {{ $meta['ideal_for'] }}
+                        </p>
+                    @endif
+
+                </div>
+
+                <a href="{{ route('services.show', $service->slug) }}"
+                    class="mt-auto self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-100 hover:border-blue-600 transition-all duration-200 hover:-translate-y-0.5">
+
+                    <span>{{ $meta['button_text'] ?? $service->button_text }}</span>
+
+                    <i data-feather="arrow-right" class="w-3.5 h-3.5"></i>
                 </a>
+
             </div>
-    </section>
+
+        @empty
+
+            <div class="col-span-3 text-center py-12 text-gray-500">
+                No services configured yet.
+            </div>
+
+        @endforelse
+
+    </div>
+
+    <div class="text-center mt-12">
+        <a href="{{ route('services.index') }}"
+            class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-100 hover:border-blue-600 transition-all duration-200 hover:-translate-y-0.5">
+
+            <span>View All Data Annotation Services</span>
+
+            <i data-feather="arrow-right" class="w-4 h-4"></i>
+        </a>
+    </div>
+
+</section>
+
 
     <!-- Why Choose Us / Quality Pillars -->
     <section id="about" class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-20 md:py-28 relative z-10">
