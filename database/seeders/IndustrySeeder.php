@@ -17,7 +17,7 @@ class IndustrySeeder extends Seeder
                 'badge_color' => 'blue',
                 'short_description' => 'Support intelligent transportation systems with accurately annotated visual and spatial datasets.',
                 'what_we_label' => [
-                    'Vehicle detection, pedestrian labeling, traffic object classification, LiDAR annotation and 3D point cloud segmentation.',
+                    'Our solutions include vehicle detection, pedestrian labeling, traffic object classification, LiDAR annotation and 3D point cloud segmentation.',
                 ],
                 'tags' => [
                     'LiDAR Annotation',
@@ -34,7 +34,7 @@ class IndustrySeeder extends Seeder
                 'badge_color' => 'blue',
                 'short_description' => 'Support healthcare AI development with structured medical image annotation and labeling workflows.',
                 'what_we_label' => [
-                    'Medical image segmentation, image classification and specialized labeling according to client-defined clinical annotation guidelines.',
+                    'Our capabilities include medical image segmentation, image classification and specialized labeling according to client-defined clinical annotation guidelines.',
                 ],
                 'tags' => [
                     'Image Segmentation',
@@ -51,7 +51,7 @@ class IndustrySeeder extends Seeder
                 'badge_color' => 'blue',
                 'short_description' => 'Help AI systems understand products, shelves and customer-facing retail environments.',
                 'what_we_label' => [
-                    'Product identification, object detection, image classification and visual data labeling.',
+                    'Our solutions support product identification, object detection, image classification and visual data labeling.',
                 ],
                 'tags' => [
                     'Image Annotation',
@@ -68,7 +68,7 @@ class IndustrySeeder extends Seeder
                 'badge_color' => 'blue',
                 'short_description' => 'Build training datasets for agricultural computer vision and smart farming applications.',
                 'what_we_label' => [
-                    'Crop identification, weed detection, plant segmentation and agricultural image classification.',
+                    'Our annotation capabilities include crop identification, weed detection, plant segmentation and agricultural image classification.',
                 ],
                 'tags' => [
                     'Image Segmentation',
@@ -85,7 +85,7 @@ class IndustrySeeder extends Seeder
                 'badge_color' => 'blue',
                 'short_description' => 'Support speech recognition and conversational AI systems with structured audio and text datasets.',
                 'what_we_label' => [
-                    'Transcription, speaker diarization, intent classification and NLP annotation.',
+                    'Our services include transcription, speaker diarization, intent classification and NLP annotation.',
                 ],
                 'tags' => [
                     'Audio Transcription',
@@ -101,7 +101,7 @@ class IndustrySeeder extends Seeder
                 'badge_color' => 'blue',
                 'short_description' => 'Improve language model training and evaluation with human-reviewed text datasets.',
                 'what_we_label' => [
-                    'RLHF, preference ranking, response evaluation and text classification according to project-specific guidelines.',
+                    'Our solutions support RLHF, preference ranking, response evaluation and text classification according to project-specific guidelines.',
                 ],
                 'tags' => [
                     'RLHF',
@@ -119,5 +119,8 @@ class IndustrySeeder extends Seeder
                 $industry
             );
         }
+
+        Industry::whereNotIn('slug', array_column($industries, 'slug'))
+            ->update(['is_active' => false]);
     }
 }

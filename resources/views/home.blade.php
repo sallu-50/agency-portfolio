@@ -186,8 +186,12 @@
                     Building reliable AI starts with high-quality training data. At Marveit, we help businesses transform raw data into accurate, structured and AI-ready datasets through professional data annotation and data collection services.
                 </p>
 
+                <p class="text-sm md:text-base text-gray-600 mb-4 max-w-xl leading-relaxed">
+                    From image and video annotation to audio, NLP and LiDAR labeling, our human-verified annotation teams deliver quality-focused data solutions designed around your machine learning requirements.
+                </p>
+
                 <p class="text-sm md:text-base text-gray-600 mb-6 max-w-xl leading-relaxed">
-                    From image and video annotation to audio, NLP and LiDAR labeling, our human-verified annotation teams deliver quality-focused data solutions designed around your machine learning requirements—whether you're building computer vision systems, autonomous driving technology, healthcare AI or large language models.
+                    Whether you're developing computer vision systems, autonomous driving technology, healthcare AI or large language models, we provide the dedicated expertise, scalable workforce and multi-stage quality assurance your projects need.
                 </p>
 
                 <div class="flex flex-wrap gap-2 mb-6 text-xs font-semibold text-gray-700">
@@ -298,10 +302,19 @@
                     Reliable Data Annotation Services for AI &amp; Machine Learning
                 </h2>
                 <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    Your AI model is only as reliable as the data used to train it. Poorly labeled datasets, inconsistent annotations and inadequate quality control can affect model performance and increase development costs.
+                    Your AI model is only as reliable as the data used to train it.
                 </p>
                 <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    Marveit provides professional data annotation services that help AI and machine learning teams build high-quality training datasets with consistency, precision and scalability—from early-stage pilot projects to large-scale enterprise operations.
+                    Poorly labeled datasets, inconsistent annotations and inadequate quality control can affect model performance and increase development costs.
+                </p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
+                    Marveit provides professional data annotation services that help AI and machine learning teams build high-quality training datasets with consistency, precision and scalability.
+                </p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
+                    Our human-in-the-loop approach combines trained annotators, structured annotation guidelines and multi-stage quality checks to ensure every dataset meets your project requirements.
+                </p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
+                    We work with businesses at different stages of AI development, from early-stage model training and pilot projects to large-scale enterprise data annotation operations.
                 </p>
                 <div class="pt-2">
                     <a href="{{ route('services.index') }}"
@@ -378,8 +391,8 @@
                             </p>
 
                             @if (!empty($service->features))
-                                <ul class="space-y-1.5 mb-6 text-xs text-gray-600" style="min-height: 76px;">
-                                    @foreach (array_slice($service->features, 0, 3) as $feature)
+                                <ul class="space-y-1.5 mb-6 text-xs text-gray-600">
+                                    @foreach ($service->features as $feature)
                                         <li class="flex items-start gap-2">
                                             <i data-feather="check" class="w-3.5 h-3.5 text-blue-500 flex-shrink-0 mt-0.5"></i>
                                             <span>{{ $feature }}</span>
@@ -467,7 +480,10 @@
                 Our Data Annotation Process
             </h2>
             <p class="text-base md:text-lg text-gray-600 leading-relaxed">
-                A reliable annotation project needs more than skilled annotators. It requires a clear process, consistent communication and measurable quality standards from initial requirements to final dataset delivery.
+                A reliable annotation project needs more than skilled annotators. It requires a clear process, consistent communication and measurable quality standards.
+            </p>
+            <p class="text-base md:text-lg text-gray-600 leading-relaxed mt-2">
+                At Marveit, we follow a structured workflow designed to keep your project organized from initial requirements to final dataset delivery.
             </p>
         </div>
 
@@ -630,10 +646,16 @@
                     Built for Your AI Training Data Requirements
                 </h2>
                 <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    Not every AI project follows the same annotation workflow. Some require precise object detection across thousands of images. Others need multilingual speech transcription, complex 3D point cloud labeling or human feedback for large language models.
+                    Not every AI project follows the same annotation workflow.
                 </p>
                 <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    That's why we adapt our annotation approach around your actual requirements. Your AI project has unique requirements—your data annotation partner should understand them.
+                    Some require precise object detection across thousands of images. Others need multilingual speech transcription, complex 3D point cloud labeling or human feedback for large language models.
+                </p>
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
+                    That's why we adapt our annotation approach around your actual requirements.
+                </p>
+                <p class="text-sm md:text-base font-medium text-gray-700 leading-relaxed">
+                    Your AI project has unique requirements. Your data annotation partner should understand them.
                 </p>
                 <div class="pt-2">
                     <a href="{{ route('free-trial') }}"
@@ -646,16 +668,16 @@
 
             <div class="lg:col-span-6">
                 <div class="p-8 rounded-2xl bg-white shadow-sm">
-                    <h3 class="text-lg font-bold text-gray-900 mb-5">What Marveit delivers for your pipeline:</h3>
+                    <h3 class="text-base md:text-lg font-bold text-gray-900 mb-5">Whether you're developing an early-stage AI model or managing an enterprise machine learning pipeline, Marveit works to provide:</h3>
                     <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-600">
                         @foreach ([
-                            'Custom annotation guidelines',
-                            'Project-specific quality benchmarks',
-                            'Dedicated project management',
-                            'Scalable annotation capacity',
-                            'Flexible delivery formats',
-                            'Consistent quality review',
-                            'Secure & confidential project handling',
+                            'Custom annotation guidelines.',
+                            'Project-specific quality benchmarks.',
+                            'Dedicated project management.',
+                            'Scalable annotation capacity.',
+                            'Flexible delivery formats.',
+                            'Consistent quality review.',
+                            'Secure and confidential project handling.',
                         ] as $item)
                             <li class="flex items-start gap-2.5">
                                 <i data-feather="check" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
@@ -713,6 +735,9 @@
                     <span>Get a Custom Quote</span>
                 </a>
             </div>
+            <p class="mt-6 text-xs md:text-sm font-semibold text-blue-700 tracking-wide">
+                MARVEIT AI – Your Trusted Partner for AI Data Annotation &amp; Collection.
+            </p>
         </div>
     </section>
 @endsection
