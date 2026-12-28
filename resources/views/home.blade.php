@@ -361,7 +361,7 @@
 
     <!-- Services Section -->
  
-```blade
+
 <section id="services"
     class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-20 md:py-28 relative z-10">
 
