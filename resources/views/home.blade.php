@@ -414,13 +414,14 @@
                                 </div>
                             </div>
 
-                            <h3 class="text-xl font-bold text-blue-600 mb-3 hover:text-blue-700 transition-colors leading-snug"
-                                style="min-height: 56px;">
+                            <h3 class="text-xl font-bold text-blue-600 mb-3 hover:text-blue-700 transition-colors leading-snug">
                                 {{ $service->title }}
                             </h3>
-                            <p class="text-gray-600 text-sm leading-relaxed mb-4" style="min-height: 48px;">
-                                {{ $service->short_description ?: Str::limit($service->description, 100) }}
-                            </p>
+                            <div class="space-y-2.5 mb-4 text-gray-600 text-sm leading-relaxed">
+                                @foreach (array_filter(array_map('trim', explode("\n", $service->short_description ?: Str::limit($service->description, 100)))) as $descLine)
+                                    <p>{{ $descLine }}</p>
+                                @endforeach
+                            </div>
 
                             @if (!empty($service->features))
                                 @if (!empty($meta['capabilities_heading']))
