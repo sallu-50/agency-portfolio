@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'About Us - Marveit AI | Human-in-the-Loop Data Annotation')
-@section('meta_description', 'Learn about Marveit AI—multi-stage QA, NDA-protected data annotation from ' . \App\Models\SiteSetting::get('office_address', 'Mymensingh, Bangladesh') . ', and 24-hour pilot turnaround.')
+@section('title', 'About Us - Marveit AI | Human-in-the-Loop Data Annotation Company')
+@section('meta_description', 'Learn about Marveit AI—our mission, multi-stage quality assurance process, NDA-protected operations in Mymensingh, Bangladesh, and our commitment to within 24 hours turnaround.')
 
 @push('styles')
     <style>

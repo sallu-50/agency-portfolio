@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Privacy Policy & Dataset Protection - Marveit AI')
-@section('meta_description', 'Read Marveit AI Privacy Policy: 100% client IP ownership, zero public model training, mutual NDAs, and AES-256 data isolation.')
+@section('meta_description', 'Read Marveit AI\'s Privacy Policy and client data protection standards. We guarantee 100% client IP ownership, zero public model training, mutual NDAs, and AES-256 data isolation.')
 
 @section('content')
     <style>

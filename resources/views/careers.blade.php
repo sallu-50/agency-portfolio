@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Careers at Marveit AI - Data Annotation & QA Roles')
-@section('meta_description', 'Join Marveit AI as a Data Annotator, Senior Annotator, QA Lead, or Team Lead in ' . \App\Models\SiteSetting::get('office_address', 'Mymensingh, Bangladesh') . ' or remotely.')
+@section('title', 'Careers at Marveit AI - Join Our Data Annotation & ML Engineering Team')
+@section('meta_description', 'Apply to join Marveit AI as a Data Annotator, Senior Data Annotator, QA Lead, Team Lead, or ML Data Engineer in Mymensingh, Bangladesh or remotely.')
 
 @push('styles')
     <style>

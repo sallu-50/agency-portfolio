@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', $service->title . ' - Marveit AI Data Annotation')
-@section('meta_description', Str::limit(($service->description ?: $service->short_description) . ' Delivered under mutual NDA with 99.8% QA accuracy and 24-hour pilot turnaround.', 158))
+@section('meta_description', $service->short_description ?: Str::limit($service->description, 150))
 
 @push('schema')
     <script type="application/ld+json">{!! json_encode([

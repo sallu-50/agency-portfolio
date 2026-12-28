@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Terms of Service - Marveit AI | Enterprise Annotation Standards')
-@section('meta_description', 'Marveit AI Terms of Service: transparent deliverables, 99.8% QA accuracy SLAs, 100% client IP ownership, mutual NDAs, and secure data handling.')
+@section('meta_description', 'Review Marveit AI Terms of Service and Master Services Agreement. Transparent deliverables, guaranteed quality SLAs, 100% client IP ownership, mutual NDAs, and secure data handling.')
 
 @section('content')
     <style>

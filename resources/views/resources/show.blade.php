@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', Str::limit($article->title, 50) . ' | Marveit AI')
-@section('meta_description', Str::limit($article->excerpt ?? strip_tags($article->content), 155))
+@section('title', $article->title . ' - Marveit AI Resources')
+@section('meta_description', $article->excerpt ?? Str::limit(strip_tags($article->content), 150))
 @section('og_type', 'article')
 @if ($article->image)
     @section('og_image', $article->image_url)

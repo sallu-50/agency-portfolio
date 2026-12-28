@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', Str::limit($project->title, 48) . ' | Marveit AI')
-@section('meta_description', Str::limit($project->short_description ?: $project->description, 155))
+@section('title', $project->title . ' - Marveit AI Case Study')
+@section('meta_description', $project->short_description ?: Str::limit($project->description, 150))
 @section('og_image', $project->image_url)
 
 @push('schema')

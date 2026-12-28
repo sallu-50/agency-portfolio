@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Industries We Serve - Marveit AI Data Annotation')
-@section('meta_description', 'Domain-specific data annotation for Automotive, Healthcare, Retail, Agriculture, Voice AI, and LLMs. NDA-protected pipelines with 99.8% QA accuracy.')
+@section('title', 'Industries We Serve - Marveit AI | Domain-Specific Data Annotation')
+@section('meta_description', 'Domain-specific data annotation services for Automotive & Autonomous Driving, Healthcare & Medical AI, Retail & E-Commerce, Agriculture & Drone Imagery, Voice AI, and LLM & Generative AI.')
 
 @push('schema')
     <script type="application/ld+json">{!! json_encode([
