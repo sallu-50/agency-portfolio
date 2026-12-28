@@ -361,6 +361,7 @@
 
     <!-- Services Section -->
  
+```blade
 <section id="services"
     class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-20 md:py-28 relative z-10">
 
@@ -431,6 +432,29 @@
 
             @php
                 $meta = $serviceMeta[$service->slug] ?? [];
+
+                // Safely handle features from Admin Panel
+                $features = $service->features ?? [];
+
+                if (is_string($features)) {
+                    $decodedFeatures = json_decode($features, true);
+
+                    if (json_last_error() === JSON_ERROR_NONE && is_array($decodedFeatures)) {
+                        $features = $decodedFeatures;
+                    } else {
+                        $features = preg_split('/[\r\n]+/', $features, -1, PREG_SPLIT_NO_EMPTY);
+                    }
+                }
+
+                if (!is_array($features) && !($features instanceof \Traversable)) {
+                    $features = [];
+                }
+
+                $features = collect($features)
+                    ->filter(fn ($feature) => is_string($feature) || is_numeric($feature))
+                    ->map(fn ($feature) => trim((string) $feature))
+                    ->filter()
+                    ->values();
             @endphp
 
             <div class="p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between bg-white group text-left h-full">
@@ -465,7 +489,8 @@
                         </div>
                     @endif
 
-                    @if (!empty($service->features))
+                    @if ($features->isNotEmpty())
+
                         @if (!empty($meta['capabilities_heading']))
                             <p class="text-xs font-semibold text-gray-800 mb-2">
                                 {{ $meta['capabilities_heading'] }}
@@ -473,13 +498,14 @@
                         @endif
 
                         <ul class="space-y-1.5 mb-4 text-xs text-gray-600">
-                            @foreach ($service->features as $feature)
+                            @foreach ($features as $feature)
                                 <li class="flex items-start gap-2">
                                     <i data-feather="check" class="w-3.5 h-3.5 text-blue-500 flex-shrink-0 mt-0.5"></i>
                                     <span>{{ $feature }}</span>
                                 </li>
                             @endforeach
                         </ul>
+
                     @endif
 
                     @if (!empty($meta['ideal_for']))
@@ -521,6 +547,7 @@
     </div>
 
 </section>
+
 
 
     <!-- Why Choose Us / Quality Pillars -->
