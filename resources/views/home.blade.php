@@ -98,20 +98,67 @@
             }
         }
         .home-hero-section {
-            padding-top: 4.5rem;
-            padding-bottom: 4.5rem;
+            padding-top: 2.5rem;
+            padding-bottom: 2.5rem;
         }
         @media (min-width: 768px) {
             .home-hero-section {
-                padding-top: 6rem;
-                padding-bottom: 6rem;
+                padding-top: 3.25rem;
+                padding-bottom: 3.25rem;
             }
         }
         @media (min-width: 1024px) {
             .home-hero-section {
-                padding-top: 7rem;
-                padding-bottom: 7rem;
+                padding-top: 3.75rem;
+                padding-bottom: 3.75rem;
             }
+        }
+        .home-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.875rem;
+            margin-top: 0.5rem;
+        }
+        .home-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8125rem 1.75rem;
+            border-radius: 9999px;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: #2563eb;
+            box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.35);
+            transition: all 0.2s ease;
+        }
+        .home-btn-primary:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -4px rgba(37, 99, 235, 0.42);
+        }
+        .home-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8125rem 1.5rem;
+            border-radius: 9999px;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: #1f2937;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+            transition: all 0.2s ease;
+        }
+        .home-btn-secondary:hover {
+            color: #2563eb;
+            border-color: #bfdbfe;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
         }
         .home-section .rounded-2xl.bg-white {
             background-color: rgba(255, 255, 255, 0.85) !important;
@@ -143,7 +190,7 @@
                     From image and video annotation to audio, NLP and LiDAR labeling, our human-verified annotation teams deliver quality-focused data solutions designed around your machine learning requirements—whether you're building computer vision systems, autonomous driving technology, healthcare AI or large language models.
                 </p>
 
-                <div class="flex flex-wrap gap-2 mb-7 text-xs font-semibold text-gray-700">
+                <div class="flex flex-wrap gap-2 mb-6 text-xs font-semibold text-gray-700">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-xs">
                         <i data-feather="check-circle" class="w-3.5 h-3.5 text-blue-600"></i>
                         99.8% Precision Quality SLA
@@ -162,14 +209,12 @@
                     </span>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-3.5">
-                    <a href="{{ route('free-trial') }}"
-                        class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200">
+                <div class="home-cta-group">
+                    <a href="{{ route('free-trial') }}" class="home-btn-primary">
                         <span>Request a Free Pilot</span>
                         <i data-feather="arrow-right" class="w-4 h-4"></i>
                     </a>
-                    <a href="{{ route('contact') }}"
-                        class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-white text-gray-800 hover:text-blue-600 border border-gray-200 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+                    <a href="{{ route('contact') }}" class="home-btn-secondary">
                         <span>Talk to Our Team</span>
                     </a>
                 </div>
@@ -659,14 +704,12 @@
             <p class="text-sm md:text-base font-semibold text-gray-800 mb-8">
                 Start with a pilot. Evaluate our quality. Scale with confidence.
             </p>
-            <div class="flex flex-wrap items-center justify-center gap-3.5 pt-1">
-                <a href="{{ route('free-trial') }}"
-                    class="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
+            <div class="home-cta-group justify-center pt-1">
+                <a href="{{ route('free-trial') }}" class="home-btn-primary">
                     <span>Request a Free Pilot</span>
                     <i data-feather="arrow-right" class="w-4 h-4"></i>
                 </a>
-                <a href="{{ route('contact') }}"
-                    class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold bg-white text-gray-800 hover:text-blue-600 border border-gray-200 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+                <a href="{{ route('contact') }}" class="home-btn-secondary">
                     <span>Get a Custom Quote</span>
                 </a>
             </div>
