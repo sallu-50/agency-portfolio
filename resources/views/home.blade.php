@@ -370,8 +370,40 @@
             </p>
         </div>
 
+        @php
+            $serviceMeta = [
+                'computer-vision' => [
+                    'capabilities_heading' => 'Our image annotation capabilities include:',
+                    'ideal_for' => 'Ideal for: Computer vision, medical imaging, retail analytics, agriculture and autonomous systems.',
+                ],
+                'video-annotation' => [
+                    'capabilities_heading' => 'Our video annotation capabilities include:',
+                    'ideal_for' => 'Ideal for: Autonomous driving, surveillance analytics, sports analytics, smart retail and video intelligence.',
+                ],
+                'nlp' => [
+                    'capabilities_heading' => 'Our text annotation capabilities include:',
+                    'ideal_for' => 'Ideal for: Chatbots, virtual assistants, conversational AI, search engines and generative AI applications.',
+                ],
+                'audio-annotation' => [
+                    'capabilities_heading' => 'Our audio annotation capabilities include:',
+                    'ideal_for' => 'Ideal for: Speech recognition, voice AI, conversational assistants and audio processing systems.',
+                ],
+                'lidar-3d' => [
+                    'capabilities_heading' => 'Our LiDAR and 3D annotation capabilities include:',
+                    'ideal_for' => 'Ideal for: Autonomous vehicles, robotics, smart transportation and advanced computer vision.',
+                ],
+                'data-collection' => [
+                    'capabilities_heading' => 'Our data collection capabilities include:',
+                    'ideal_for' => 'We align collection requirements with your project objectives, dataset specifications and applicable privacy requirements.',
+                ],
+            ];
+        @endphp
+
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @forelse ($services as $service)
+                @php
+                    $meta = $serviceMeta[$service->slug] ?? [];
+                @endphp
                 <div
                     class="p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between bg-white group text-left h-full">
                         <div class="flex-grow flex flex-col">
@@ -391,7 +423,12 @@
                             </p>
 
                             @if (!empty($service->features))
-                                <ul class="space-y-1.5 mb-6 text-xs text-gray-600">
+                                @if (!empty($meta['capabilities_heading']))
+                                    <p class="text-xs font-semibold text-gray-800 mb-2">
+                                        {{ $meta['capabilities_heading'] }}
+                                    </p>
+                                @endif
+                                <ul class="space-y-1.5 mb-4 text-xs text-gray-600">
                                     @foreach ($service->features as $feature)
                                         <li class="flex items-start gap-2">
                                             <i data-feather="check" class="w-3.5 h-3.5 text-blue-500 flex-shrink-0 mt-0.5"></i>
@@ -399,6 +436,12 @@
                                         </li>
                                     @endforeach
                                 </ul>
+                            @endif
+
+                            @if (!empty($meta['ideal_for']))
+                                <p class="text-xs text-gray-600 leading-relaxed pt-3 border-t border-gray-100 mb-6">
+                                    {{ $meta['ideal_for'] }}
+                                </p>
                             @endif
                         </div>
 
