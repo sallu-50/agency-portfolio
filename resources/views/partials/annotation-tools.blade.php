@@ -1,6 +1,58 @@
 <!-- Annotation Tools and Platforms We Work With (Auto-Scrolling Marquee) -->
-<section id="annotation-tools" class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto py-16 md:py-24 px-6 relative overflow-hidden">
+<section id="annotation-tools" class="home-section tools-section-pad w-[calc(100%-1.5rem)] sm:w-auto container mx-auto relative overflow-hidden">
     <style>
+        .tools-section-pad {
+            padding: 3.25rem 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .tools-section-pad {
+                padding: 4.5rem 2rem;
+            }
+        }
+
+        .tools-header {
+            max-width: 48rem;
+            margin: 0 auto 2rem auto;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .tools-marquee-wrap {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            padding: 0.75rem 0;
+        }
+
+        .tools-formats-box {
+            margin: 2.25rem auto 0 auto;
+            padding: 1.75rem 1rem 0 1rem;
+            border-top: 1px solid rgba(226, 232, 240, 0.8);
+            text-align: center;
+            max-width: 42rem;
+        }
+
+        .tools-formats-list {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.625rem;
+            margin-bottom: 0.875rem;
+        }
+
+        .tools-format-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.4375rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background-color: #ffffff;
+            color: #1f2937;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+        }
         @keyframes tools-marquee-scroll {
             0% {
                 transform: translateX(0);
@@ -55,7 +107,7 @@
         <div class="w-full relative overflow-hidden">
 
             <!-- Header (Inside the Shadow Card) -->
-            <div class="max-w-3xl mx-auto text-center py-6 md:py-8 mb-4 md:mb-6 px-4">
+            <div class="tools-header">
                 <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-3">
                     Annotation Tools &amp; Platforms We Support
                 </h2>
@@ -65,7 +117,7 @@
             </div>
 
             <!-- Marquee Container -->
-            <div class="relative overflow-hidden w-full pt-1 pb-1">
+            <div class="tools-marquee-wrap">
                 <!-- Left Gradient Fade Mask -->
                 <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-28 z-10" style="background: linear-gradient(to right, #f8fafc, rgba(248, 250, 252, 0.8), transparent);"></div>
 
@@ -102,14 +154,14 @@
             </div>
 
             <!-- Export Formats -->
-            <div class="mt-8 pt-6 border-t border-gray-200/70 text-center max-w-2xl mx-auto px-4">
+            <div class="tools-formats-box">
                 <p class="text-xs font-semibold uppercase tracking-wider text-gray-600 mb-3">
                     Supported Annotation Export Formats
                 </p>
-                <div class="flex flex-wrap items-center justify-center gap-2.5 mb-3">
-                    <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-800 shadow-xs">COCO JSON</span>
-                    <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-800 shadow-xs">YOLO</span>
-                    <span class="px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-gray-800 shadow-xs">Pascal VOC XML</span>
+                <div class="tools-formats-list">
+                    <span class="tools-format-pill">COCO JSON</span>
+                    <span class="tools-format-pill">YOLO</span>
+                    <span class="tools-format-pill">Pascal VOC XML</span>
                 </div>
                 <p class="text-xs text-gray-600">
                     Our team can align project workflows with your preferred platform and data delivery requirements, subject to technical compatibility.
