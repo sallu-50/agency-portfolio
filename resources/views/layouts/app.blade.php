@@ -4,8 +4,8 @@
 <head>
     @php
         $seoSiteName = \App\Models\SiteSetting::get('site_name', config('app.name', 'Marveit AI'));
-        $seoTitle = trim($__env->yieldContent('title', $seoSiteName . ' - High-Quality Data Annotation & AI Solutions'));
-        $seoDescription = trim($__env->yieldContent('meta_description', 'Marveit AI delivers enterprise-grade human-in-the-loop data annotation, computer vision labeling, NLP text annotation, and audio transcription to accelerate ML models.'));
+        $seoTitle = html_entity_decode(trim($__env->yieldContent('title', $seoSiteName . ' - High-Quality Data Annotation & AI Solutions')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $seoDescription = html_entity_decode(trim($__env->yieldContent('meta_description', 'Marveit AI delivers enterprise-grade human-in-the-loop data annotation, computer vision labeling, NLP text annotation, and audio transcription to accelerate ML models.')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
         $seoCanonical = trim($__env->yieldContent('canonical')) ?: url()->current();
         $seoRobots = trim($__env->yieldContent('meta_robots', 'index, follow, max-image-preview:large'));
         $seoOgType = trim($__env->yieldContent('og_type', 'website'));
