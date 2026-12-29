@@ -115,7 +115,7 @@ class ServiceForm
                             ->helperText('👉 প্রতি লাইনে একটি করে ফিচার লিখুন (Enter চেপে আলাদা লাইন দিন)')
                             ->rows(6)
                             ->formatStateUsing(fn ($state) => is_array($state) ? implode("\n", $state) : (string) $state)
-                            ->dehydrateStateUsing(fn (?string $state): array => array_values(array_filter(array_map('trim', explode("\n", (string) $state)))))
+                            ->dehydrateStateUsing(fn ($state): array => is_array($state) ? array_values(array_filter(array_map('trim', $state))) : array_values(array_filter(array_map('trim', explode("\n", (string) $state)))))
                             ->columnSpanFull(),
 
                         Textarea::make('ideal_for')

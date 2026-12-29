@@ -24,7 +24,7 @@ class ServicesTable
                 TextColumn::make('category')
                     ->label('ক্যাটেগরি (Category)')
                     ->badge()
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn (?string $state): string => match ($state) {
                         'Core' => 'success',
                         'Specialized' => 'info',
                         default => 'gray',
