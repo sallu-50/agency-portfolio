@@ -531,13 +531,36 @@
                         <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-6">
                             <i data-feather="{{ $pillar->icon ?? 'check-circle' }}" class="w-6 h-6"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-blue-600 mb-3 hover:text-blue-700 transition-colors leading-snug"
-                            style="min-height: 56px;">
+                        <h3 class="text-xl font-bold text-blue-600 mb-3 hover:text-blue-700 transition-colors leading-snug">
                             {{ $pillar->title }}
                         </h3>
-                        <p class="text-gray-600 text-sm leading-relaxed" style="min-height: 72px;">
-                            {{ $pillar->description }}
-                        </p>
+                        <div class="space-y-2.5 text-gray-600 text-sm leading-relaxed">
+                            @php
+                                $pillarLines = array_filter(array_map('trim', explode("\n", (string) $pillar->description)));
+                                $inList = false;
+                            @endphp
+                            @foreach ($pillarLines as $line)
+                                @if (str_starts_with($line, '- ') || str_starts_with($line, '* '))
+                                    @if (!$inList)
+                                        @php $inList = true; @endphp
+                                        <ul class="space-y-1.5 text-xs text-gray-600 py-1">
+                                    @endif
+                                    <li class="flex items-start gap-2">
+                                        <i data-feather="check" class="w-3.5 h-3.5 text-blue-500 flex-shrink-0 mt-0.5"></i>
+                                        <span>{{ trim(substr($line, 2)) }}</span>
+                                    </li>
+                                @else
+                                    @if ($inList)
+                                        @php $inList = false; @endphp
+                                        </ul>
+                                    @endif
+                                    <p>{{ $line }}</p>
+                                @endif
+                            @endforeach
+                            @if ($inList)
+                                </ul>
+                            @endif
+                        </div>
                     </div>
                 @endforeach
             </div>
