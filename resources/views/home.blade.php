@@ -410,15 +410,26 @@
 
                     @php
                         $shortText = trim((string) ($service->short_description ?? ''));
+                        $fullText = trim((string) ($service->description ?? ''));
                         $capHeading = $service->capabilities_heading ?: ($meta['capabilities_heading'] ?? null);
                         $idealFor = $service->ideal_for ?: ($meta['ideal_for'] ?? null);
+                        $normalizedShort = preg_replace('/\s+/', ' ', $shortText);
+                        $normalizedFull = preg_replace('/\s+/', ' ', $fullText);
+                        $showFullBelowShort = $fullText !== '' && $normalizedFull !== $normalizedShort && !str_contains($normalizedFull, $normalizedShort);
                     @endphp
 
-                    @if ($shortText !== '')
+                    @if ($shortText !== '' || $fullText !== '')
                         <div class="space-y-2.5 mb-4 text-gray-600 text-sm leading-relaxed">
-                            @foreach (array_filter(array_map('trim', explode("\n", $shortText))) as $descLine)
-                                <p>{{ $descLine }}</p>
-                            @endforeach
+                            @if ($shortText !== '')
+                                @foreach (array_filter(array_map('trim', explode("\n", $shortText))) as $descLine)
+                                    <p>{{ $descLine }}</p>
+                                @endforeach
+                            @endif
+                            @if ($showFullBelowShort || ($shortText === '' && $fullText !== ''))
+                                @foreach (array_filter(array_map('trim', explode("\n", $fullText))) as $fullLine)
+                                    <p>{{ $fullLine }}</p>
+                                @endforeach
+                            @endif
                         </div>
                     @else
                         @if (!empty($meta['intro']))
