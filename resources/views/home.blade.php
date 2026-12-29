@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Data Annotation Services for AI & Machine Learning | Marveit')
-@section('meta_description', 'Human-verified data annotation services for AI & ML. 99.8% precision SLA, 24-hour pilot turnaround and scalable teams. Get your free pilot!')
+@section('title', \App\Models\SiteSetting::get('home_meta_title', 'Data Annotation Services for AI & Machine Learning | Marveit'))
+@section('meta_description', \App\Models\SiteSetting::get('home_meta_description', 'Human-verified data annotation services for AI & ML. 99.8% precision SLA, 24-hour pilot turnaround and scalable teams. Get your free pilot!'))
 
 @section('main_class', 'pt-20 md:pt-24 pb-16')
 
@@ -12,52 +12,7 @@
 @endif
 
 @php
-    $homeFaqs = [
-        [
-            'q' => 'What are data annotation services?',
-            'a' => 'Data annotation services involve labeling and organizing raw data such as images, videos, audio recordings and text so that machine learning models can learn from structured examples. These services are commonly used in computer vision, natural language processing, speech recognition and generative AI development.',
-        ],
-        [
-            'q' => 'What types of data annotation does Marveit provide?',
-            'a' => 'Marveit provides image annotation, video annotation, text and NLP annotation, audio annotation, LiDAR and 3D annotation, and AI data collection services. Our solutions are designed around different machine learning and artificial intelligence applications.',
-        ],
-        [
-            'q' => 'Why should I choose a professional data annotation company?',
-            'a' => 'A professional data annotation company can provide trained annotators, structured guidelines, quality assurance, scalable resources and consistent dataset delivery. This helps AI development teams manage annotation workloads without building every part of the annotation operation internally.',
-        ],
-        [
-            'q' => 'How does Marveit maintain data annotation quality?',
-            'a' => 'We follow a multi-stage quality assurance process involving annotator checks, peer review and senior QA verification. Project-specific guidelines and quality benchmarks help maintain consistency throughout the annotation workflow.',
-        ],
-        [
-            'q' => 'Can Marveit handle large-scale data annotation projects?',
-            'a' => 'Yes. Marveit offers scalable annotation teams to support projects ranging from smaller datasets to large-scale annotation requirements. The appropriate team capacity and delivery schedule are established based on project scope.',
-        ],
-        [
-            'q' => 'Can I start with a small pilot project?',
-            'a' => 'Yes. We encourage a pilot-first approach so that clients can review sample annotations, evaluate quality and confirm project requirements before moving into full production. Our stated pilot turnaround is 24 hours, subject to project requirements and feasibility.',
-        ],
-        [
-            'q' => 'What annotation tools and platforms does Marveit support?',
-            'a' => 'We support platforms such as CVAT, Label Studio, Labelbox, V7, SuperAnnotate, Supervisely, Audacity, Praat, Prodigy and Doccano, depending on project requirements.',
-        ],
-        [
-            'q' => 'How does Marveit protect confidential project data?',
-            'a' => 'Our security practices include NDAs, encrypted data transfers, role-based access control and controlled project access. We also follow client-specific data handling requirements agreed upon during project onboarding.',
-        ],
-        [
-            'q' => 'Does Marveit provide custom data annotation guidelines?',
-            'a' => 'Yes. We can work with client-provided guidelines or develop project-specific annotation instructions, labeling rules and quality benchmarks.',
-        ],
-        [
-            'q' => 'What happens if the annotation quality does not meet the agreed target?',
-            'a' => 'We provide corrective QA rework at no additional cost when agreed accuracy targets are missed, subject to the applicable project agreement.',
-        ],
-        [
-            'q' => 'How can I get a quote for data annotation services?',
-            'a' => 'You can contact our team through the Marveit website and share your project requirements, data type, estimated volume, annotation guidelines and expected delivery timeline. Our team can review the scope and discuss an appropriate project approach.',
-        ],
-    ];
+    $homeFaqs = \App\Models\SiteSetting::getJson('home_faq_items', \App\Filament\Pages\ManageHomepageContent::defaultFaqs());
 
     $faqSchemaJson = json_encode([
         '@context' => 'https://schema.org',
@@ -179,47 +134,40 @@
             <div class="w-full md:w-1/2 text-left">
                 <h1 class="font-bold text-gray-900 leading-tight mb-5 tracking-tight"
                     style="font-size: 32px; line-height: 1.25;">
-                    AI Data Annotation Services That Power <span class="text-blue-600">Better Machine Learning</span>
+                    {{ \App\Models\SiteSetting::get('home_hero_title_prefix', 'AI Data Annotation Services That Power') }} <span class="text-blue-600">{{ \App\Models\SiteSetting::get('home_hero_title_highlight', 'Better Machine Learning') }}</span>
                 </h1>
 
                 <p class="text-base md:text-lg text-gray-600 mb-4 max-w-xl leading-relaxed">
-                    Building reliable AI starts with high-quality training data. At Marveit, we help businesses transform raw data into accurate, structured and AI-ready datasets through professional data annotation and data collection services.
+                    {{ \App\Models\SiteSetting::get('home_hero_para_1', 'Building reliable AI starts with high-quality training data. At Marveit, we help businesses transform raw data into accurate, structured and AI-ready datasets through professional data annotation and data collection services.') }}
                 </p>
 
                 <p class="text-sm md:text-base text-gray-600 mb-4 max-w-xl leading-relaxed">
-                    From image and video annotation to audio, NLP and LiDAR labeling, our human-verified annotation teams deliver quality-focused data solutions designed around your machine learning requirements.
+                    {{ \App\Models\SiteSetting::get('home_hero_para_2', 'From image and video annotation to audio, NLP and LiDAR labeling, our human-verified annotation teams deliver quality-focused data solutions designed around your machine learning requirements.') }}
                 </p>
 
                 <p class="text-sm md:text-base text-gray-600 mb-6 max-w-xl leading-relaxed">
-                    Whether you're developing computer vision systems, autonomous driving technology, healthcare AI or large language models, we provide the dedicated expertise, scalable workforce and multi-stage quality assurance your projects need.
+                    {{ \App\Models\SiteSetting::get('home_hero_para_3', "Whether you're developing computer vision systems, autonomous driving technology, healthcare AI or large language models, we provide the dedicated expertise, scalable workforce and multi-stage quality assurance your projects need.") }}
                 </p>
 
+                @php
+                    $heroBadges = \App\Models\SiteSetting::getJson('home_hero_badges', \App\Filament\Pages\ManageHomepageContent::defaultHeroBadges());
+                @endphp
                 <div class="flex flex-wrap gap-2 mb-6 text-xs font-semibold text-gray-700">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-xs">
-                        <i data-feather="check-circle" class="w-3.5 h-3.5 text-blue-600"></i>
-                        99.8% Precision Quality SLA
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-xs">
-                        <i data-feather="clock" class="w-3.5 h-3.5 text-blue-600"></i>
-                        24-Hour Pilot Turnaround
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-xs">
-                        <i data-feather="shield" class="w-3.5 h-3.5 text-blue-600"></i>
-                        Human-Verified Annotation
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-xs">
-                        <i data-feather="users" class="w-3.5 h-3.5 text-blue-600"></i>
-                        Scalable Annotation Teams
-                    </span>
+                    @foreach ($heroBadges as $badge)
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white shadow-xs">
+                            <i data-feather="{{ $badge['icon'] ?? 'check-circle' }}" class="w-3.5 h-3.5 text-blue-600"></i>
+                            {{ $badge['text'] ?? '' }}
+                        </span>
+                    @endforeach
                 </div>
 
                 <div class="home-cta-group">
                     <a href="{{ route('free-trial') }}" class="home-btn-primary">
-                        <span>Request a Free Pilot</span>
+                        <span>{{ \App\Models\SiteSetting::get('home_hero_btn_primary', 'Request a Free Pilot') }}</span>
                         <i data-feather="arrow-right" class="w-4 h-4"></i>
                     </a>
                     <a href="{{ route('contact') }}" class="home-btn-secondary">
-                        <span>Talk to Our Team</span>
+                        <span>{{ \App\Models\SiteSetting::get('home_hero_btn_secondary', 'Talk to Our Team') }}</span>
                     </a>
                 </div>
             </div>
@@ -295,31 +243,38 @@
     </section>
 
     <!-- Reliable Data Annotation Services Intro Section -->
+    @php
+        $introParagraphs = array_filter(array_map('trim', explode("\n", \App\Models\SiteSetting::get('home_intro_paragraphs', implode("\n", [
+            'Your AI model is only as reliable as the data used to train it.',
+            'Poorly labeled datasets, inconsistent annotations and inadequate quality control can affect model performance and increase development costs.',
+            'Marveit provides professional data annotation services that help AI and machine learning teams build high-quality training datasets with consistency, precision and scalability.',
+            'Our human-in-the-loop approach combines trained annotators, structured annotation guidelines and multi-stage quality checks to ensure every dataset meets your project requirements.',
+            'We work with businesses at different stages of AI development, from early-stage model training and pilot projects to large-scale enterprise data annotation operations.',
+        ])))));
+        $introItems = array_filter(array_map('trim', explode("\n", \App\Models\SiteSetting::get('home_intro_card_items', implode("\n", [
+            'Human-verified annotations for quality-focused datasets.',
+            'Custom annotation guidelines based on project requirements.',
+            'Multi-stage quality assurance and validation.',
+            'Dedicated teams for consistent project execution.',
+            'Flexible capacity for growing annotation workloads.',
+            'Secure handling of confidential project data.',
+        ])))));
+    @endphp
     <section class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-16 md:py-20 relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-6 space-y-4 text-left">
                 <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight leading-snug">
-                    Reliable Data Annotation Services for AI &amp; Machine Learning
+                    {{ \App\Models\SiteSetting::get('home_intro_title', 'Reliable Data Annotation Services for AI & Machine Learning') }}
                 </h2>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    Your AI model is only as reliable as the data used to train it.
-                </p>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    Poorly labeled datasets, inconsistent annotations and inadequate quality control can affect model performance and increase development costs.
-                </p>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    Marveit provides professional data annotation services that help AI and machine learning teams build high-quality training datasets with consistency, precision and scalability.
-                </p>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    Our human-in-the-loop approach combines trained annotators, structured annotation guidelines and multi-stage quality checks to ensure every dataset meets your project requirements.
-                </p>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    We work with businesses at different stages of AI development, from early-stage model training and pilot projects to large-scale enterprise data annotation operations.
-                </p>
+                @foreach ($introParagraphs as $para)
+                    <p class="text-sm md:text-base text-gray-600 leading-relaxed">
+                        {{ $para }}
+                    </p>
+                @endforeach
                 <div class="pt-2">
                     <a href="{{ route('services.index') }}"
                         class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-100 hover:border-blue-600 transition-all duration-200 hover:-translate-y-0.5">
-                        <span>Explore Our Data Annotation Services</span>
+                        <span>{{ \App\Models\SiteSetting::get('home_intro_btn', 'Explore Our Data Annotation Services') }}</span>
                         <i data-feather="arrow-right" class="w-4 h-4"></i>
                     </a>
                 </div>
@@ -327,32 +282,14 @@
 
             <div class="lg:col-span-6">
                 <div class="p-8 rounded-2xl bg-white shadow-sm">
-                    <h3 class="text-lg font-bold text-gray-900 mb-5">What makes our approach different?</h3>
+                    <h3 class="text-lg font-bold text-gray-900 mb-5">{{ \App\Models\SiteSetting::get('home_intro_card_title', 'What makes our approach different?') }}</h3>
                     <ul class="space-y-3 text-sm text-gray-600">
-                        <li class="flex items-start gap-3">
-                            <i data-feather="check-circle" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
-                            <span>Human-verified annotations for quality-focused datasets.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-feather="check-circle" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
-                            <span>Custom annotation guidelines based on project requirements.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-feather="check-circle" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
-                            <span>Multi-stage quality assurance and validation.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-feather="check-circle" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
-                            <span>Dedicated teams for consistent project execution.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-feather="check-circle" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
-                            <span>Flexible capacity for growing annotation workloads.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i data-feather="check-circle" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
-                            <span>Secure handling of confidential project data.</span>
-                        </li>
+                        @foreach ($introItems as $item)
+                            <li class="flex items-start gap-3">
+                                <i data-feather="check-circle" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
+                                <span>{{ $item }}</span>
+                            </li>
+                        @endforeach
                     </ul>
                 </div>
             </div>
@@ -367,10 +304,10 @@
 
     <div class="max-w-2xl mx-auto text-center mb-14">
         <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">
-            Our AI Data Annotation Services
+            {{ \App\Models\SiteSetting::get('home_services_title', 'Our AI Data Annotation Services') }}
         </h2>
         <p class="text-base md:text-lg text-gray-600">
-            Every AI project has different data requirements. That's why Marveit provides specialized annotation solutions across multiple data types and machine learning applications.
+            {{ \App\Models\SiteSetting::get('home_services_subtitle', "Every AI project has different data requirements. That's why Marveit provides specialized annotation solutions across multiple data types and machine learning applications.") }}
         </p>
     </div>
 
@@ -471,29 +408,36 @@
                         {{ $service->title }}
                     </h3>
 
-                    @if (!empty($meta['intro']))
-                        <p class="text-sm text-gray-700 leading-relaxed mb-3">
-                            {{ $meta['intro'] }}
-                        </p>
-                    @endif
+                    @php
+                        $shortText = trim((string) ($service->short_description ?? ''));
+                        $capHeading = $service->capabilities_heading ?: ($meta['capabilities_heading'] ?? null);
+                        $idealFor = $service->ideal_for ?: ($meta['ideal_for'] ?? null);
+                    @endphp
 
-                    @if (!empty($meta['description']))
-                        <p class="text-sm text-gray-600 leading-relaxed mb-4">
-                            {{ $meta['description'] }}
-                        </p>
-                    @else
+                    @if ($shortText !== '')
                         <div class="space-y-2.5 mb-4 text-gray-600 text-sm leading-relaxed">
-                            @foreach (array_filter(array_map('trim', explode("\n", $service->short_description ?: Str::limit($service->description, 100)))) as $descLine)
+                            @foreach (array_filter(array_map('trim', explode("\n", $shortText))) as $descLine)
                                 <p>{{ $descLine }}</p>
                             @endforeach
                         </div>
+                    @else
+                        @if (!empty($meta['intro']))
+                            <p class="text-sm text-gray-700 leading-relaxed mb-3">
+                                {{ $meta['intro'] }}
+                            </p>
+                        @endif
+                        @if (!empty($meta['description']))
+                            <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                                {{ $meta['description'] }}
+                            </p>
+                        @endif
                     @endif
 
                     @if ($features->isNotEmpty())
 
-                        @if (!empty($meta['capabilities_heading']))
+                        @if (!empty($capHeading))
                             <p class="text-xs font-semibold text-gray-800 mb-2">
-                                {{ $meta['capabilities_heading'] }}
+                                {{ $capHeading }}
                             </p>
                         @endif
 
@@ -508,9 +452,9 @@
 
                     @endif
 
-                    @if (!empty($meta['ideal_for']))
+                    @if (!empty($idealFor))
                         <p class="text-xs text-gray-600 leading-relaxed pt-3 border-t border-gray-100 mb-6">
-                            {{ $meta['ideal_for'] }}
+                            {{ $idealFor }}
                         </p>
                     @endif
 
@@ -519,7 +463,7 @@
                 <a href="{{ route('services.show', $service->slug) }}"
                     class="mt-auto self-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-100 hover:border-blue-600 transition-all duration-200 hover:-translate-y-0.5">
 
-                    <span>{{ $meta['button_text'] ?? $service->button_text }}</span>
+                    <span>{{ $service->button_text ?: ($meta['button_text'] ?? 'Explore service') }}</span>
 
                     <i data-feather="arrow-right" class="w-3.5 h-3.5"></i>
                 </a>
@@ -540,7 +484,7 @@
         <a href="{{ route('services.index') }}"
             class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-100 hover:border-blue-600 transition-all duration-200 hover:-translate-y-0.5">
 
-            <span>View All Data Annotation Services</span>
+            <span>{{ \App\Models\SiteSetting::get('home_services_btn', 'View All Data Annotation Services') }}</span>
 
             <i data-feather="arrow-right" class="w-4 h-4"></i>
         </a>
@@ -554,10 +498,10 @@
     <section id="about" class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-20 md:py-28 relative z-10">
         <div class="max-w-3xl mx-auto text-center mb-14">
             <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">
-                Why Choose Marveit for Data Annotation Services?
+                {{ \App\Models\SiteSetting::get('home_why_title', 'Why Choose Marveit for Data Annotation Services?') }}
             </h2>
             <p class="text-base md:text-lg text-gray-600 leading-relaxed">
-                Choosing the right data annotation company can directly influence your AI development workflow, dataset quality and project efficiency. At Marveit, we combine human expertise, structured workflows and quality-focused operations to deliver annotation solutions that align with your business objectives.
+                {{ \App\Models\SiteSetting::get('home_why_subtitle', 'Choosing the right data annotation company can directly influence your AI development workflow, dataset quality and project efficiency. At Marveit, we combine human expertise, structured workflows and quality-focused operations to deliver annotation solutions that align with your business objectives.') }}
             </p>
         </div>
 
@@ -592,7 +536,7 @@
                 <div class="inline-flex flex-wrap items-center justify-center gap-3">
                     <a href="{{ route('contact') }}"
                         class="inline-flex items-center justify-center gap-1.5 px-6 py-3 rounded-full text-xs md:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
-                        <span>Discuss Your Project With Marveit</span>
+                        <span>{{ \App\Models\SiteSetting::get('home_why_btn', 'Discuss Your Project With Marveit') }}</span>
                         <i data-feather="arrow-right" class="w-3.5 h-3.5"></i>
                     </a>
                 </div>
@@ -600,36 +544,33 @@
     </section>
 
     <!-- Our Data Annotation Process -->
+    @php
+        $processSteps = \App\Models\SiteSetting::getJson('home_process_steps', \App\Filament\Pages\ManageHomepageContent::defaultProcessSteps());
+    @endphp
     <section id="process" class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-20 md:py-28 relative z-10">
         <div class="max-w-3xl mx-auto text-center mb-14">
             <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">
-                Our Data Annotation Process
+                {{ \App\Models\SiteSetting::get('home_process_title', 'Our Data Annotation Process') }}
             </h2>
             <p class="text-base md:text-lg text-gray-600 leading-relaxed">
-                A reliable annotation project needs more than skilled annotators. It requires a clear process, consistent communication and measurable quality standards.
+                {{ \App\Models\SiteSetting::get('home_process_para_1', 'A reliable annotation project needs more than skilled annotators. It requires a clear process, consistent communication and measurable quality standards.') }}
             </p>
             <p class="text-base md:text-lg text-gray-600 leading-relaxed mt-2">
-                At Marveit, we follow a structured workflow designed to keep your project organized from initial requirements to final dataset delivery.
+                {{ \App\Models\SiteSetting::get('home_process_para_2', 'At Marveit, we follow a structured workflow designed to keep your project organized from initial requirements to final dataset delivery.') }}
             </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            @foreach ([
-                ['step' => 'Step 1', 'title' => 'Understand Your Project Requirements', 'desc' => 'We begin by understanding your AI application, data types, annotation requirements, expected volumes and delivery specifications. Our team reviews your project objectives and identifies the appropriate annotation workflow.'],
-                ['step' => 'Step 2', 'title' => 'Annotation Guidelines & Pilot Project', 'desc' => 'We establish annotation guidelines, labeling rules, quality benchmarks and project-specific requirements. We then prepare a pilot annotation sample so you can evaluate the quality and consistency before moving into full production.'],
-                ['step' => 'Step 3', 'title' => 'Data Annotation & Quality Review', 'desc' => 'Our dedicated annotation team works according to the approved guidelines. Annotations go through structured quality checks and review processes to identify errors, inconsistencies and deviations from project requirements.'],
-                ['step' => 'Step 4', 'title' => 'Senior QA Verification', 'desc' => 'Senior QA professionals review the annotated datasets against established quality standards. Any identified issues are addressed through the appropriate correction and validation process.'],
-                ['step' => 'Step 5', 'title' => 'Final Delivery & Ongoing Support', 'desc' => 'Once the dataset passes the agreed quality checks, we prepare the final deliverables in your required formats. We also maintain communication and provide project progress updates throughout the engagement.'],
-            ] as $proc)
+            @foreach ($processSteps as $proc)
                 <div class="p-8 rounded-2xl bg-white shadow-sm hover:shadow-md transition-all duration-300 flex flex-col text-left h-full">
                     <span class="inline-flex items-center self-start px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 mb-4">
-                        {{ $proc['step'] }}
+                        {{ $proc['step'] ?? '' }}
                     </span>
                     <h3 class="text-lg font-bold text-gray-900 mb-3 leading-snug">
-                        {{ $proc['title'] }}
+                        {{ $proc['title'] ?? '' }}
                     </h3>
                     <p class="text-gray-600 text-sm leading-relaxed">
-                        {{ $proc['desc'] }}
+                        {{ $proc['desc'] ?? '' }}
                     </p>
                 </div>
             @endforeach
@@ -637,11 +578,11 @@
 
         <div class="mt-12 text-center max-w-xl mx-auto">
             <p class="text-sm text-gray-600 mb-5">
-                From pilot to production, Marveit keeps your data annotation workflow organized, measurable and scalable.
+                {{ \App\Models\SiteSetting::get('home_process_bottom_text', 'From pilot to production, Marveit keeps your data annotation workflow organized, measurable and scalable.') }}
             </p>
             <a href="{{ route('free-trial') }}"
                 class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs md:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
-                <span>Start Your Pilot Project</span>
+                <span>{{ \App\Models\SiteSetting::get('home_process_btn', 'Start Your Pilot Project') }}</span>
                 <i data-feather="arrow-right" class="w-4 h-4"></i>
             </a>
         </div>
@@ -651,10 +592,10 @@
     <section id="industries" class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-20 md:py-28 relative z-10">
         <div class="max-w-3xl mx-auto text-center mb-14">
             <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">
-                Data Annotation Solutions Across Industries
+                {{ \App\Models\SiteSetting::get('home_industries_title', 'Data Annotation Solutions Across Industries') }}
             </h2>
             <p class="text-base md:text-lg text-gray-600 leading-relaxed">
-                Different industries require different types of training data, annotation standards and quality controls. Marveit supports businesses across multiple sectors with specialized data annotation and collection services.
+                {{ \App\Models\SiteSetting::get('home_industries_subtitle', 'Different industries require different types of training data, annotation standards and quality controls. Marveit supports businesses across multiple sectors with specialized data annotation and collection services.') }}
             </p>
         </div>
 
@@ -709,7 +650,7 @@
             <div class="mt-16 text-center max-w-xl mx-auto">
                 <a href="{{ route('industries') }}"
                     class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs md:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
-                    <span>Find the Right Annotation Solution for Your Industry</span>
+                    <span>{{ \App\Models\SiteSetting::get('home_industries_btn', 'Find the Right Annotation Solution for Your Industry') }}</span>
                     <i data-feather="arrow-right" class="w-4 h-4"></i>
                 </a>
             </div>
@@ -719,74 +660,74 @@
     @include('partials.annotation-tools')
 
     <!-- Quality-Driven Capabilities Metrics Strip -->
+    @php
+        $metricsItems = \App\Models\SiteSetting::getJson('home_metrics_items', \App\Filament\Pages\ManageHomepageContent::defaultMetricsItems());
+    @endphp
     <section class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-16 md:py-20 relative z-10">
         <div class="max-w-3xl mx-auto text-center mb-12">
             <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">
-                Quality-Driven Data Annotation Backed by Real Capabilities
+                {{ \App\Models\SiteSetting::get('home_metrics_title', 'Quality-Driven Data Annotation Backed by Real Capabilities') }}
             </h2>
             <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                At Marveit, we focus on combining skilled human resources, structured workflows and quality assurance to support demanding AI data requirements.
+                {{ \App\Models\SiteSetting::get('home_metrics_subtitle', 'At Marveit, we focus on combining skilled human resources, structured workflows and quality assurance to support demanding AI data requirements.') }}
             </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-            <div class="p-6 rounded-2xl bg-white shadow-sm">
-                <div class="text-3xl font-extrabold text-blue-600 mb-1">100K+</div>
-                <h3 class="text-sm font-bold text-gray-900 mb-1">Annotations Delivered</h3>
-                <p class="text-xs text-gray-600">Experience with large-scale data annotation workflows and structured dataset production.</p>
-            </div>
-            <div class="p-6 rounded-2xl bg-white shadow-sm">
-                <div class="text-3xl font-extrabold text-blue-600 mb-1">33</div>
-                <h3 class="text-sm font-bold text-gray-900 mb-1">Specialists &amp; Leads</h3>
-                <p class="text-xs text-gray-600">A team profile built around annotation specialists, team leadership and quality assurance.</p>
-            </div>
-            <div class="p-6 rounded-2xl bg-white shadow-sm">
-                <div class="text-3xl font-extrabold text-blue-600 mb-1">99.8%</div>
-                <h3 class="text-sm font-bold text-gray-900 mb-1">Precision Quality SLA</h3>
-                <p class="text-xs text-gray-600">A stated quality commitment supported by structured validation processes.</p>
-            </div>
-            <div class="p-6 rounded-2xl bg-white shadow-sm">
-                <div class="text-3xl font-extrabold text-blue-600 mb-1">24h</div>
-                <h3 class="text-sm font-bold text-gray-900 mb-1">24-Hour Pilot Turnaround</h3>
-                <p class="text-xs text-gray-600">A pilot-first approach designed to help clients evaluate our capabilities quickly.</p>
-            </div>
+            @foreach ($metricsItems as $metric)
+                <div class="p-6 rounded-2xl bg-white shadow-sm">
+                    <div class="text-3xl font-extrabold text-blue-600 mb-1">{{ $metric['value'] ?? '' }}</div>
+                    <h3 class="text-sm font-bold text-gray-900 mb-1">{{ $metric['title'] ?? '' }}</h3>
+                    <p class="text-xs text-gray-600">{{ $metric['desc'] ?? '' }}</p>
+                </div>
+            @endforeach
         </div>
 
         <div class="mt-10 text-center">
             <p class="text-sm text-gray-600 mb-5">
-                We believe meaningful results come from consistent processes, transparent communication and measurable quality standards.
+                {{ \App\Models\SiteSetting::get('home_metrics_bottom_text', 'We believe meaningful results come from consistent processes, transparent communication and measurable quality standards.') }}
             </p>
             <a href="{{ route('contact') }}"
                 class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs md:text-sm font-semibold bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border border-blue-100 hover:border-blue-600 transition-all duration-200 hover:-translate-y-0.5">
-                <span>Discuss Your AI Data Requirements</span>
+                <span>{{ \App\Models\SiteSetting::get('home_metrics_btn', 'Discuss Your AI Data Requirements') }}</span>
                 <i data-feather="arrow-right" class="w-4 h-4"></i>
             </a>
         </div>
     </section>
 
     <!-- Built for Your AI Training Data Requirements -->
+    @php
+        $reqParagraphs = array_filter(array_map('trim', explode("\n", \App\Models\SiteSetting::get('home_req_paragraphs', implode("\n", [
+            'Not every AI project follows the same annotation workflow.',
+            'Some require precise object detection across thousands of images. Others need multilingual speech transcription, complex 3D point cloud labeling or human feedback for large language models.',
+            "That's why we adapt our annotation approach around your actual requirements.",
+            'Your AI project has unique requirements. Your data annotation partner should understand them.',
+        ])))));
+        $reqItems = array_filter(array_map('trim', explode("\n", \App\Models\SiteSetting::get('home_req_card_items', implode("\n", [
+            'Custom annotation guidelines.',
+            'Project-specific quality benchmarks.',
+            'Dedicated project management.',
+            'Scalable annotation capacity.',
+            'Flexible delivery formats.',
+            'Consistent quality review.',
+            'Secure and confidential project handling.',
+        ])))));
+    @endphp
     <section class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-16 md:py-20 relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-6 space-y-4 text-left">
                 <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight leading-snug">
-                    Built for Your AI Training Data Requirements
+                    {{ \App\Models\SiteSetting::get('home_req_title', 'Built for Your AI Training Data Requirements') }}
                 </h2>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    Not every AI project follows the same annotation workflow.
-                </p>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    Some require precise object detection across thousands of images. Others need multilingual speech transcription, complex 3D point cloud labeling or human feedback for large language models.
-                </p>
-                <p class="text-sm md:text-base text-gray-600 leading-relaxed">
-                    That's why we adapt our annotation approach around your actual requirements.
-                </p>
-                <p class="text-sm md:text-base font-medium text-gray-700 leading-relaxed">
-                    Your AI project has unique requirements. Your data annotation partner should understand them.
-                </p>
+                @foreach ($reqParagraphs as $reqPara)
+                    <p class="text-sm md:text-base {{ $loop->last ? 'font-medium text-gray-700' : 'text-gray-600' }} leading-relaxed">
+                        {{ $reqPara }}
+                    </p>
+                @endforeach
                 <div class="pt-2">
                     <a href="{{ route('free-trial') }}"
                         class="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
-                        <span>Request Your Free Pilot</span>
+                        <span>{{ \App\Models\SiteSetting::get('home_req_btn', 'Request Your Free Pilot') }}</span>
                         <i data-feather="arrow-right" class="w-4 h-4"></i>
                     </a>
                 </div>
@@ -794,17 +735,9 @@
 
             <div class="lg:col-span-6">
                 <div class="p-8 rounded-2xl bg-white shadow-sm">
-                    <h3 class="text-base md:text-lg font-bold text-gray-900 mb-5">Whether you're developing an early-stage AI model or managing an enterprise machine learning pipeline, Marveit works to provide:</h3>
+                    <h3 class="text-base md:text-lg font-bold text-gray-900 mb-5">{{ \App\Models\SiteSetting::get('home_req_card_title', "Whether you're developing an early-stage AI model or managing an enterprise machine learning pipeline, Marveit works to provide:") }}</h3>
                     <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-600">
-                        @foreach ([
-                            'Custom annotation guidelines.',
-                            'Project-specific quality benchmarks.',
-                            'Dedicated project management.',
-                            'Scalable annotation capacity.',
-                            'Flexible delivery formats.',
-                            'Consistent quality review.',
-                            'Secure and confidential project handling.',
-                        ] as $item)
+                        @foreach ($reqItems as $item)
                             <li class="flex items-start gap-2.5">
                                 <i data-feather="check" class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5"></i>
                                 <span>{{ $item }}</span>
@@ -820,7 +753,7 @@
     <section id="faq" class="home-section w-[calc(100%-1.5rem)] sm:w-auto container mx-auto px-6 py-16 md:py-24 relative z-10">
         <div class="max-w-3xl mx-auto text-center mb-12">
             <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">
-                Frequently Asked Questions About Data Annotation Services
+                {{ \App\Models\SiteSetting::get('home_faq_title', 'Frequently Asked Questions About Data Annotation Services') }}
             </h2>
         </div>
 
@@ -828,11 +761,11 @@
             @foreach ($homeFaqs as $idx => $faq)
                 <details class="group rounded-2xl bg-white p-6 shadow-sm" {{ $idx === 0 ? 'open' : '' }}>
                     <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-gray-900 text-sm md:text-base">
-                        <h3>{{ $faq['q'] }}</h3>
+                        <h3>{{ $faq['q'] ?? '' }}</h3>
                         <i data-feather="chevron-down" class="w-4 h-4 text-blue-600 flex-shrink-0 transition-transform group-open:rotate-180"></i>
                     </summary>
                     <p class="mt-3 text-xs md:text-sm text-gray-600 leading-relaxed">
-                        {{ $faq['a'] }}
+                        {{ $faq['a'] ?? '' }}
                     </p>
                 </details>
             @endforeach
@@ -844,25 +777,25 @@
              style="padding: clamp(64px, 8vw, 110px) 24px;">
         <div class="max-w-3xl mx-auto">
             <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-4">
-                Let's Build Better AI With High-Quality Training Data
+                {{ \App\Models\SiteSetting::get('home_cta_title', "Let's Build Better AI With High-Quality Training Data") }}
             </h2>
             <p class="text-base md:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed mb-4">
-                Your AI models deserve more than just labeled datasets. They need structured, reliable and quality-verified training data. At Marveit, we combine human expertise, dedicated annotation teams and multi-stage quality assurance to help businesses develop better AI training datasets.
+                {{ \App\Models\SiteSetting::get('home_cta_description', 'Your AI models deserve more than just labeled datasets. They need structured, reliable and quality-verified training data. At Marveit, we combine human expertise, dedicated annotation teams and multi-stage quality assurance to help businesses develop better AI training datasets.') }}
             </p>
             <p class="text-sm md:text-base font-semibold text-gray-800 mb-8">
-                Start with a pilot. Evaluate our quality. Scale with confidence.
+                {{ \App\Models\SiteSetting::get('home_cta_subtext', 'Start with a pilot. Evaluate our quality. Scale with confidence.') }}
             </p>
             <div class="home-cta-group justify-center pt-1">
                 <a href="{{ route('free-trial') }}" class="home-btn-primary">
-                    <span>Request a Free Pilot</span>
+                    <span>{{ \App\Models\SiteSetting::get('home_cta_btn_primary', 'Request a Free Pilot') }}</span>
                     <i data-feather="arrow-right" class="w-4 h-4"></i>
                 </a>
                 <a href="{{ route('contact') }}" class="home-btn-secondary">
-                    <span>Get a Custom Quote</span>
+                    <span>{{ \App\Models\SiteSetting::get('home_cta_btn_secondary', 'Get a Custom Quote') }}</span>
                 </a>
             </div>
             <p class="mt-6 text-xs md:text-sm font-semibold text-blue-700 tracking-wide">
-                MARVEIT AI – Your Trusted Partner for AI Data Annotation &amp; Collection.
+                {{ \App\Models\SiteSetting::get('home_cta_tagline', 'MARVEIT AI – Your Trusted Partner for AI Data Annotation & Collection.') }}
             </p>
         </div>
     </section>

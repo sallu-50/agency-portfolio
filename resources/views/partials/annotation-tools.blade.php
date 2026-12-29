@@ -109,10 +109,10 @@
             <!-- Header (Inside the Shadow Card) -->
             <div class="tools-header">
                 <h2 class="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight mb-3">
-                    Annotation Tools &amp; Platforms We Support
+                    {{ \App\Models\SiteSetting::get('home_tools_title', 'Annotation Tools & Platforms We Support') }}
                 </h2>
                 <p class="text-sm md:text-base text-gray-600 max-w-2xl mx-auto leading-relaxed">
-                    Your annotation workflow should work with your existing technology stack. Marveit supports multiple annotation tools and platforms to help clients maintain their existing workflows and reduce unnecessary operational changes.
+                    {{ \App\Models\SiteSetting::get('home_tools_subtitle', 'Your annotation workflow should work with your existing technology stack. Marveit supports multiple annotation tools and platforms to help clients maintain their existing workflows and reduce unnecessary operational changes.') }}
                 </p>
             </div>
 
@@ -154,17 +154,20 @@
             </div>
 
             <!-- Export Formats -->
+            @php
+                $exportFormats = array_filter(array_map('trim', explode("\n", \App\Models\SiteSetting::get('home_tools_formats', "COCO JSON\nYOLO\nPascal VOC XML"))));
+            @endphp
             <div class="tools-formats-box">
                 <p class="text-xs font-semibold uppercase tracking-wider text-gray-600 mb-3">
-                    Supported Annotation Export Formats
+                    {{ \App\Models\SiteSetting::get('home_tools_formats_label', 'Supported Annotation Export Formats') }}
                 </p>
                 <div class="tools-formats-list">
-                    <span class="tools-format-pill">COCO JSON</span>
-                    <span class="tools-format-pill">YOLO</span>
-                    <span class="tools-format-pill">Pascal VOC XML</span>
+                    @foreach ($exportFormats as $format)
+                        <span class="tools-format-pill">{{ $format }}</span>
+                    @endforeach
                 </div>
                 <p class="text-xs text-gray-600">
-                    Our team can align project workflows with your preferred platform and data delivery requirements, subject to technical compatibility.
+                    {{ \App\Models\SiteSetting::get('home_tools_bottom_note', 'Our team can align project workflows with your preferred platform and data delivery requirements, subject to technical compatibility.') }}
                 </p>
             </div>
         </div>

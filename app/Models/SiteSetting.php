@@ -19,30 +19,66 @@ class SiteSetting extends Model
         'sort_order',
     ];
 
+    /** @var array<string, ?string>|null */
+    protected static ?array $allSettings = null;
+
+    protected static function booted(): void
+    {
+        static::saved(fn () => static::clearMemoryCache());
+        static::deleted(fn () => static::clearMemoryCache());
+    }
+
+    public static function clearMemoryCache(): void
+    {
+        static::$allSettings = null;
+    }
+
     /**
      * Get a setting value by key, with optional fallback default.
      */
     public static function get(string $key, ?string $default = null): ?string
     {
         try {
+            if (static::$allSettings === null) {
+                static::$allSettings = static::query()->pluck('value', 'key')->all();
+            }
+
             // Unify careers_email to contact_email fallback if careers_email does not exist
             if ($key === 'careers_email') {
-                $setting = static::where('key', 'careers_email')->first();
-                if ($setting && $setting->value !== null && $setting->value !== '') {
-                    return $setting->value;
+                $val = static::$allSettings['careers_email'] ?? null;
+                if ($val !== null && $val !== '') {
+                    return $val;
                 }
                 return static::get('contact_email', $default);
             }
 
-            $setting = static::where('key', $key)->first();
-            if ($setting && $setting->value !== null && $setting->value !== '') {
-                return $setting->value;
+            $val = static::$allSettings[$key] ?? null;
+            if ($val !== null && $val !== '') {
+                return $val;
             }
         } catch (\Throwable $e) {
             // In case table is not ready or during tests
         }
 
         return $default;
+    }
+
+    /**
+     * Get a JSON-encoded setting array by key, with optional fallback default.
+     *
+     * @param  array<mixed>  $default
+     * @return array<mixed>
+     */
+    public static function getJson(string $key, array $default = []): array
+    {
+        $raw = static::get($key);
+        if ($raw === null || $raw === '') {
+            return $default;
+        }
+
+        $decoded = json_decode($raw, true);
+
+        return is_array($decoded) && $decoded !== [] ? $decoded : $default;
     }
 
     /**

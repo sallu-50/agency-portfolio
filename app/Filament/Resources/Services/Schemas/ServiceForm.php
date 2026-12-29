@@ -102,10 +102,23 @@ class ServiceForm
                             ->rows(3)
                             ->columnSpanFull(),
 
+                        TextInput::make('capabilities_heading')
+                            ->label('ক্যাপাবিলিটিজ সাব-হেডিং (Capabilities Heading)')
+                            ->placeholder('e.g. Our image annotation capabilities include:')
+                            ->columnSpanFull(),
+
                         Textarea::make('features')
-                            ->label('মূল ফিচার তালিকা (Key Features)')
-                            ->helperText('👉 কার্ডে পয়েন্ট আকারে দেখানোর জন্য লাইন ব্রেক দিয়ে ৩টি ফিচার লিখুন')
-                            ->rows(3)
+                            ->label('মূল ফিচার / ক্যাপাবিলিটিজ তালিকা (Capabilities List)')
+                            ->helperText('👉 প্রতি লাইনে একটি করে ফিচার লিখুন (Enter চেপে আলাদা লাইন দিন)')
+                            ->rows(6)
+                            ->formatStateUsing(fn ($state) => is_array($state) ? implode("\n", $state) : (string) $state)
+                            ->dehydrateStateUsing(fn (?string $state): array => array_values(array_filter(array_map('trim', explode("\n", (string) $state)))))
+                            ->columnSpanFull(),
+
+                        Textarea::make('ideal_for')
+                            ->label('Ideal For / নিচের নোট (Ideal For Line)')
+                            ->placeholder('e.g. Ideal for: Computer vision, medical imaging, retail analytics...')
+                            ->rows(2)
                             ->columnSpanFull(),
                     ]),
             ]);

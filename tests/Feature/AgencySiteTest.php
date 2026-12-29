@@ -167,7 +167,7 @@ class AgencySiteTest extends TestCase
         $response->assertSee('Our Data Annotation Process', false);
         $response->assertSee('Built for Your AI Training Data Requirements', false);
         $response->assertSee('Frequently Asked Questions About Data Annotation Services', false);
-        $response->assertSee('Let\'s Build Better AI With High-Quality Training Data', false);
+        $response->assertSee('Let\'s Build Better AI With High-Quality Training Data');
         $response->assertSee('Request a Free Pilot', false);
         $response->assertSee('Get a Custom Quote', false);
         $response->assertSee('"@type":"FAQPage"', false);
