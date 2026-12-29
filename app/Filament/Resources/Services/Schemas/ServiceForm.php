@@ -6,7 +6,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Forms\Set;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
@@ -27,20 +27,23 @@ class ServiceForm
                                 ->placeholder('e.g. Image Annotation')
                                 ->required()
                                 ->live(onBlur: true)
-                                ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state))),
+                                ->afterStateUpdated(fn (string $operation, Set $set, ?string $state) => $operation === 'create' ? $set('slug', Str::slug((string) $state)) : null),
 
                             TextInput::make('slug')
                                 ->label('সিস্টেম স্লাগ (Unique Slug)')
                                 ->placeholder('e.g. image-annotation')
+                                ->unique(ignoreRecord: true)
                                 ->required(),
                         ]),
 
                         Grid::make(2)->schema([
-                            Select::make('category')
+                            TextInput::make('category')
                                 ->label('ক্যাটেগরি (Category)')
-                                ->options([
-                                    'Core' => 'Core (মূল সেবা)',
-                                    'Specialized' => 'Specialized (বিশেষায়িত সেবা)',
+                                ->placeholder('e.g. Core, Specialized, Image Annotation Service')
+                                ->datalist([
+                                    'Core',
+                                    'Specialized',
+                                    'Image Annotation Service',
                                 ])
                                 ->default('Core')
                                 ->required(),
