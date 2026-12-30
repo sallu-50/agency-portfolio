@@ -47,7 +47,7 @@
     @endphp
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $seoTitle }}</title>
+    <title>{!! str_replace(['<', '>'], ['&lt;', '&gt;'], $seoTitle) !!}</title>
 
     <meta name="description" content="{{ $seoDescription }}">
     <meta name="keywords" content="{{ trim($__env->yieldContent('meta_keywords', 'Data annotation, computer vision, NLP annotation, audio transcription, LiDAR annotation, machine learning datasets')) }}">
