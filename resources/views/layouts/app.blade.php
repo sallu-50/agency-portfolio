@@ -50,7 +50,7 @@
     <title>{{ $seoTitle }}</title>
 
     <meta name="description" content="{{ $seoDescription }}">
-    <meta name="keywords" content="Data annotation, computer vision, NLP annotation, audio transcription, LiDAR annotation, machine learning datasets">
+    <meta name="keywords" content="{{ trim($__env->yieldContent('meta_keywords', 'Data annotation, computer vision, NLP annotation, audio transcription, LiDAR annotation, machine learning datasets')) }}">
     <meta name="robots" content="{{ $seoRobots }}">
     <link rel="canonical" href="{{ $seoCanonical }}">
 

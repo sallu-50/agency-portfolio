@@ -1,7 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'Portfolio & Case Studies - Marveit AI')
-@section('meta_description', 'Explore Marveit AI portfolio of enterprise dataset annotation case studies: Computer Vision, LiDAR 3D, LLM alignment, and speech transcription.')
+@section('title', \App\Models\SiteSetting::get('portfolio_meta_title', 'AI Data Annotation Case Studies & Portfolio | Marveit AI'))
+@section('meta_description', \App\Models\SiteSetting::get('portfolio_meta_description', 'Explore AI data annotation case studies in computer vision, LiDAR, medical imaging, NLP, audio and data collection. See Marveit AI projects.'))
+@section('canonical', \App\Models\SiteSetting::get('portfolio_canonical_url', 'https://marveit.com/portfolio'))
+@section('meta_keywords', \App\Models\SiteSetting::get('portfolio_meta_keywords', 'AI Data Annotation Case Studies, Data Annotation Case Studies, AI Data Annotation Portfolio, Data Labeling Projects, Computer Vision Case Studies, Image Annotation Projects, LiDAR Annotation Projects, NLP Annotation Case Studies, Audio Annotation Projects, AI Training Data Projects, Data Collection Case Studies'))
 
 @push('schema')
     <script type="application/ld+json">{!! json_encode([
